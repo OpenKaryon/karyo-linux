@@ -1,0 +1,1107 @@
+{
+  "schema": 1,
+  "scope": "Official package availability and exact core dependency closure; not image/install/hardware acceptance",
+  "metadata": {
+    "schema": 1,
+    "scope": "Native signed APT metadata availability, not dependency closure or hardware acceptance",
+    "lists": {
+      "base": [
+        {
+          "package": "linux-image-amd64",
+          "available": true,
+          "versions": [
+            {
+              "version": "6.12.118-1",
+              "architecture": "amd64",
+              "section": "kernel",
+              "installed_size_kib": "13",
+              "archive_bytes": "1468",
+              "sha256": "1ecc6404fe1a87c42c47875ea2d29f908dda96f9c2b1e675f52e8ba7c3db473a",
+              "filename": "pool/updates/main/l/linux-signed-amd64/linux-image-amd64_6.12.118-1_amd64.deb"
+            },
+            {
+              "version": "6.12.117-1",
+              "architecture": "amd64",
+              "section": "kernel",
+              "installed_size_kib": "13",
+              "archive_bytes": "1476",
+              "sha256": "c91bd9b74771215b734ac74717b7994f654d694091336f381c9f6b5368a88b5d",
+              "filename": "pool/main/l/linux-signed-amd64/linux-image-amd64_6.12.117-1_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "live-boot",
+          "available": true,
+          "versions": [
+            {
+              "version": "1:20250815~deb13u1",
+              "architecture": "all",
+              "section": "misc",
+              "installed_size_kib": "124",
+              "archive_bytes": "31176",
+              "sha256": "9a2a1050345f783c31f980c54d15ee7ba66168394189a347f28e8f3d1bb58f41",
+              "filename": "pool/main/l/live-boot/live-boot_20250815~deb13u1_all.deb"
+            }
+          ]
+        },
+        {
+          "package": "live-config",
+          "available": true,
+          "versions": [
+            {
+              "version": "11.0.5",
+              "architecture": "all",
+              "section": "misc",
+              "installed_size_kib": "117",
+              "archive_bytes": "16256",
+              "sha256": "2fba42fd76b60455714f23cfdd2998fcc632de9dd4c3d16f81b5e31855004304",
+              "filename": "pool/main/l/live-config/live-config_11.0.5_all.deb"
+            }
+          ]
+        },
+        {
+          "package": "live-config-systemd",
+          "available": true,
+          "versions": [
+            {
+              "version": "11.0.5",
+              "architecture": "all",
+              "section": "misc",
+              "installed_size_kib": "24",
+              "archive_bytes": "4996",
+              "sha256": "74b877b96b3777cbe888ad051e4873d71e9044e26c221e6786343561a535cae7",
+              "filename": "pool/main/l/live-config/live-config-systemd_11.0.5_all.deb"
+            }
+          ]
+        },
+        {
+          "package": "systemd-sysv",
+          "available": true,
+          "versions": [
+            {
+              "version": "257.13-1~deb13u1",
+              "architecture": "amd64",
+              "section": "admin",
+              "installed_size_kib": "97",
+              "archive_bytes": "64876",
+              "sha256": "3bed48042b6e40f8a3c439e79b4a4ed6a12102eb3ab66123dc43aa18f0416729",
+              "filename": "pool/main/s/systemd/systemd-sysv_257.13-1~deb13u1_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "sudo",
+          "available": true,
+          "versions": [
+            {
+              "version": "1.9.16p2-3+deb13u5",
+              "architecture": "amd64",
+              "section": "admin",
+              "installed_size_kib": "6709",
+              "archive_bytes": "2087324",
+              "sha256": "fadefd6a81efae46d0fc5ba4299738a7335e53fd19e0c7bff1265b76c04efd50",
+              "filename": "pool/main/s/sudo/sudo_1.9.16p2-3+deb13u5_amd64.deb"
+            },
+            {
+              "version": "1.9.16p2-3+deb13u2",
+              "architecture": "amd64",
+              "section": "admin",
+              "installed_size_kib": "6705",
+              "archive_bytes": null,
+              "sha256": null,
+              "filename": null
+            }
+          ]
+        },
+        {
+          "package": "locales",
+          "available": true,
+          "versions": [
+            {
+              "version": "2.41-12+deb13u5",
+              "architecture": "all",
+              "section": "localization",
+              "installed_size_kib": "15776",
+              "archive_bytes": "3929736",
+              "sha256": "b80a4fa51108cf50410d28341bad4c95f43b776103a1f154317b610a4523a3c8",
+              "filename": "pool/main/g/glibc/locales_2.41-12+deb13u5_all.deb"
+            },
+            {
+              "version": "2.41-12+deb13u4",
+              "architecture": "all",
+              "section": "localization",
+              "installed_size_kib": "15775",
+              "archive_bytes": null,
+              "sha256": null,
+              "filename": null
+            }
+          ]
+        },
+        {
+          "package": "dbus-user-session",
+          "available": true,
+          "versions": [
+            {
+              "version": "1.16.2-2",
+              "architecture": "amd64",
+              "section": "admin",
+              "installed_size_kib": "84",
+              "archive_bytes": "52128",
+              "sha256": "0f9aa775a708b28b1a3ad784e9d1f0c96227521bc29e99ddbfe05ff008b5d246",
+              "filename": "pool/main/d/dbus/dbus-user-session_1.16.2-2_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "lightdm",
+          "available": true,
+          "versions": [
+            {
+              "version": "1.32.0-6+deb13u1",
+              "architecture": "amd64",
+              "section": "x11",
+              "installed_size_kib": "820",
+              "archive_bytes": "164520",
+              "sha256": "7a02d0f6d61889f9c91038de4d628da0b632240c2dc34a00bb526198f30948b4",
+              "filename": "pool/updates/main/l/lightdm/lightdm_1.32.0-6+deb13u1_amd64.deb"
+            },
+            {
+              "version": "1.32.0-6+b2",
+              "architecture": "amd64",
+              "section": "x11",
+              "installed_size_kib": "818",
+              "archive_bytes": "164860",
+              "sha256": "a812e9897f78de52569a2d1a1ba46599af0f1483fa0a77b2ac8b7f2b4a3890a9",
+              "filename": "pool/main/l/lightdm/lightdm_1.32.0-6+b2_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "lightdm-gtk-greeter",
+          "available": true,
+          "versions": [
+            {
+              "version": "2.0.9-1",
+              "architecture": "amd64",
+              "section": "x11",
+              "installed_size_kib": "612",
+              "archive_bytes": "107448",
+              "sha256": "41a32218994406cbc74969d54d4ced7fb5701422d8943df7c6d0cb960b7867a4",
+              "filename": "pool/main/l/lightdm-gtk-greeter/lightdm-gtk-greeter_2.0.9-1_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "network-manager",
+          "available": true,
+          "versions": [
+            {
+              "version": "1.52.1-1",
+              "architecture": "amd64",
+              "section": "net",
+              "installed_size_kib": "7756",
+              "archive_bytes": "2247236",
+              "sha256": "1e1f7aab8916b1346d39c844688409184a589a9e7f8377f9932ad95ebb7aafea",
+              "filename": "pool/main/n/network-manager/network-manager_1.52.1-1_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "systemd-resolved",
+          "available": true,
+          "versions": [
+            {
+              "version": "257.13-1~deb13u1",
+              "architecture": "amd64",
+              "section": "admin",
+              "installed_size_kib": "916",
+              "archive_bytes": "361716",
+              "sha256": "cd8c1bf424def250b2c289859ee4513ddbe8b103b4fa0211dec21fe0d97e5f69",
+              "filename": "pool/main/s/systemd/systemd-resolved_257.13-1~deb13u1_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "wpasupplicant",
+          "available": true,
+          "versions": [
+            {
+              "version": "2:2.10-24",
+              "architecture": "amd64",
+              "section": "net",
+              "installed_size_kib": "3902",
+              "archive_bytes": "1426452",
+              "sha256": "99f50410baddebd421497703ad9b6d0e05deb3dfda99a96b2814f630d9b84498",
+              "filename": "pool/main/w/wpa/wpasupplicant_2.10-24_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "wireless-regdb",
+          "available": true,
+          "versions": [
+            {
+              "version": "2026.09.03-1~deb13u1",
+              "architecture": "all",
+              "section": "net",
+              "installed_size_kib": "39",
+              "archive_bytes": "12548",
+              "sha256": "a38e446ad81bc015c15d99e17af6c76ad1bafe507d2f28b869cbbbba86f94d55",
+              "filename": "pool/main/w/wireless-regdb/wireless-regdb_2026.09.03-1~deb13u1_all.deb"
+            }
+          ]
+        },
+        {
+          "package": "rfkill",
+          "available": true,
+          "versions": [
+            {
+              "version": "2.41.5-0+deb13u1",
+              "architecture": "amd64",
+              "section": "utils",
+              "installed_size_kib": "111",
+              "archive_bytes": "43944",
+              "sha256": "a3aa5a05997bed2b306168b0281226300fc816486537fa240861494058adbaad",
+              "filename": "pool/main/u/util-linux/rfkill_2.41.5-0+deb13u1_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "udisks2",
+          "available": true,
+          "versions": [
+            {
+              "version": "2.10.1-12.1+deb13u2",
+              "architecture": "amd64",
+              "section": "admin",
+              "installed_size_kib": "2806",
+              "archive_bytes": "450236",
+              "sha256": "52d8b25704b7bd43f8ec78468796c0f388c73bdec794c23d7201c94504a9973c",
+              "filename": "pool/main/u/udisks2/udisks2_2.10.1-12.1+deb13u2_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "gvfs-backends",
+          "available": true,
+          "versions": [
+            {
+              "version": "1.57.2-2+deb13u1",
+              "architecture": "amd64",
+              "section": "gnome",
+              "installed_size_kib": "1948",
+              "archive_bytes": "370112",
+              "sha256": "1657dc14e05088590172f2b0d89bccef28ce35923f8f65dae01802696359e9be",
+              "filename": "pool/main/g/gvfs/gvfs-backends_1.57.2-2+deb13u1_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "polkitd",
+          "available": true,
+          "versions": [
+            {
+              "version": "126-2",
+              "architecture": "amd64",
+              "section": "admin",
+              "installed_size_kib": "513",
+              "archive_bytes": "122468",
+              "sha256": "d5a9482759b4f7379eb0d83f7afb49b315165adcfd38ebb00512bb27b7cc5d74",
+              "filename": "pool/main/p/policykit-1/polkitd_126-2_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "pkexec",
+          "available": true,
+          "versions": [
+            {
+              "version": "126-2",
+              "architecture": "amd64",
+              "section": "admin",
+              "installed_size_kib": "61",
+              "archive_bytes": "24908",
+              "sha256": "04e7b9595d8e96ac6bd64b3f92cce00fdd3ae5546b3adf86d30b1b3b1b801314",
+              "filename": "pool/main/p/policykit-1/pkexec_126-2_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "pipewire",
+          "available": true,
+          "versions": [
+            {
+              "version": "1.4.2-1",
+              "architecture": "amd64",
+              "section": "net",
+              "installed_size_kib": "136",
+              "archive_bytes": "117876",
+              "sha256": "36b7421700912553db2acda062d7a171de097302be28dfc858a82e5f2f77dbda",
+              "filename": "pool/main/p/pipewire/pipewire_1.4.2-1_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "pipewire-pulse",
+          "available": true,
+          "versions": [
+            {
+              "version": "1.4.2-1",
+              "architecture": "amd64",
+              "section": "video",
+              "installed_size_kib": "62",
+              "archive_bytes": "24696",
+              "sha256": "aa2a09bffa060f9624ffdaf06cde07431a232f19d39802a9636ae941b343a3fc",
+              "filename": "pool/main/p/pipewire/pipewire-pulse_1.4.2-1_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "wireplumber",
+          "available": true,
+          "versions": [
+            {
+              "version": "0.5.8-2",
+              "architecture": "amd64",
+              "section": "video",
+              "installed_size_kib": "626",
+              "archive_bytes": "106952",
+              "sha256": "51ccbcec6479c292b10295136ede4f4514de019271c463fd89f66ab9ee428106",
+              "filename": "pool/main/w/wireplumber/wireplumber_0.5.8-2_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "libspa-0.2-bluetooth",
+          "available": true,
+          "versions": [
+            {
+              "version": "1.4.2-1",
+              "architecture": "amd64",
+              "section": "libs",
+              "installed_size_kib": "1593",
+              "archive_bytes": "422604",
+              "sha256": "c0b7711f04433f3fcc670a3c53b76f7330c159634388f09f1c799dd58742acff",
+              "filename": "pool/main/p/pipewire/libspa-0.2-bluetooth_1.4.2-1_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "alsa-utils",
+          "available": true,
+          "versions": [
+            {
+              "version": "1.2.14-1",
+              "architecture": "amd64",
+              "section": "sound",
+              "installed_size_kib": "2677",
+              "archive_bytes": "1140648",
+              "sha256": "1e2b5f31fc826e1af25e2a12e37cd8d361ff25feaf224c6bbef3cc5d6cd2596b",
+              "filename": "pool/main/a/alsa-utils/alsa-utils_1.2.14-1_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "upower",
+          "available": true,
+          "versions": [
+            {
+              "version": "1.90.9-1",
+              "architecture": "amd64",
+              "section": "admin",
+              "installed_size_kib": "321",
+              "archive_bytes": "94296",
+              "sha256": "0417b54999efcac640a797c1c78576253a0c847ba82df4cedca2add607c998ff",
+              "filename": "pool/main/u/upower/upower_1.90.9-1_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "power-profiles-daemon",
+          "available": true,
+          "versions": [
+            {
+              "version": "0.30-1.1",
+              "architecture": "amd64",
+              "section": "admin",
+              "installed_size_kib": "186",
+              "archive_bytes": "55840",
+              "sha256": "12c94dcb80a772226fe96ac7d88ddfd20bb7c066366427325aa01641e8518851",
+              "filename": "pool/main/p/power-profiles-daemon/power-profiles-daemon_0.30-1.1_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "wlsunset",
+          "available": true,
+          "versions": [
+            {
+              "version": "0.3.0-1",
+              "architecture": "amd64",
+              "section": "x11",
+              "installed_size_kib": "45",
+              "archive_bytes": "14084",
+              "sha256": "df3c859d1164fc6e2d9e52d4b76ca4319304448fa77d22c6d678a2d5433e44ca",
+              "filename": "pool/main/w/wlsunset/wlsunset_0.3.0-1_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "chromium",
+          "available": true,
+          "versions": [
+            {
+              "version": "156.0.8078.108-1~deb13u1",
+              "architecture": "amd64",
+              "section": "web",
+              "installed_size_kib": "324013",
+              "archive_bytes": "91724328",
+              "sha256": "38eb20bcd7ab672f92ac5214ade9cb12e5537c28c17eb53d8fb7c3429cbc86a8",
+              "filename": "pool/updates/main/c/chromium/chromium_156.0.8078.108-1~deb13u1_amd64.deb"
+            },
+            {
+              "version": "156.0.8078.79-1~deb13u1",
+              "architecture": "amd64",
+              "section": "web",
+              "installed_size_kib": "323964",
+              "archive_bytes": "91684936",
+              "sha256": "9325777fb842eafa3f992209ee6f1b69bad76c3311a88efd4d7772cec22e3795",
+              "filename": "pool/main/c/chromium/chromium_156.0.8078.79-1~deb13u1_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "chromium-sandbox",
+          "available": true,
+          "versions": [
+            {
+              "version": "156.0.8078.108-1~deb13u1",
+              "architecture": "amd64",
+              "section": "web",
+              "installed_size_kib": "421",
+              "archive_bytes": "162940",
+              "sha256": "6f08e197f7c53015b68906aa4c9bc4fb53ad48bdb1c3753a67310e16e37b3bef",
+              "filename": "pool/updates/main/c/chromium/chromium-sandbox_156.0.8078.108-1~deb13u1_amd64.deb"
+            },
+            {
+              "version": "156.0.8078.79-1~deb13u1",
+              "architecture": "amd64",
+              "section": "web",
+              "installed_size_kib": "420",
+              "archive_bytes": "161728",
+              "sha256": "5a265f12abaefe0c700ab6b4e5956b7e1b8f713720aaa253d7a3319631969898",
+              "filename": "pool/main/c/chromium/chromium-sandbox_156.0.8078.79-1~deb13u1_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "chromium-l10n",
+          "available": true,
+          "versions": [
+            {
+              "version": "156.0.8078.108-1~deb13u1",
+              "architecture": "all",
+              "section": "localization",
+              "installed_size_kib": "118949",
+              "archive_bytes": "8921808",
+              "sha256": "9db72f54ab354df648a4e565dd348de1841613857f364519410f431c92769d98",
+              "filename": "pool/updates/main/c/chromium/chromium-l10n_156.0.8078.108-1~deb13u1_all.deb"
+            },
+            {
+              "version": "156.0.8078.79-1~deb13u1",
+              "architecture": "all",
+              "section": "localization",
+              "installed_size_kib": "118948",
+              "archive_bytes": "8900096",
+              "sha256": "a8e155cfd157379087bf52a0962038e197d5bb9a9278f2a161d21a397d9003e9",
+              "filename": "pool/main/c/chromium/chromium-l10n_156.0.8078.79-1~deb13u1_all.deb"
+            }
+          ]
+        },
+        {
+          "package": "xdg-utils",
+          "available": true,
+          "versions": [
+            {
+              "version": "1.2.1-2",
+              "architecture": "all",
+              "section": "utils",
+              "installed_size_kib": "348",
+              "archive_bytes": "75840",
+              "sha256": "01dd31db093f1e810824519200112ec3fd447ba0341f7213244525eaa289355e",
+              "filename": "pool/main/x/xdg-utils/xdg-utils_1.2.1-2_all.deb"
+            }
+          ]
+        },
+        {
+          "package": "ca-certificates",
+          "available": true,
+          "versions": [
+            {
+              "version": "20250419+deb13u1",
+              "architecture": "all",
+              "section": "misc",
+              "installed_size_kib": "387",
+              "archive_bytes": "160720",
+              "sha256": "c10585ac22c7f617a73d394eea29ba71d0356f350ae973b19043d1b017f80f54",
+              "filename": "pool/main/c/ca-certificates/ca-certificates_20250419+deb13u1_all.deb"
+            }
+          ]
+        },
+        {
+          "package": "curl",
+          "available": true,
+          "versions": [
+            {
+              "version": "8.14.1-2+deb13u7",
+              "architecture": "amd64",
+              "section": "web",
+              "installed_size_kib": "495",
+              "archive_bytes": "270212",
+              "sha256": "135636bd8b713c582d33e50ec4e36ea55cc3c5da3f12bbeb6b87d2bcbd3a0649",
+              "filename": "pool/main/c/curl/curl_8.14.1-2+deb13u7_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "less",
+          "available": true,
+          "versions": [
+            {
+              "version": "668-1",
+              "architecture": "amd64",
+              "section": "text",
+              "installed_size_kib": "376",
+              "archive_bytes": "161148",
+              "sha256": "ba3c216e68298a2d375d4e386baa935e245f0f23ddb74502b12582f8de061d4f",
+              "filename": "pool/main/l/less/less_668-1_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "python3-pip",
+          "available": true,
+          "versions": [
+            {
+              "version": "25.1.1+dfsg-1",
+              "architecture": "all",
+              "section": "python",
+              "installed_size_kib": "10166",
+              "archive_bytes": "1456608",
+              "sha256": "065695050e5fe10f162201a5bbe8759837427c76c95b5fe57b0701bcd6070c56",
+              "filename": "pool/main/p/python-pip/python3-pip_25.1.1+dfsg-1_all.deb"
+            }
+          ]
+        },
+        {
+          "package": "python-is-python3",
+          "available": true,
+          "versions": [
+            {
+              "version": "3.13.3-1",
+              "architecture": "all",
+              "section": "python",
+              "installed_size_kib": "16",
+              "archive_bytes": "3204",
+              "sha256": "41ad22686c742a5585b1d9448df7f3dc1ea51f26ca94abdbeb91fd0e6e8dd2a9",
+              "filename": "pool/main/w/what-is-python/python-is-python3_3.13.3-1_all.deb"
+            }
+          ]
+        },
+        {
+          "package": "qt6-translations-l10n",
+          "available": true,
+          "versions": [
+            {
+              "version": "6.8.2-2",
+              "architecture": "all",
+              "section": "localization",
+              "installed_size_kib": "14169",
+              "archive_bytes": "1742184",
+              "sha256": "71bae66d3b96094a6885ff0b95dc400068bb2a33b91a4fa8c3aff7e4e41fd85a",
+              "filename": "pool/main/q/qt6-translations/qt6-translations-l10n_6.8.2-2_all.deb"
+            }
+          ]
+        },
+        {
+          "package": "fonts-noto-color-emoji",
+          "available": true,
+          "versions": [
+            {
+              "version": "2.051-0+deb13u1",
+              "architecture": "all",
+              "section": "fonts",
+              "installed_size_kib": "11013",
+              "archive_bytes": "10110428",
+              "sha256": "03141cd51c0e9ff8ad858fcf2d8234f8a00ae4d7a0872df43a71519359c54e8c",
+              "filename": "pool/main/f/fonts-noto-color-emoji/fonts-noto-color-emoji_2.051-0+deb13u1_all.deb"
+            }
+          ]
+        },
+        {
+          "package": "calamares",
+          "available": true,
+          "versions": [
+            {
+              "version": "3.3.14-1",
+              "architecture": "amd64",
+              "section": "utils",
+              "installed_size_kib": "11072",
+              "archive_bytes": "4229772",
+              "sha256": "8e124c35d726dca93d90880f8a7dc55e6fc5cf5efb7d8ad2234b86d9188af801",
+              "filename": "pool/main/c/calamares/calamares_3.3.14-1_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "dosfstools",
+          "available": true,
+          "versions": [
+            {
+              "version": "4.2-1.2",
+              "architecture": "amd64",
+              "section": "otherosfs",
+              "installed_size_kib": "310",
+              "archive_bytes": "133092",
+              "sha256": "628551496a02e80eee83054b9c696b06ba8177159bf0afe9a5b4ab2fb94b1b41",
+              "filename": "pool/main/d/dosfstools/dosfstools_4.2-1.2_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "squashfs-tools",
+          "available": true,
+          "versions": [
+            {
+              "version": "1:4.6.1-1",
+              "architecture": "amd64",
+              "section": "kernel",
+              "installed_size_kib": "494",
+              "archive_bytes": "193888",
+              "sha256": "0e185122f5858132bbc709e26228ba28cf7f0c41f6ed26e3f55f518f2a53b59d",
+              "filename": "pool/main/s/squashfs-tools/squashfs-tools_4.6.1-1_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "plymouth",
+          "available": true,
+          "versions": [
+            {
+              "version": "24.004.60-5",
+              "architecture": "amd64",
+              "section": "misc",
+              "installed_size_kib": "763",
+              "archive_bytes": "141764",
+              "sha256": "8b452ef36409edf221dcdcc6397f830c5ab73532b3d0f4385321f80674153fd7",
+              "filename": "pool/main/p/plymouth/plymouth_24.004.60-5_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "plymouth-label",
+          "available": true,
+          "versions": [
+            {
+              "version": "24.004.60-5",
+              "architecture": "amd64",
+              "section": "misc",
+              "installed_size_kib": "62",
+              "archive_bytes": "17240",
+              "sha256": "9698da6e8893293b863afc21ef2bd9526cef0ed6ee5bcf25b008315327b1d349",
+              "filename": "pool/main/p/plymouth/plymouth-label_24.004.60-5_amd64.deb"
+            }
+          ]
+        }
+      ],
+      "firmware": [
+        {
+          "package": "firmware-linux-free",
+          "available": true,
+          "versions": [
+            {
+              "version": "20241210-2",
+              "architecture": "all",
+              "section": "kernel",
+              "installed_size_kib": "96",
+              "archive_bytes": "17832",
+              "sha256": "0b7c194014d9344363c6be5fabbb808cf72a3099b4ba57ec3af2144c29f56db3",
+              "filename": "pool/main/f/firmware-free/firmware-linux-free_20241210-2_all.deb"
+            }
+          ]
+        },
+        {
+          "package": "firmware-amd-graphics",
+          "available": true,
+          "versions": [
+            {
+              "version": "20250410-2",
+              "architecture": "all",
+              "section": "non-free-firmware/kernel",
+              "installed_size_kib": "91908",
+              "archive_bytes": "15087716",
+              "sha256": "22fa89a699044d92e54c9a3b6d737da4f474245fa2001d3cbc039b74d56ac933",
+              "filename": "pool/non-free-firmware/f/firmware-nonfree/firmware-amd-graphics_20250410-2_all.deb"
+            }
+          ]
+        },
+        {
+          "package": "firmware-intel-graphics",
+          "available": true,
+          "versions": [
+            {
+              "version": "20250410-2",
+              "architecture": "all",
+              "section": "non-free-firmware/kernel",
+              "installed_size_kib": "28978",
+              "archive_bytes": "6419104",
+              "sha256": "253d624068b361cfbc43c88b64ec0904fd14de1b704f89bdbe457a2e7edba2dc",
+              "filename": "pool/non-free-firmware/f/firmware-nonfree/firmware-intel-graphics_20250410-2_all.deb"
+            }
+          ]
+        },
+        {
+          "package": "firmware-intel-misc",
+          "available": true,
+          "versions": [
+            {
+              "version": "20250410-2",
+              "architecture": "all",
+              "section": "non-free-firmware/kernel",
+              "installed_size_kib": "13520",
+              "archive_bytes": "1868120",
+              "sha256": "90c04a9fc6443f834290b8c3e51d12a95ece465e83aabe4cd32343be7aee768f",
+              "filename": "pool/non-free-firmware/f/firmware-nonfree/firmware-intel-misc_20250410-2_all.deb"
+            }
+          ]
+        },
+        {
+          "package": "firmware-intel-sound",
+          "available": true,
+          "versions": [
+            {
+              "version": "20250410-2",
+              "architecture": "all",
+              "section": "non-free-firmware/kernel",
+              "installed_size_kib": "4362",
+              "archive_bytes": "831516",
+              "sha256": "d88fc3b895f4d55f463a27b7b6f94d0a79581f268611aa580906bcd9bb067ed4",
+              "filename": "pool/non-free-firmware/f/firmware-nonfree/firmware-intel-sound_20250410-2_all.deb"
+            }
+          ]
+        },
+        {
+          "package": "firmware-iwlwifi",
+          "available": true,
+          "versions": [
+            {
+              "version": "20250410-2",
+              "architecture": "all",
+              "section": "non-free-firmware/kernel",
+              "installed_size_kib": "114123",
+              "archive_bytes": "16693476",
+              "sha256": "ec0e18c0214abb1402b244c41e8f6769ffb3f4d75486536c007c5bef95f08cf5",
+              "filename": "pool/non-free-firmware/f/firmware-nonfree/firmware-iwlwifi_20250410-2_all.deb"
+            }
+          ]
+        },
+        {
+          "package": "firmware-atheros",
+          "available": true,
+          "versions": [
+            {
+              "version": "20250410-2",
+              "architecture": "all",
+              "section": "non-free-firmware/kernel",
+              "installed_size_kib": "97239",
+              "archive_bytes": "29474828",
+              "sha256": "8387a45e9307052858185620ab30efebbf9660b072d6c8309673bf112e291f35",
+              "filename": "pool/non-free-firmware/f/firmware-nonfree/firmware-atheros_20250410-2_all.deb"
+            }
+          ]
+        },
+        {
+          "package": "firmware-brcm80211",
+          "available": true,
+          "versions": [
+            {
+              "version": "20250410-2",
+              "architecture": "all",
+              "section": "non-free-firmware/kernel",
+              "installed_size_kib": "18280",
+              "archive_bytes": "5379304",
+              "sha256": "266cc703e2299f5253fd1ff9a1fd625d85a2c8e5a88b1a65fcc190ac384ce3d7",
+              "filename": "pool/non-free-firmware/f/firmware-nonfree/firmware-brcm80211_20250410-2_all.deb"
+            }
+          ]
+        },
+        {
+          "package": "firmware-realtek",
+          "available": true,
+          "versions": [
+            {
+              "version": "20250410-2",
+              "architecture": "all",
+              "section": "non-free-firmware/kernel",
+              "installed_size_kib": "19187",
+              "archive_bytes": "2859648",
+              "sha256": "925755a9b0891c7dc39bbb73d28ab8f7193d37303b5022e8bc9d458b9b4aaa4e",
+              "filename": "pool/non-free-firmware/f/firmware-nonfree/firmware-realtek_20250410-2_all.deb"
+            }
+          ]
+        },
+        {
+          "package": "firmware-mediatek",
+          "available": true,
+          "versions": [
+            {
+              "version": "20250410-2",
+              "architecture": "all",
+              "section": "non-free-firmware/kernel",
+              "installed_size_kib": "46319",
+              "archive_bytes": "19598740",
+              "sha256": "957f82d72d413f4577f45bfad03237b1dd6f8693eddc226ac452f9c5d4187012",
+              "filename": "pool/non-free-firmware/f/firmware-nonfree/firmware-mediatek_20250410-2_all.deb"
+            }
+          ]
+        },
+        {
+          "package": "firmware-misc-nonfree",
+          "available": true,
+          "versions": [
+            {
+              "version": "20250410-2",
+              "architecture": "all",
+              "section": "non-free-firmware/kernel",
+              "installed_size_kib": "13232",
+              "archive_bytes": "4330568",
+              "sha256": "351924ccf5fe3ec5c3e68ae1b283baf6b1674cedca07b0ebf0014c74faba43df",
+              "filename": "pool/non-free-firmware/f/firmware-nonfree/firmware-misc-nonfree_20250410-2_all.deb"
+            }
+          ]
+        },
+        {
+          "package": "firmware-sof-signed",
+          "available": true,
+          "versions": [
+            {
+              "version": "2025.01-1",
+              "architecture": "all",
+              "section": "non-free-firmware/kernel",
+              "installed_size_kib": "35000",
+              "archive_bytes": "1377152",
+              "sha256": "3a74157bd612ef9e408b80f09e751274698ecefef77c3e302a6462728cc90797",
+              "filename": "pool/non-free-firmware/f/firmware-sof/firmware-sof-signed_2025.01-1_all.deb"
+            }
+          ]
+        },
+        {
+          "package": "intel-microcode",
+          "available": true,
+          "versions": [
+            {
+              "version": "3.20260925.1~deb13u1",
+              "architecture": "amd64",
+              "section": "non-free-firmware/admin",
+              "installed_size_kib": "22103",
+              "archive_bytes": "13063164",
+              "sha256": "af371a52462dc3cf35ce6c08cc495cc7d79b7b2f8e4318b3b9461a27732933a1",
+              "filename": "pool/non-free-firmware/i/intel-microcode/intel-microcode_3.20260925.1~deb13u1_amd64.deb"
+            },
+            {
+              "version": "3.20250812.1~deb13u1",
+              "architecture": "amd64",
+              "section": "non-free-firmware/admin",
+              "installed_size_kib": "19295",
+              "archive_bytes": "11548812",
+              "sha256": "7cf3e9141eb155b7504342ae7f65bd19bc69a8dee5f2f7f415c4ff30360775f4",
+              "filename": "pool/updates/non-free-firmware/i/intel-microcode/intel-microcode_3.20250812.1~deb13u1_amd64.deb"
+            }
+          ]
+        },
+        {
+          "package": "amd64-microcode",
+          "available": true,
+          "versions": [
+            {
+              "version": "3.20250311.1",
+              "architecture": "amd64",
+              "section": "non-free-firmware/admin",
+              "installed_size_kib": "698",
+              "archive_bytes": "277532",
+              "sha256": "75e0acd561969e0ec23ae4063ba7b87443f0312b66f59adf04212bcb0588e96d",
+              "filename": "pool/non-free-firmware/a/amd64-microcode/amd64-microcode_3.20250311.1_amd64.deb"
+            }
+          ]
+        }
+      ]
+    },
+    "metadata": [
+      {
+        "file_role": "InRelease",
+        "bytes": 47340,
+        "sha256": "5a8ffd26c13fb20c516c10bcb08ac6c7c6c4514162d561daf757f07591e322c5"
+      },
+      {
+        "file_role": "InRelease",
+        "bytes": 140420,
+        "sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870"
+      },
+      {
+        "file_role": "InRelease",
+        "bytes": 43409,
+        "sha256": "1b1703649814217b262bb20c24754a139358e6d18d242ba4932f34fe1bf8e545"
+      }
+    ]
+  },
+  "exact_core": {
+    "schema": 1,
+    "status": "passed",
+    "returncode": 0,
+    "selected_direct_packages": [
+      "alsa-utils",
+      "amd64-microcode",
+      "ca-certificates",
+      "calamares",
+      "chromium",
+      "chromium-l10n",
+      "chromium-sandbox",
+      "curl",
+      "dbus-user-session",
+      "dosfstools",
+      "firmware-amd-graphics",
+      "firmware-atheros",
+      "firmware-brcm80211",
+      "firmware-intel-graphics",
+      "firmware-intel-misc",
+      "firmware-intel-sound",
+      "firmware-iwlwifi",
+      "firmware-linux-free",
+      "firmware-mediatek",
+      "firmware-misc-nonfree",
+      "firmware-realtek",
+      "firmware-sof-signed",
+      "fonts-dejavu-core",
+      "fonts-noto-color-emoji",
+      "gvfs-backends",
+      "intel-microcode",
+      "karyo-appcenter-catalog=0.1.0-1",
+      "karyo-appcenter=0.1.0-1",
+      "karyo-archive-rar=0.1.0-1",
+      "karyo-archive=0.1.0-1",
+      "karyo-calculator=0.1.0-1",
+      "karyo-camera=0.1.0-1",
+      "karyo-clock=0.1.0-1",
+      "karyo-editor=0.1.0-1",
+      "karyo-files=0.1.0-1",
+      "karyo-fonts=0.1.0-1",
+      "karyo-linux-boot-artwork=0.1.0-1",
+      "karyo-linux-boot-policy=0.1.0-1",
+      "karyo-linux-browser-defaults=0.1.0-1",
+      "karyo-linux-installer=0.1.0-4",
+      "karyo-linux-session-policy=0.1.0-2",
+      "karyo-lock=0.1.0-1",
+      "karyo-monitor=0.1.0-1",
+      "karyo-photos=0.1.0-1",
+      "karyo-player=0.1.0-1",
+      "karyo-profile-accounts=0.1.3-2",
+      "karyo-profile-clipboard=0.1.3-2",
+      "karyo-profile-host=0.1.3-2",
+      "karyo-profile-lightdm=0.1.3-2",
+      "karyo-profile-login=0.1.0-1",
+      "karyo-profile-networkd=0.1.3-2",
+      "karyo-profile-password-sync=0.1.3-2",
+      "karyo-profile-runtime=0.1.3-3",
+      "karyo-profile-session=0.1.3-2",
+      "karyo-reader=0.1.0-1",
+      "karyo-session-entry=0.1.0-1",
+      "karyo-session=0.1.0-1",
+      "karyo-settings=0.1.0-1",
+      "karyo-shell=0.1.0-1",
+      "karyo-snip=0.1.0-1",
+      "karyo-software=0.1.0-1",
+      "karyo-style=0.1.0-1",
+      "karyo-terminal=0.1.0-1",
+      "karyo-vmware-session=0.1.1-1",
+      "karyo-vmware-shared-folders=0.1.0-1",
+      "karyo-vmware-shutdown=0.1.0-1",
+      "karyo-xclipboard=0.1.0-1",
+      "labwc=0.8.3-1+karyo12",
+      "less",
+      "libspa-0.2-bluetooth",
+      "libwlroots-0.18=0.18.2-3+karyo4",
+      "lightdm",
+      "lightdm-gtk-greeter",
+      "linux-image-amd64",
+      "live-boot",
+      "live-config",
+      "live-config-systemd",
+      "locales",
+      "network-manager",
+      "pipewire",
+      "pipewire-pulse",
+      "pkexec",
+      "plymouth",
+      "plymouth-label",
+      "polkitd",
+      "power-profiles-daemon",
+      "python-is-python3",
+      "python3-pip",
+      "qt6-translations-l10n",
+      "rfkill",
+      "squashfs-tools",
+      "sudo",
+      "systemd-resolved",
+      "systemd-sysv",
+      "udisks2",
+      "upower",
+      "user-setup",
+      "wireless-regdb",
+      "wireplumber",
+      "wlsunset",
+      "wpasupplicant",
+      "xdg-utils",
+      "xserver-xorg-core",
+      "xserver-xorg-input-libinput"
+    ],
+    "planned_installations": 910,
+    "host_status_unchanged": true,
+    "simulation_sha256": "691b03464e5f3fd19a1fc1b29979eed5c1953b93788df592dc81c9ce2ae598c9",
+    "scope": "Exact Standard core preview empty-status APT simulation; no install or hardware acceptance"
+  },
+  "binding": {
+    "recipe_sha256": "b8bb4e708da4a7f06803c868d56186dd3ace85b5e3f2b95dfb2c3f5063ca3b1d",
+    "signed_manifest_sha256": "8f4db6ce2883188747ed06cf7fc4a687eb8a6b1460571b92a7f92202b1aa89bd",
+    "archive_inputs": 49,
+    "archive_role": "installation-media with temporary QA signing key"
+  },
+  "earlier_broad_cohort": {
+    "first_attempt": "Incomplete: optional RAR extension requires 7zip-rar from Debian non-free",
+    "changed_input": "Explicit official non-free area; no signing bypass or package replacement",
+    "after_changed_input": {
+      "status": "passed",
+      "planned_installations": 934,
+      "simulation_sha256": "163c4ffd6b558930c1cd842dfdfd8de80042a9065e2c45976a26be6fa279e5b2"
+    }
+  },
+  "open_gates": [
+    "External password-manager input and final Standard composition",
+    "Genuine exact core image generation and real boot/install",
+    "Physical firmware/driver behavior",
+    "Final distribution upgrade and release key/channel"
+  ],
+  "installer4": {
+    "source_revision": "0d61bb34128c89c38c30dcd6abcc884af2ac5579",
+    "artifact": {
+      "file": "karyo-linux-installer_0.1.0-4_amd64.deb",
+      "sha256": "82f35f500588bf04a682d3c9ca11d97cba97bf9acfd4ea44fb14c95e9864b934",
+      "bytes": 19872
+    },
+    "validation": {
+      "ctest": "passed",
+      "ctest_scope": "all",
+      "ctest_regex": null
+    }
+  }
+}

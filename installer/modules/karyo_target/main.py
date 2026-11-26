@@ -4,6 +4,8 @@ import os
 from pathlib import Path
 import re
 import stat
+import shlex
+import tempfile
 
 LIVE_FILES = (
     'etc/systemd/system/lightdm.service.d/20-karyo-live.conf',
@@ -39,10 +41,67 @@ def target_path(root, relative):
     return root / relative
 
 
+
+def keyboard_defaults(text):
+    """Extend native installer choices without executing shell configuration."""
+    keys = ('XKBLAYOUT', 'XKBVARIANT', 'XKBOPTIONS')
+    values = {}
+    lines = text.splitlines()
+    for line in lines:
+        match = re.match(r'^\s*(?:export\s+)?(XKBLAYOUT|XKBVARIANT|XKBOPTIONS)\s*=(.*)$', line)
+        if match:
+            words = shlex.split(match[2], comments=True, posix=True)
+            if len(words) > 1:
+                raise ValueError('Invalid target keyboard assignment')
+            value = words[0] if words else ''
+            if not re.fullmatch(r'[A-Za-z0-9_+,:-]*', value):
+                raise ValueError('Unsupported target keyboard value')
+            values[match[1]] = value
+    layouts = values.get('XKBLAYOUT', 'us').split(',')
+    if not all(layouts) or len(layouts) > 4:
+        raise ValueError('The target keyboard must have one to four layouts')
+    variants = values.get('XKBVARIANT', '').split(',')
+    if len(variants) > len(layouts):
+        raise ValueError('Target keyboard variants do not match its layouts')
+    variants += [''] * (len(layouts) - len(variants))
+    for layout in ('us', 'ru'):
+        if layout not in layouts and len(layouts) < 4:
+            layouts.append(layout);variants.append('')
+    options = [v for v in values.get('XKBOPTIONS', '').split(',') if v]
+    if len(layouts) > 1 and not any(v.startswith('grp:') for v in options):
+        options.append('grp:alt_shift_toggle')
+    chosen = dict(XKBLAYOUT=','.join(layouts), XKBVARIANT=','.join(variants), XKBOPTIONS=','.join(options))
+    # Remove only the three managed assignments; retain comments, model and
+    # unrelated native configuration. A repeated application is byte-stable.
+    kept = [line for line in lines if not re.match(r'^\s*(?:export\s+)?(?:XKBLAYOUT|XKBVARIANT|XKBOPTIONS)\s*=', line)]
+    return '\n'.join(kept + [key + '="' + chosen[key] + '"' for key in keys]) + '\n'
+
+
+def configure_keyboard(root):
+    directory = target_path(root, 'etc/default')
+    directory.mkdir(exist_ok=True)
+    path = target_path(root, 'etc/default/keyboard')
+    if path.is_symlink() or (path.exists() and not path.is_file()):
+        raise ValueError('Unexpected target keyboard configuration object')
+    original = path.read_text() if path.exists() else ''
+    updated = keyboard_defaults(original)
+    if updated == original:
+        return
+    descriptor, temporary = tempfile.mkstemp(prefix='.karyo-keyboard-', dir=directory)
+    try:
+        with os.fdopen(descriptor, 'w') as stream:
+            stream.write(updated);stream.flush();os.fsync(stream.fileno())
+            os.fchmod(stream.fileno(), 0o644)
+        os.replace(temporary, path)
+    finally:
+        if os.path.exists(temporary):os.unlink(temporary)
+
+
 def configure_target(root, username, call):
     root = Path(root).resolve(strict=True)
     if root == Path('/') or not root.is_dir():raise ValueError('Use the mounted installation target')
     configured_account(root, username)
+    configure_keyboard(root)
     # The squashfs source has no live account. Never delete arbitrary users or
     # homes to make a target look clean. Unexpected accounts stop installation.
     for relative in LIVE_FILES:

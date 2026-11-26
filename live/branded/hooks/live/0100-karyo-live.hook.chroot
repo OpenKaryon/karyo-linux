@@ -1,0 +1,8 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+set -eu
+# live-config deliberately skips user creation if this recommended package is
+# absent. The minimal image disables recommends, so select it explicitly.
+test -x /usr/lib/user-setup/user-setup-apply
+systemctl enable NetworkManager.service NetworkManager-wait-online.service systemd-resolved.service
+systemctl enable lightdm.service karyo-live-prepare.service

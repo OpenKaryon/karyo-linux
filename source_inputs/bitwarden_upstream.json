@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "source": {
+    "url": "https://github.com/bitwarden/clients.git",
+    "revision": "28b247ac34877882aaef4faea082a9f3bb201114"
+  }
+}

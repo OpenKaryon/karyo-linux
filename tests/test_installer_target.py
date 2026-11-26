@@ -50,3 +50,30 @@ class InstallerTargetTest(unittest.TestCase):
                 module.configure_target(root,'owner',lambda argv:calls.append(argv))
             self.assertFalse(calls)
             self.assertTrue(all((root / name).exists() for name in module.LIVE_FILES))
+
+
+class KeyboardDefaultsTest(unittest.TestCase):
+    def test_selected_variant_and_unrelated_options_survive(self):
+        before = '# selected by installer\nXKBMODEL="pc105"\nXKBLAYOUT="de"\nXKBVARIANT="nodeadkeys"\nXKBOPTIONS="compose:ralt"\n'
+        result = module.keyboard_defaults(before)
+        self.assertIn('XKBLAYOUT="de,us,ru"', result)
+        self.assertIn('XKBVARIANT="nodeadkeys,,"', result)
+        self.assertIn('XKBOPTIONS="compose:ralt,grp:alt_shift_toggle"', result)
+        self.assertIn('XKBMODEL="pc105"', result)
+        self.assertIn('# selected by installer', result)
+        self.assertEqual(module.keyboard_defaults(result), result)
+
+    def test_russian_first_and_explicit_switch_remain(self):
+        result = module.keyboard_defaults('XKBLAYOUT=ru\nXKBOPTIONS=grp:caps_toggle\n')
+        self.assertIn('XKBLAYOUT="ru,us"', result)
+        self.assertIn('XKBOPTIONS="grp:caps_toggle"', result)
+
+    def test_four_selected_layouts_are_not_replaced(self):
+        result = module.keyboard_defaults('XKBLAYOUT=de,fr,gb,pl\nXKBVARIANT=,oss,,\n')
+        self.assertIn('XKBLAYOUT="de,fr,gb,pl"', result)
+        self.assertIn('XKBVARIANT=",oss,,"', result)
+
+    def test_missing_config_gets_shared_defaults(self):
+        result = module.keyboard_defaults('')
+        self.assertIn('XKBLAYOUT="us,ru"', result)
+        self.assertIn('grp:alt_shift_toggle', result)

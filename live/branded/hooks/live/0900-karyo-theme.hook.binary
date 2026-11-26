@@ -1,0 +1,15 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+set -eu
+# live-build shares its grub-pc template for BIOS and EFI. Copy only artwork
+# from the already selected chroot package; keep its generated kernel entries.
+source_dir=chroot/usr/share/grub/themes/karyo
+target_dir=binary/boot/grub/live-theme
+test -r "$source_dir/theme.txt"
+test -r "$source_dir/cell_background.png"
+mkdir -p "$target_dir"
+cp -a "$source_dir/." "$target_dir/"
+for config in config.cfg theme.cfg grub.cfg; do
+    test -r "binary/boot/grub/$config"
+    grub-script-check "binary/boot/grub/$config"
+done

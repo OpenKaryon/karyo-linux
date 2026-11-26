@@ -1,0 +1,19 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+set -eu
+# This image explicitly selects the boot policy. Fail rather than silently
+# producing an unthemed initramfs if that selection or its payload is missing.
+test "$(plymouth-set-default-theme)" = karyo
+test -r /usr/share/plymouth/themes/karyo/karyo.script
+update-initramfs -u -k all
+listing=$(mktemp)
+trap 'rm -f "$listing"' EXIT HUP INT TERM
+found=no
+for initrd in /boot/initrd.img-*; do
+    test -f "$initrd" || continue
+    lsinitramfs "$initrd" > "$listing"
+    grep -Fxq usr/share/plymouth/themes/karyo/karyo.script "$listing"
+    grep -Fxq usr/share/plymouth/themes/karyo/karyo.plymouth "$listing"
+    found=yes
+done
+test "$found" = yes

@@ -96,3 +96,18 @@ After normal shutdown, its disk and firmware variables booted without ISO or
 NIC to password login, full Home and a working terminal. The original SquashFS
 was unchanged by the live APT update: this closes the engine/mount diagnostic,
 while the fresh image dependency-closure gate remains open.
+
+Installer v4 extends the target's native keyboard selection with English (US)
+and Russian when the four-layout limit permits. The selected layout stays first,
+its variant remains aligned, and explicit group switching/unrelated options are
+retained. Alt+Shift is added only when multiple layouts have no group switch.
+This is initial target configuration after the native keyboard module, not a
+login or package-upgrade rewrite. The same target job serves both editions;
+user session.env remains higher priority in DE. Live layout defaults are a
+separate image input and are not inferred from this target operation.
+
+The upstream [keyboard configuration](https://github.com/calamares/calamares/blob/v3.3.14/src/modules/keyboard/keyboard.conf)
+provides native Debian keyboard-file writing but no additional-layout default;
+the small target transformation retains that native file rather than replacing
+the whole keyboard module. Actual installed Settings and key switching remain
+required in addition to the focused preservation cases.

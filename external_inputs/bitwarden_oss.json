@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "kind": "external-deb-lock-record",
+  "role": "desktop-password-manager",
+  "status": "native package install and clean ordinary first launch observed; image/release gates open",
+  "provider": "Bitwarden upstream OSS desktop build",
+  "release": "desktop-v2026.11.0",
+  "release_url": "https://github.com/bitwarden/clients/releases/tag/desktop-v2026.11.0",
+  "published_at": "2026-11-19T20:49:07Z",
+  "release_target_commit": "28b247ac34877882aaef4faea082a9f3bb201114",
+  "artifact": {
+    "file": "oss-Bitwarden-2026.11.0-amd64.deb",
+    "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.0/oss-Bitwarden-2026.11.0-amd64.deb",
+    "bytes": 129552832,
+    "sha256": "ab9e0fda0fed3787517c1919966271831f888cfbee711adeaf3e1afb57eb4a8f"
+  },
+  "native_package": {
+    "Package": "bitwarden",
+    "Version": "2026.11.0",
+    "Architecture": "amd64",
+    "Depends": "libnotify4, libxtst6, libnss3, libxss1",
+    "Recommends": "libappindicator3-1",
+    "Installed-Size": "441549",
+    "Homepage": "https://bitwarden.com"
+  },
+  "upstream_license_inputs": [
+    {
+      "file": "LICENSE.txt",
+      "source": "https://raw.githubusercontent.com/bitwarden/clients/desktop-v2026.11.0/LICENSE.txt",
+      "sha256": "01fe7fd5a624e6a81557ff4b76c4a7b9a3d89c6a1b58083b74aff7bce843bb41"
+    },
+    {
+      "file": "LICENSE_GPL.txt",
+      "source": "https://raw.githubusercontent.com/bitwarden/clients/desktop-v2026.11.0/LICENSE_GPL.txt",
+      "sha256": "b98fbb37db5b23bc5cfdcd16793206a5a7120a7b01f75374e5e0888376e4691c"
+    }
+  ],
+  "client_state": "No accounts, vaults, server overrides or provisioning supplied",
+  "source_review": "GPL v3 is the upstream default outside its commercial directory; dependency notices and corresponding-source/redistribution completeness remain a release gate",
+  "image_roles": [
+    "standard",
+    "workstation-home",
+    "workstation-work"
+  ],
+  "source_preparation": {
+    "recipe": "source_inputs/bitwarden_upstream.json",
+    "snapshot": {
+      "schema": 1,
+      "kind": "source-snapshot",
+      "builder_version": "0.1.0",
+      "source": {
+        "url": "https://github.com/bitwarden/clients.git",
+        "revision": "28b247ac34877882aaef4faea082a9f3bb201114"
+      },
+      "external_symlinks": {},
+      "recipe_sha256": "5248d6e094ef814cd22d10b4adb94860c1a9b5f958c86332e2fe314b464a529c",
+      "source_date_epoch": 1794930314,
+      "git_version": "git version 2.47.3",
+      "modules": [
+        {
+          "path": ".",
+          "url": "https://github.com/bitwarden/clients.git",
+          "revision": "28b247ac34877882aaef4faea082a9f3bb201114",
+          "tree": "6aad0aec0108843816471674a4073e5ef78c71f4"
+        }
+      ],
+      "members": 10093,
+      "lfs": [],
+      "build_ready": true,
+      "archive": {
+        "file": "source.tar.gz",
+        "sha256": "0079b262d45fdfa5ffaee0e43e0553a457866938b1e347e6ff7c924fecee94d1",
+        "bytes": 55132279
+      },
+      "exporter_sha256": "baa7e5b73a8e498498c444b516ababbfb1d1c740bf05548e2d670ed3bc869c63"
+    },
+    "root_license_sha256": {
+      "LICENSE.txt": "01fe7fd5a624e6a81557ff4b76c4a7b9a3d89c6a1b58083b74aff7bce843bb41",
+      "LICENSE_BITWARDEN.txt": "955ba776275f22852e50034ca83acff1e9fffea58e7ffde9f5d1b0c6f0bce79a",
+      "LICENSE_GPL.txt": "b98fbb37db5b23bc5cfdcd16793206a5a7120a7b01f75374e5e0888376e4691c"
+    },
+    "commercial_directory_regular_files": 1116,
+    "scope": "Exact upstream tree/source inventory, not a rebuild or GPL-only redistribution approval",
+    "public_source_mirror": "Not prepared: full upstream snapshot also contains separately licensed commercial source"
+  }
+}

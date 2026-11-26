@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Administrative overrides. Existing explicit Plymouth/GRUB theme choices win.
+KARYO_BOOT_APPEARANCE=auto
+KARYO_BOOT_QUIET=yes

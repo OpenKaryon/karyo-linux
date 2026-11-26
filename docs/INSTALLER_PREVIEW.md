@@ -89,3 +89,10 @@ not a complete successful Calamares pass. A fresh image with the corrected
 installer and dependency closure still needs both full installation gates.
 Raw installer logs can contain generated credential hashes even for disposable
 QA accounts; this receipt deliberately contains no such logs or account data.
+
+The v3 live-engine UEFI attempt subsequently completed offline, including
+native EFI installation, fallback loader, GRUB generation and all unmount jobs.
+After normal shutdown, its disk and firmware variables booted without ISO or
+NIC to password login, full Home and a working terminal. The original SquashFS
+was unchanged by the live APT update: this closes the engine/mount diagnostic,
+while the fresh image dependency-closure gate remains open.

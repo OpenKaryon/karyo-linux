@@ -1,0 +1,13 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+set -eu
+if [ "$1" = configure ]; then
+    /usr/sbin/karyo-linux-boot-policy configure
+    dpkg-trigger --no-await update-initramfs
+    # Image/installer chroots generate their own final GRUB configuration.
+    result=0
+    ischroot || result=$?
+    if [ "$result" -eq 1 ] && [ -d /boot/grub ]; then
+        /usr/sbin/update-grub
+    fi
+fi

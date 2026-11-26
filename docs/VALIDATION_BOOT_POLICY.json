@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "native_base": "Debian 13 amd64, own disposable QA VM",
+  "native": {
+    "scope": "Native package install/remove/upgrade/purge, no actual boot claim",
+    "cases": [
+      "fresh adoption and native generated GRUB passed",
+      "remove resets only adopted theme; retained wrapper inactive",
+      "real version upgrade preserves administrator theme and conffile choice",
+      "purge keeps independently selected Plymouth theme and unrelated setting"
+    ],
+    "baseline_restored": true,
+    "result": "passed within stated scope",
+    "fixture_sha256": "9caeaa7349cd08a1c9adbf198cb0747d05cc9a2041624ed5e0415b3f700c38cc",
+    "original_plymouth_configuration_sha256": "54f922cfc58d50bb3acf5ee51118d9eaa9f516dcab6e0c7b3bf98b659351be91",
+    "original_grub_configuration_sha256": "c7d16c92521cd0695aecc1492c85a3a73c6f91819a5c16983e4836caa16a6b74"
+  },
+  "packages": {
+    "release": {
+      "source_revision": "b5a9ffb01f980458e36fe650f091fee7f40a4a35",
+      "version": "0.1.0-1",
+      "artifact": {
+        "file": "karyo-linux-boot-policy_0.1.0-1_amd64.deb",
+        "sha256": "64d348d0dedd6b3628327e8c33bc06d6d2031311c521ab47e67d43300e1213c2",
+        "bytes": 14688
+      },
+      "sdk_image_id": "sha256:d1c38a4057494dc0174c33edc5582ead9acde3396d6e84037d3718c872439f58",
+      "validation": {
+        "ctest": "passed",
+        "ctest_scope": "all",
+        "ctest_regex": null
+      }
+    },
+    "upgrade_fixture": {
+      "source_revision": "b5a9ffb01f980458e36fe650f091fee7f40a4a35",
+      "version": "0.1.0-1+qa2",
+      "artifact": {
+        "file": "karyo-linux-boot-policy_0.1.0-1+qa2_amd64.deb",
+        "sha256": "2d80c2b4003a09a3f70f6f745e31afe65eed7f367448292fcd1b8cc68212aa6a",
+        "bytes": 14692
+      },
+      "sdk_image_id": "sha256:d1c38a4057494dc0174c33edc5582ead9acde3396d6e84037d3718c872439f58",
+      "validation": {
+        "ctest": "passed",
+        "ctest_scope": "all",
+        "ctest_regex": null
+      }
+    }
+  },
+  "limits": {
+    "memory_mib": 1024,
+    "cpu_quota_percent": 100,
+    "runtime_limit_seconds": 900
+  },
+  "open_gates": [
+    "Actual installed boot and shutdown with selected theme",
+    "Live-build theme and kernel-argument integration",
+    "Owner palette synchronization",
+    "Final release image upgrade matrix"
+  ],
+  "upgrade_fixture_note": "Explicit QA-only metadata revision of the same captured source; not a published release version"
+}

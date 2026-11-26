@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "source": {
+    "path": ".."
+  },
+  "package": {
+    "name": "karyo-linux-boot-policy",
+    "version": "0.1.0-1",
+    "architecture": "amd64",
+    "maintainer": "Karyo Developers <developers@karyo.invalid>",
+    "description": "Karyo boot defaults with retained administrator choices",
+    "section": "admin",
+    "depends": [
+      "karyo-linux-boot-artwork",
+      "grub-common",
+      "grub2-common",
+      "initramfs-tools",
+      "debianutils",
+      "zstd"
+    ],
+    "maintainer_scripts": {
+      "postinst": "boot/postinst",
+      "prerm": "boot/prerm",
+      "postrm": "boot/postrm"
+    }
+  },
+  "build": {
+    "directory": ".",
+    "component": "boot-policy"
+  }
+}

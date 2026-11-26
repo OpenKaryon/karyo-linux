@@ -51,3 +51,10 @@ install(FILES branding/plymouth/karyo.script ${CMAKE_CURRENT_BINARY_DIR}/karyo.p
     DESTINATION ${CMAKE_INSTALL_DATADIR}/plymouth/themes/karyo COMPONENT boot-artwork)
 install(DIRECTORY branding/svg DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-boot-artwork COMPONENT boot-artwork)
 install(FILES LICENSE docs/BOOT_ARTWORK.md DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-boot-artwork COMPONENT boot-artwork)
+
+# Boot selection remains a separate optional component from rendered artwork.
+install(PROGRAMS boot/karyo-linux-boot-policy DESTINATION ${CMAKE_INSTALL_SBINDIR} COMPONENT boot-policy)
+install(FILES boot/grub_defaults.cfg DESTINATION ${CMAKE_INSTALL_DATADIR}/karyo-linux/boot COMPONENT boot-policy)
+install(FILES boot/karyo_boot_defaults DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/default RENAME karyo-boot COMPONENT boot-policy)
+install(FILES boot/grub_wrapper.cfg DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/default/grub.d RENAME 60_karyo.cfg COMPONENT boot-policy)
+install(FILES LICENSE docs/BOOT_POLICY.md DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-boot-policy COMPONENT boot-policy)

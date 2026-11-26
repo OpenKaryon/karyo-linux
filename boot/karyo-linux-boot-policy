@@ -1,0 +1,35 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+set -eu
+test "$(id -u)" -eq 0
+test "$#" -eq 1
+state=/var/lib/karyo-linux/boot/plymouth-adopted
+config=/etc/plymouth/plymouthd.conf
+case "$1" in
+    configure)
+        KARYO_BOOT_APPEARANCE=auto
+        if [ -r /etc/default/karyo-boot ]; then . /etc/default/karyo-boot; fi
+        [ "$KARYO_BOOT_APPEARANCE" = auto ] || exit 0
+        [ ! -e "$state" ] || exit 0
+        # An explicit key (including empty), legacy link or custom config
+        # object represents an administrator choice, even on first install.
+        [ ! -L "$config" ] || exit 0
+        if [ -e "$config" ] && [ ! -f "$config" ]; then exit 0; fi
+        [ ! -L /usr/share/plymouth/themes/default.plymouth ] || exit 0
+        if grep -Eq '^[[:blank:]]*Theme[[:blank:]]*=' "$config" 2>/dev/null; then exit 0; fi
+        /usr/sbin/plymouth-set-default-theme karyo
+        test "$(/usr/sbin/plymouth-set-default-theme)" = karyo
+        install -d -m0755 /var/lib/karyo-linux/boot
+        (umask 022; printf '%s\n' karyo > "$state")
+        ;;
+    release)
+        if [ -f "$state" ]; then
+            if [ "$(/usr/sbin/plymouth-set-default-theme)" = karyo ]; then
+                /usr/sbin/plymouth-set-default-theme --reset
+            fi
+            rm -f -- "$state"
+            rmdir /var/lib/karyo-linux/boot 2>/dev/null || true
+        fi
+        ;;
+    *) echo 'Usage: karyo-linux-boot-policy configure|release' >&2; exit 2 ;;
+esac

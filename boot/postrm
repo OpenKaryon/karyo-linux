@@ -1,0 +1,12 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+set -eu
+case "$1" in
+    remove|purge)
+        result=0
+        ischroot || result=$?
+        if [ "$result" -eq 1 ] && [ -d /boot/grub ] && command -v update-grub >/dev/null 2>&1; then
+            update-grub
+        fi
+        ;;
+esac

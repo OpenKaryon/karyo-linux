@@ -96,7 +96,34 @@
       "full_installer_acceptance": false
     }
   },
-  "uefi_install": "Corrected v3 wizard proceeding; full disk write and reboot not accepted yet",
+  "uefi_install": {
+    "status": "Passed within live-engine upgrade scope",
+    "network": "Link disabled before installation",
+    "target": "Own empty 24 GiB virtual disk, GPT, FAT32 ESP and ext4 root",
+    "engine_version": "0.1.0-3",
+    "native_bootloader": "grub-install x86_64-efi, fallback EFI loader and grub-mkconfig completed",
+    "native_unmount": "All extra mounts and target root unmounted normally",
+    "completion": "All done observed",
+    "disk_boot": "Same disk and updated firmware variables, no ISO and no NIC",
+    "login": "Normal password login to Home; terminal opened",
+    "captures": {
+      "home1": {
+        "sha256": "054b44c495c74fb73ae4b61e62646823c25d2f8cef4f8da4e148797fb84c793f",
+        "dimensions": [
+          1280,
+          800
+        ]
+      },
+      "terminal1": {
+        "sha256": "78b69f16c956062ed1416638c0ef251510d3ed69e689ef321ba2515142bcfcac",
+        "dimensions": [
+          1280,
+          800
+        ]
+      }
+    },
+    "source_root_caveat": "Original SquashFS still contains installer v1 and lacks util-linux-extra; fresh updated-image acceptance remains open"
+  },
   "open_gates": [
     "Fresh full BIOS and UEFI installation from an image already containing v3 dependency closure",
     "Manual partitioning and alongside behavior",

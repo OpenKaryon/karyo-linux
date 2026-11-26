@@ -1,0 +1,9 @@
+/out/
+/build/
+/local/
+/artifacts/
+__pycache__/
+.venv/
+.stopwords
+*.key
+*.pem

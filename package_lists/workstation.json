@@ -1,0 +1,22 @@
+{
+  "format": "karyo-package-list-draft/1",
+  "status": "not-resolved",
+  "debian_packages": [
+    "git",
+    "python3-venv",
+    "uidmap",
+    "slirp4netns"
+  ],
+  "karyo_inputs": [
+    "family-clipboard",
+    "work-layout"
+  ],
+  "external_inputs": [
+    "development-ide",
+    "work-messaging",
+    "work-mesh-client",
+    "rootless-container-tools",
+    "kubernetes-cli"
+  ],
+  "host_daemons": "do-not-enable-edition-vpn-or-root-container-daemons"
+}

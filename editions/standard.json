@@ -1,0 +1,60 @@
+{
+  "format": "karyo-edition-draft/1",
+  "status": "not-buildable",
+  "base": {
+    "distribution": "debian",
+    "suite": "trixie",
+    "architecture": "amd64",
+    "archive_areas": [
+      "main",
+      "non-free-firmware"
+    ]
+  },
+  "desktop": {
+    "repository": "https://github.com/OpenKaryon/karyo-de.git",
+    "reference": "HEAD",
+    "session": "karyo",
+    "display_manager": "lightdm",
+    "network_isolation": "all-desktops"
+  },
+  "boot": {
+    "firmware": [
+      "bios",
+      "uefi"
+    ],
+    "secure_boot": "separate-acceptance",
+    "installer": "calamares"
+  },
+  "browser": {
+    "package": "chromium",
+    "default_search": "google",
+    "restore_previous_tabs": true,
+    "debian_bookmarks": false
+  },
+  "input": {
+    "layouts": [
+      "us",
+      "ru"
+    ],
+    "toggle": "alt-shift",
+    "preserve_installer_selection": true
+  },
+  "publication": "public-inputs-only",
+  "name": "karyo-linux",
+  "edition": "standard",
+  "package_lists": [
+    "../package_lists/base.json",
+    "../package_lists/firmware.json"
+  ],
+  "desktops": [
+    {
+      "label": "Home",
+      "role": "home",
+      "protection": "none"
+    }
+  ],
+  "external_inputs": [
+    "desktop-password-manager"
+  ],
+  "output_pattern": "karyo-linux-<version>-amd64.iso"
+}

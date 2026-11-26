@@ -1,0 +1,30 @@
+{
+  "format": "karyo-edition-draft/1",
+  "status": "not-buildable",
+  "name": "karyo-linux-workstation",
+  "edition": "workstation",
+  "extends": "standard.json",
+  "package_lists": [
+    "../package_lists/workstation.json"
+  ],
+  "desktops": [
+    {
+      "label": "Home",
+      "role": "home",
+      "protection": "none"
+    },
+    {
+      "label": "Work",
+      "role": "work",
+      "protection": "none"
+    }
+  ],
+  "external_inputs": [
+    "development-ide",
+    "work-messaging",
+    "work-mesh-client",
+    "rootless-container-tools",
+    "kubernetes-cli"
+  ],
+  "output_pattern": "karyo-linux-workstation-<version>-amd64.iso"
+}

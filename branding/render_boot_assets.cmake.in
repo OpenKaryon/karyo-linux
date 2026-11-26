@@ -21,3 +21,16 @@ foreach(name mark wordmark progress_track progress_fill)
         message(FATAL_ERROR "Plymouth SVG rendering failed: ${name}")
     endif()
 endforeach()
+
+if("@Python3_EXECUTABLE@" STREQUAL "")
+    message(FATAL_ERROR "Plymouth palettes need the distro SDK with Python 3.12 or later")
+endif()
+execute_process(COMMAND "@Python3_EXECUTABLE@" -B
+    "@CMAKE_CURRENT_SOURCE_DIR@/branding/render_plymouth_palettes.py"
+    --source "@CMAKE_CURRENT_SOURCE_DIR@/branding"
+    --destination "$ENV{DESTDIR}@CMAKE_INSTALL_FULL_DATADIR@/plymouth/themes"
+    --logical-prefix "@CMAKE_INSTALL_FULL_DATADIR@"
+    --converter "@RSVG_CONVERT@" RESULT_VARIABLE result)
+if(NOT result EQUAL 0)
+    message(FATAL_ERROR "Plymouth palette rendering failed")
+endif()

@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[Unit]
+Description=Follow the primary Home boot palette
+ConditionPathExists=/var/lib/karyo-linux/boot/plymouth-adopted
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/karyo-linux-boot-palette sync
+PrivateTmp=yes
+Nice=10
+CPUQuota=50%
+MemoryMax=512M
+TasksMax=128
+TimeoutStartSec=420

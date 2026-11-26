@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "scope": "Unprivileged Debian CMake/librsvg rendering and complete distro CTest; no selected boot or synchronization claim",
+  "themes": [
+    {
+      "name": "karyo-dark-apricot",
+      "script_sha256": "f213ddb3e76ccfcf257d5a7ad17c11a605a62cfa872894a5740f58ca9f515619"
+    },
+    {
+      "name": "karyo-dark-clay",
+      "script_sha256": "f213ddb3e76ccfcf257d5a7ad17c11a605a62cfa872894a5740f58ca9f515619"
+    },
+    {
+      "name": "karyo-dark-moss",
+      "script_sha256": "f213ddb3e76ccfcf257d5a7ad17c11a605a62cfa872894a5740f58ca9f515619"
+    },
+    {
+      "name": "karyo-dark-sage",
+      "script_sha256": "f213ddb3e76ccfcf257d5a7ad17c11a605a62cfa872894a5740f58ca9f515619"
+    },
+    {
+      "name": "karyo-dark-stone",
+      "script_sha256": "f213ddb3e76ccfcf257d5a7ad17c11a605a62cfa872894a5740f58ca9f515619"
+    },
+    {
+      "name": "karyo-dark-terracotta",
+      "script_sha256": "f213ddb3e76ccfcf257d5a7ad17c11a605a62cfa872894a5740f58ca9f515619"
+    },
+    {
+      "name": "karyo-light-apricot",
+      "script_sha256": "d08a864d81880fa4dad6e974445401a729b67f04b0e4fa24a2efc482e4dedd41"
+    },
+    {
+      "name": "karyo-light-clay",
+      "script_sha256": "d08a864d81880fa4dad6e974445401a729b67f04b0e4fa24a2efc482e4dedd41"
+    },
+    {
+      "name": "karyo-light-moss",
+      "script_sha256": "d08a864d81880fa4dad6e974445401a729b67f04b0e4fa24a2efc482e4dedd41"
+    },
+    {
+      "name": "karyo-light-sage",
+      "script_sha256": "d08a864d81880fa4dad6e974445401a729b67f04b0e4fa24a2efc482e4dedd41"
+    },
+    {
+      "name": "karyo-light-stone",
+      "script_sha256": "d08a864d81880fa4dad6e974445401a729b67f04b0e4fa24a2efc482e4dedd41"
+    },
+    {
+      "name": "karyo-light-terracotta",
+      "script_sha256": "d08a864d81880fa4dad6e974445401a729b67f04b0e4fa24a2efc482e4dedd41"
+    }
+  ],
+  "base_fallback_preserved": true,
+  "theme_count": 12,
+  "ctest": "passed",
+  "selected_theme_changed": false,
+  "native_render": {
+    "schema": 1,
+    "scope": "Native Debian 13 package upgrade and isolated Plymouth X11 script execution only",
+    "result": "passed",
+    "artifact_sha256": "dbd90ed1e484cae379b2744aed1263f87fdca93852b3c02b0d4e6dd1f58483e0",
+    "baseline_plymouth_config_unchanged": true,
+    "selected_in_private_mount_only": [
+      "karyo-light-terracotta",
+      "karyo-dark-moss"
+    ],
+    "normal_daemon_exit": [
+      0,
+      0
+    ],
+    "captures": [
+      {
+        "file": "karyo-dark-moss-boot.xwd",
+        "sha256": "af016bf172c4b096bb2c775d8d62501e39dc43c89d27c69baa75174bf07a87c0"
+      },
+      {
+        "file": "karyo-dark-moss-shutdown.xwd",
+        "sha256": "41857b590979403ef794feb717cff4444033cd152d95af56a10aaf1f28e586a0"
+      },
+      {
+        "file": "karyo-light-terracotta-boot.xwd",
+        "sha256": "8b6300a80d806070cfae551acf90a311729517502e4b8fae8dd2d3c2883ae072"
+      },
+      {
+        "file": "karyo-light-terracotta-shutdown.xwd",
+        "sha256": "4178dd28f836916741ee00807da5ed354b56e2d9078103173a0deec01cd009cf"
+      }
+    ],
+    "open": [
+      "Actual firmware/kernel/display-manager boot handoff",
+      "Owner follower runtime and package lifecycle"
+    ],
+    "visually_inspected": [
+      "karyo-light-terracotta-boot",
+      "karyo-dark-moss-boot"
+    ],
+    "png_captures": {
+      "karyo-light-terracotta": "a12403fcab14bac8e4f3cf1b09ffa3ac438989e0993584a6dc4297a18ba33082",
+      "karyo-dark-moss": "9bacb70e9df7432f6106288d6e411d044af5338b3f0522cc4ac0c569a448f2bd"
+    }
+  }
+}

@@ -6,7 +6,9 @@ a theme, change kernel arguments or restart a service. The payload has no
 initramfs regeneration hook; newly installed upstream dependencies may run their
 normal package hooks.
 System selection, theme synchronization, actual boot/shutdown and fallback are
-separate subsequent integration work. The initial palette is a static baseline.
+separate subsequent integration work. The original `karyo` theme remains the fallback. Twelve additional prebuilt
+Plymouth themes cover the DE light/dark schemes and six accents. Their names
+are `karyo-<scheme>-<accent>`; no user configuration is executed by the renderer.
 
 SVG sources are GPL-3.0-or-later. The cell illustration is original distribution
 artwork. The mark geometry follows public DE drawKaryoMark in src/paint.cpp at
@@ -49,3 +51,9 @@ device were not counted because BIOS GRUB did not expose that device.
 
 The Plymouth question callback also rendered its temporary QA prompt. Answer
 entry and password interaction remain separate unaccepted cases.
+
+The finite palette definition is shared with the future owner follower. Rendering
+uses the same original SVG shapes and native script template, changing only their
+colors. Each theme has its own native descriptor, four PNGs and script. Packaging
+alone does not select a variant, regenerate initramfs or follow settings. Actual
+palette synchronization and installed boot handoff remain separate acceptance gates.

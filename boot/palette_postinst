@@ -1,0 +1,14 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+set -eu
+if [ "$1" = configure ]; then
+    if deb-systemd-helper --quiet was-enabled karyo-boot-palette.timer; then
+        deb-systemd-helper enable karyo-boot-palette.timer >/dev/null
+    else
+        deb-systemd-helper update-state karyo-boot-palette.timer >/dev/null
+    fi
+    if [ -d /run/systemd/system ]; then
+        systemctl daemon-reload
+        deb-systemd-invoke start karyo-boot-palette.timer >/dev/null || true
+    fi
+fi

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "source": {
+    "path": ".."
+  },
+  "package": {
+    "name": "karyo-linux-boot-palette",
+    "version": "0.1.0-1",
+    "architecture": "amd64",
+    "maintainer": "Karyo Developers <developers@karyo.invalid>",
+    "description": "Follow the primary Home palette through native Plymouth assets",
+    "section": "admin",
+    "depends": [
+      "python3 (>= 3.12)",
+      "init-system-helpers",
+      "karyo-linux-boot-policy (>= 0.1.0-2)",
+      "karyo-linux-boot-artwork (>= 0.1.0-2)",
+      "karyo-linux-session-policy"
+    ],
+    "maintainer_scripts": {
+      "postinst": "boot/palette_postinst",
+      "prerm": "boot/palette_prerm",
+      "postrm": "boot/palette_postrm"
+    }
+  },
+  "build": {
+    "directory": ".",
+    "component": "boot-palette"
+  }
+}

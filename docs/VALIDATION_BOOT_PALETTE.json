@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "native": {
+    "scope": "Real package payload, unprivileged settings reader, private native chooser/initramfs view; no global follower package install",
+    "cases": [
+      "factory light palette confirmed in actual generated initramfs",
+      "ordinary Home reader and dark palette sync regenerated and confirmed initramfs",
+      "independent administrator text selection preserved without rebuild"
+    ],
+    "selected_private_theme": "text",
+    "host_config_and_initrd_hashes_unchanged": true,
+    "result": "passed",
+    "temporary_account_removed": true
+  },
+  "inputs": {
+    "artwork": {
+      "file": "karyo-linux-boot-artwork_0.1.0-2_amd64.deb",
+      "sha256": "dbd90ed1e484cae379b2744aed1263f87fdca93852b3c02b0d4e6dd1f58483e0",
+      "bytes": 244436
+    },
+    "follower": {
+      "file": "karyo-linux-boot-palette_0.1.0-1_amd64.deb",
+      "sha256": "b7e1d9a0cdcbdecd2ec443c642e060aebea027bb7fc6f8507c6ddb0a9d76ade6",
+      "bytes": 17460
+    },
+    "policy": {
+      "file": "karyo-linux-boot-policy_0.1.0-2_amd64.deb",
+      "sha256": "ee4ca0ac51fdfeedefc6e858cb834422727125a7bab4bd49710f61a857fa081b",
+      "bytes": 15100
+    }
+  },
+  "source_revision_exercised": "19be429",
+  "follow_up": "Factory/confirm require adopted automatic policy; file and directory state fsynced; focused/full CTest passed",
+  "complete_distro_ctest": "passed",
+  "native_unit_invocation": "494da9457ed549e6b2863694c02b23b4",
+  "open_gates": [
+    "Native install/upgrade/remove of the timer package",
+    "Selected actual firmware/kernel/display-manager handoff",
+    "Future image containing the palette package"
+  ],
+  "package_lifecycle": {
+    "scope": "Actual native APT install/upgrade/disable/purge of ordinary distro data and timer packages; no reboot",
+    "cases": [
+      "normal APT install enables valid timer and preserves explicit text theme",
+      "actual version upgrade preserves administrator-disabled timer",
+      "purge removes timer/unit links and restores inactive boot policy without changing manual text choice"
+    ],
+    "result": "passed",
+    "original_boot_configuration_preserved": true,
+    "native_unit_invocation": "1afcd4b97c5e41d08694d0c642273699",
+    "upgrade_fixture": "same code at QA-only version0.1.0-1+qa2; not a release input"
+  },
+  "final_follower_artifact": {
+    "file": "karyo-linux-boot-palette_0.1.0-1_amd64.deb",
+    "sha256": "5045263c3fb6d8785eab5620a10aa94dd71941776b5b8edadfc05897616c294a",
+    "bytes": 17776
+  }
+}

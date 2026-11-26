@@ -3,6 +3,12 @@
 set -eu
 # This image explicitly selects the boot policy. Fail rather than silently
 # producing an unthemed initramfs if that selection or its payload is missing.
+if command -v karyo-linux-boot-palette >/dev/null 2>&1; then
+    karyo-linux-boot-palette factory
+    update-initramfs -u -k all
+    karyo-linux-boot-palette confirm
+    exit 0
+fi
 test "$(plymouth-set-default-theme)" = karyo
 test -r /usr/share/plymouth/themes/karyo/karyo.script
 update-initramfs -u -k all

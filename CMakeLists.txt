@@ -13,6 +13,8 @@ if(BUILD_TESTING)
   find_package(Python3 3.12 REQUIRED COMPONENTS Interpreter)
   add_test(NAME distro-owner-policy COMMAND ${Python3_EXECUTABLE} -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/tests -p test_owner_policy.py)
   add_test(NAME distro-installer-target COMMAND ${Python3_EXECUTABLE} -B -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/tests -p test_installer_target.py)
+  add_test(NAME distro-boot-palettes COMMAND ${Python3_EXECUTABLE} -B -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/tests -p test_boot_palettes.py)
+  add_test(NAME distro-boot-palette-policy COMMAND ${Python3_EXECUTABLE} -B -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/tests -p test_boot_palette_policy.py)
   set_tests_properties(distro-owner-policy PROPERTIES ENVIRONMENT "PYTHONPATH=${CMAKE_CURRENT_SOURCE_DIR}/platform")
 endif()
 
@@ -43,6 +45,7 @@ install(FILES LICENSE docs/BROWSER_DEFAULTS.md
 # Rendering runs only when this install component is selected; other distro
 # data packages keep using their existing SDK without an SVG tool dependency.
 find_program(RSVG_CONVERT rsvg-convert)
+find_package(Python3 3.12 QUIET COMPONENTS Interpreter)
 configure_file(branding/render_boot_assets.cmake.in render_boot_assets.cmake @ONLY)
 configure_file(branding/plymouth/karyo.plymouth.in karyo.plymouth @ONLY)
 install(SCRIPT ${CMAKE_CURRENT_BINARY_DIR}/render_boot_assets.cmake COMPONENT boot-artwork)
@@ -66,3 +69,19 @@ install(FILES platform/network_manager.conf DESTINATION ${CMAKE_INSTALL_SYSCONFD
     RENAME 20-karyo-resolver.conf COMPONENT system-defaults)
 install(FILES LICENSE docs/SYSTEM_DEFAULTS.md
     DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-system-defaults COMPONENT system-defaults)
+
+install(FILES branding/render_plymouth_palettes.py
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-boot-artwork/source/branding COMPONENT boot-artwork)
+install(FILES boot/boot_palettes.py
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-boot-artwork/source/boot COMPONENT boot-artwork)
+
+install(DIRECTORY branding/svg branding/plymouth
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-boot-artwork/source/branding COMPONENT boot-artwork)
+
+install(PROGRAMS boot/karyo-linux-boot-palette DESTINATION ${CMAKE_INSTALL_SBINDIR} COMPONENT boot-palette)
+install(FILES boot/boot_palette_reader.py boot/boot_palette_sync.py boot/boot_palettes.py
+    DESTINATION lib/karyo-linux COMPONENT boot-palette)
+install(FILES boot/karyo-boot-palette.service boot/karyo-boot-palette.timer
+    DESTINATION lib/systemd/system COMPONENT boot-palette)
+install(FILES LICENSE docs/BOOT_PALETTE.md
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-boot-palette COMPONENT boot-palette)

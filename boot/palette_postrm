@@ -1,0 +1,8 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+set -eu
+if [ "$1" = purge ]; then
+    deb-systemd-helper purge karyo-boot-palette.timer >/dev/null
+fi
+if [ -d /run/systemd/system ]; then systemctl daemon-reload; fi
+# Theme resources and root adoption state belong to the separate boot policy.

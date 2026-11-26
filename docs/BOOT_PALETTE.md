@@ -1,0 +1,48 @@
+# Primary Home boot palette
+
+This optional distro component follows the primary Home's standard DE appearance.
+Work and additional desktops keep their own UI themes without competing over the
+machine's single boot theme. A fixed, package-owned settings reader runs as the
+ordinary Home account. Only finite scheme/accent values return to the root service.
+The live account is used only before an installed owner intent exists.
+
+The timer checks after approximately one minute, and one minute after each run.
+Auto uses the DE's local-time rule: light from 07:00 through 18:59, dark otherwise.
+Changing appearance immediately before a reboot may precede synchronization. It
+does not postpone shutdown or run an interactive privileged prompt.
+
+The synchronizer operates only when appearance is automatic and the actual
+Plymouth choice matches the root boot-policy adoption marker. Explicit native
+theme selections and disabled automatic appearance are preserved. Generated
+variants remain normal prebuilt Plymouth themes, with the original theme as a
+fallback. Removing the follower stops synchronization without selecting a theme.
+
+An installed change uses native update-initramfs and confirms both selected
+descriptor and script in every generated image. Root-owned pending state bounds
+retries to three for an unchanged selection. A failed run retains pending state
+and reports failure; it does not report an unconfirmed rebuild as complete.
+The timer defers while APT/dpkg or another palette transaction holds its lock.
+The live overlay selects its shutdown theme without rewriting the boot medium or
+performing an expensive initramfs rebuild.
+
+The factory command selects the ordinary light/terracotta default. Its image
+caller must generate initramfs and call confirm before declaring the image done.
+Neither packaging nor unit-test results establish installed handoff acceptance.
+Native synchronization, administrative overrides and image lifecycle observations
+must be recorded separately.
+
+Native functional observations are recorded in VALIDATION_BOOT_PALETTE.json.
+An actual extracted package payload and temporary ordinary owner selected the
+factory light theme and then the owner's dark/moss theme. Native chooser,
+update-initramfs and listing confirmed both. A subsequent independent text
+selection survived without another rebuild. Private mount copies isolated boot,
+resolver-independent settings and state; host configuration/initrd hashes were
+unchanged and the temporary account was removed. This did not install the timer
+package globally or test a real selected boot transition.
+
+The ordinary timer package was then installed through APT on the own Debian QA
+system, upgraded with an unchanged QA-only higher version and purged. Native
+unit verification passed; default installation enabled the timer, an explicit
+disable survived upgrade, and purge removed unit links. The fixture supplied an
+explicit native text-theme choice, and exact original boot configuration was
+restored afterward. No selected reboot/handoff claim follows from these checks.

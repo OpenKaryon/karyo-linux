@@ -43,3 +43,7 @@ The first QA invocation used APT --no-download with a local DEB and stopped on
 an APT pathname error before installation. Its baseline was restored. The
 accepted run used ordinary local-file APT after simulation restricted package
 changes to this component. Actual boot and shutdown acceptance remains open.
+
+The palette follower may replace the adoption marker with one of twelve finite
+packaged variants. Removal resets only the exact currently adopted selection;
+an independent administrator theme remains intact.

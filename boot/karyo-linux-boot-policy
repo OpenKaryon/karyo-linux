@@ -24,9 +24,23 @@ case "$1" in
         ;;
     release)
         if [ -f "$state" ]; then
-            if [ "$(/usr/sbin/plymouth-set-default-theme)" = karyo ]; then
+            adopted=$(cat "$state")
+            owned=no
+            case "$adopted" in
+                karyo) owned=yes ;;
+                karyo-light-*|karyo-dark-*)
+                    case "${adopted#karyo-light-}" in
+                        terracotta|sage|clay|moss|stone|apricot) owned=yes ;;
+                    esac
+                    case "${adopted#karyo-dark-}" in
+                        terracotta|sage|clay|moss|stone|apricot) owned=yes ;;
+                    esac
+                    ;;
+            esac
+            if [ "$owned" = yes ] && [ "$(/usr/sbin/plymouth-set-default-theme)" = "$adopted" ]; then
                 /usr/sbin/plymouth-set-default-theme --reset
             fi
+            rm -f -- /var/lib/karyo-linux/boot/palette.json
             rm -f -- "$state"
             rmdir /var/lib/karyo-linux/boot 2>/dev/null || true
         fi

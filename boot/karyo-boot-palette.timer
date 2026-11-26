@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[Unit]
+Description=Check primary Home appearance for boot palette changes
+
+[Timer]
+OnBootSec=60s
+OnUnitInactiveSec=60s
+AccuracySec=10s
+Unit=karyo-boot-palette.service
+
+[Install]
+WantedBy=timers.target

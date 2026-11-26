@@ -85,3 +85,21 @@ install(FILES boot/karyo-boot-palette.service boot/karyo-boot-palette.timer
     DESTINATION lib/systemd/system COMPONENT boot-palette)
 install(FILES LICENSE docs/BOOT_PALETTE.md
     DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-boot-palette COMPONENT boot-palette)
+
+# Runs only at live/installed entry after the real initial account exists.
+install(PROGRAMS platform/karyo-linux-workstation DESTINATION ${CMAKE_INSTALL_SBINDIR} COMPONENT workstation-defaults)
+install(FILES platform/workstation_defaults.py DESTINATION lib/karyo-linux COMPONENT workstation-defaults)
+foreach(unit karyo-linux-prepare.service karyo-live-prepare.service)
+  install(FILES platform/workstation_prepare.conf DESTINATION lib/systemd/system/${unit}.d
+      RENAME 40-workstation.conf COMPONENT workstation-defaults)
+endforeach()
+install(FILES platform/workstation_roles.json DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/karyo
+    RENAME application-roles.json COMPONENT workstation-defaults)
+install(FILES LICENSE docs/WORKSTATION_DEFAULTS.md
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-workstation-defaults COMPONENT workstation-defaults)
+
+# Native initramfs/systemd startup options, without a Plymouth engine patch.
+install(PROGRAMS boot/plymouth_handoff_hook DESTINATION ${CMAKE_INSTALL_DATADIR}/initramfs-tools/hooks
+    RENAME karyo-plymouth-handoff COMPONENT boot-policy)
+install(FILES boot/plymouth_start.conf DESTINATION lib/systemd/system/plymouth-start.service.d
+    RENAME 50-karyo-handoff.conf COMPONENT boot-policy)

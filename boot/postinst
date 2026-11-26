@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 set -eu
 if [ "$1" = configure ]; then
+    if [ -d /run/systemd/system ]; then systemctl daemon-reload; fi
     /usr/sbin/karyo-linux-boot-policy configure
     dpkg-trigger --no-await update-initramfs
     # Image/installer chroots generate their own final GRUB configuration.

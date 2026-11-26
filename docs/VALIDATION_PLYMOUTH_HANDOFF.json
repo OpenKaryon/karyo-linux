@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "scope": "Native initramfs hook staging only; selected boot handoff not yet tested",
+  "result": "passed",
+  "ordinary_startup_arg": "--tty=/dev/tty13",
+  "repeat_byte_stable": true,
+  "explicit_startup_tty_preserved": true,
+  "staged_mode_preserved": true,
+  "upstream_script_unchanged": true,
+  "upstream_script_sha256": "3b855942243e854f660fc9be44a977339bdea59e0e6c5e84ba1a4b56f87f20ca",
+  "hook_sha256": "0a82df3df641dcd2aafb6b89335c28548a471da3ce20c4f22dcaa5b9687cc5f3",
+  "observed_original_reason": "Native LightDM log: Plymouth VT1 is below configured minimum13; quits instead of replacing it",
+  "de_policy_preserved": "Child pool8..12 and LightDM minimum13 unchanged",
+  "debian_plymouth_source": {
+    "version": "24.004.60-5",
+    "source_tar_sha256": "f3f7841358c98f5e7b06a9eedbdd5e6882fd9f38bbd14a767fb083e3b55b1c34",
+    "native_argument": "--tty",
+    "source_inspected_not_executed": true
+  },
+  "open_gates": [
+    "Actual generated initramfs payload from package3",
+    "Selected installed boot and framebuffer handoff",
+    "Final fresh image boot"
+  ]
+}

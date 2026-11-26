@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "scope": "Initial data component and actual DE account/catalog API only",
+  "native_base": "Debian13 amd64, own disposable QA",
+  "component_files": 7,
+  "native": {
+    "scope": "Native initial distro source calls actual DE account provisioning and application-role libraries; no GUI/session/VPN launched",
+    "cases": [
+      "real new child through AccountProvisioner; labels Home/Work and default unprotected Work/external_provider policy",
+      "repeat entry preserves account database bytes and does not create a duplicate child",
+      "later administrator password/VPN choices retained",
+      "actual inspected upstream desktop identity hidden in Home and visible in Work by DE catalog policy"
+    ],
+    "result": "passed",
+    "temporary_accounts_removed": true,
+    "source_sha256": "1f3c9bb4e436914537d964aa535da39afba33579bfeb89a3dfde581f2c30bba7"
+  },
+  "open_gates": [
+    "Actual fresh live and installed Workstation boot",
+    "Home/Work graphical switching and rendered menu",
+    "Fresh stock external_provider host-service disable ordering",
+    "Per-desktop DNS/exit and GUI on the edition",
+    "Additional workstation app input identities",
+    "IDE input deferred by user"
+  ]
+}

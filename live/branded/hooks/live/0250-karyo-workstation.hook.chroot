@@ -1,0 +1,17 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+set -eu
+# Shared configuration: act only in a freshly assembled Workstation root.
+status=$(dpkg-query -W -f='${db:Status-Status}' karyo-linux-workstation-defaults 2>/dev/null || true)
+[ "$status" = installed ] || exit 0
+# Prevent vendor startup before main entry publishes the isolated-runtime policy.
+if [ -e /etc/systemd/system/external_provider.service ] || [ -e /usr/lib/systemd/system/external_provider.service ] || [ -e /etc/init.d/external_provider ]; then
+    systemctl disable external_provider.service
+fi
+for link in /etc/systemd/system/*.wants/external_provider.service /etc/rc*.d/S*external_provider; do
+    test ! -L "$link"
+done
+# Never silently copy a build-time device identity or reset unknown state.
+test ! -e /etc/external_provider/config.json
+test ! -S /run/external_provider.sock
+test ! -S /var/run/external_provider.sock

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "applications": {
+    "org.wails.external_provider.desktop": [
+      "work"
+    ]
+  },
+  "autostart": {}
+}

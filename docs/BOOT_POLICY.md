@@ -47,3 +47,18 @@ changes to this component. Actual boot and shutdown acceptance remains open.
 The palette follower may replace the adoption marker with one of twelve finite
 packaged variants. Removal resets only the exact currently adopted selection;
 an independent administrator theme remains intact.
+
+
+The initial desktop ISO exposed a tty login between splash and Home. Native
+LightDM explicitly reported Plymouth on VT1 below the DE minimum VT13. The DE
+keeps child VTs8..12 reserved; changing that range would be a session-policy
+change, not a presentation fix.
+
+The next policy payload instead requests Plymouth's standard --tty option on
+VT13, in the staged initramfs script and the ordinary systemd fallback unit.
+The upstream daemon and installed initramfs script remain unchanged. An explicit
+startup tty in an administrator script is retained. An unknown upstream startup
+layout is left alone rather than blocking a kernel update; complete image and
+actual handoff inspection must detect an unsupported layout before release.
+This candidate requires selected boot observation; source reasoning alone does
+not establish a clean visual transition.

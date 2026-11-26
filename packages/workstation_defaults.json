@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "source": {
+    "path": ".."
+  },
+  "package": {
+    "name": "karyo-linux-workstation-defaults",
+    "version": "0.1.0-1",
+    "architecture": "amd64",
+    "maintainer": "Karyo Developers <developers@karyo.invalid>",
+    "description": "Initial Home and Work desktop policy for Karyo Linux Workstation",
+    "section": "admin",
+    "depends": [
+      "python3 (>= 3.12)",
+      "karyo-linux-session-policy (>= 0.1.0-2)",
+      "karyo-profile-runtime",
+      "karyo-profile-external_provider-client",
+      "karyo-profile-clipboard",
+      "external_provider (>= 0.82.1)",
+      "external_provider-ui (>= 0.82.1)"
+    ]
+  },
+  "build": {
+    "directory": ".",
+    "component": "workstation-defaults"
+  }
+}

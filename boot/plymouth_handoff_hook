@@ -1,0 +1,17 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+set -eu
+PREREQ=plymouth
+case "${1:-}" in prereqs) printf '%s\n' "$PREREQ"; exit 0 ;; esac
+# The DE reserves 8..12 for children and gives LightDM a minimum VT of 13.
+# Stage only a daemon argument; preserve the installed upstream script/binary.
+target="${DESTDIR:?}/scripts/init-premount/plymouth"
+[ -f "$target" ] && [ ! -L "$target" ] || exit 0
+if grep -Eq '^[[:blank:]]*/usr/sbin/plymouthd[[:blank:]].*--tty(=|[[:blank:]])' "$target"; then
+    exit 0
+fi
+if ! grep -Eq '^[[:blank:]]*/usr/sbin/plymouthd[[:blank:]]' "$target"; then
+    echo 'Karyo: native Plymouth startup layout changed; leaving it unchanged.' >&2
+    exit 0
+fi
+sed -i 's@^\([[:blank:]]*/usr/sbin/plymouthd[[:blank:]]\)@\1--tty=/dev/tty13 @' "$target"

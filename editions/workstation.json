@@ -26,5 +26,11 @@
     "rootless-container-tools",
     "kubernetes-cli"
   ],
-  "output_pattern": "karyo-linux-workstation-<version>-amd64.iso"
+  "output_pattern": "karyo-linux-workstation-<version>-amd64.iso",
+  "application_visibility": {
+    "development-ide": [
+      "home",
+      "work"
+    ]
+  }
 }

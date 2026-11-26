@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Preserve the reviewed compositor/library family during ordinary upgrades.
+# This is package selection policy, not a signature or trust exception.
+Package: labwc libwlroots-0.18
+Pin: version /.*[+]karyo.*/
+Pin-Priority: 700

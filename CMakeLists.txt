@@ -58,3 +58,11 @@ install(FILES boot/grub_defaults.cfg DESTINATION ${CMAKE_INSTALL_DATADIR}/karyo-
 install(FILES boot/karyo_boot_defaults DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/default RENAME karyo-boot COMPONENT boot-policy)
 install(FILES boot/grub_wrapper.cfg DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/default/grub.d RENAME 60_karyo.cfg COMPONENT boot-policy)
 install(FILES LICENSE docs/BOOT_POLICY.md DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-boot-policy COMPONENT boot-policy)
+
+# Native data defaults use ordinary dpkg conffiles and restart no services.
+install(FILES platform/compositor.pref DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/apt/preferences.d
+    RENAME 60-karyo-compositor.pref COMPONENT system-defaults)
+install(FILES platform/network_manager.conf DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/NetworkManager/conf.d
+    RENAME 20-karyo-resolver.conf COMPONENT system-defaults)
+install(FILES LICENSE docs/SYSTEM_DEFAULTS.md
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-system-defaults COMPONENT system-defaults)

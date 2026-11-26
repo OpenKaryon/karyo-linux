@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "scope": "Scratch native binary-hook cwd and selected SquashFS assets, no new ISO/boot acceptance",
+  "status": "passed",
+  "hook_sha256": "1d0a52f44ae058be8216897829e21225810eab8d20ac041ded45a016621df681",
+  "assets": [
+    {
+      "file": "cell_background.png",
+      "sha256": "a816e96684c2ed3c8525b2aef1e42cb1a26bbd81179136eb52d241b522ea38ba"
+    },
+    {
+      "file": "selection_c.png",
+      "sha256": "220addf57b1a8f6abe9fe1649f03fc1334f4233638b6ebf8c38b1236007bb7bc"
+    },
+    {
+      "file": "selection_e.png",
+      "sha256": "cbdc49feafa779a0e50af6da86d7b91fa468adc53e9cf43af1dbd49a42a1bd71"
+    },
+    {
+      "file": "selection_n.png",
+      "sha256": "cbdc49feafa779a0e50af6da86d7b91fa468adc53e9cf43af1dbd49a42a1bd71"
+    },
+    {
+      "file": "selection_ne.png",
+      "sha256": "cbdc49feafa779a0e50af6da86d7b91fa468adc53e9cf43af1dbd49a42a1bd71"
+    },
+    {
+      "file": "selection_nw.png",
+      "sha256": "cbdc49feafa779a0e50af6da86d7b91fa468adc53e9cf43af1dbd49a42a1bd71"
+    },
+    {
+      "file": "selection_s.png",
+      "sha256": "cbdc49feafa779a0e50af6da86d7b91fa468adc53e9cf43af1dbd49a42a1bd71"
+    },
+    {
+      "file": "selection_se.png",
+      "sha256": "cbdc49feafa779a0e50af6da86d7b91fa468adc53e9cf43af1dbd49a42a1bd71"
+    },
+    {
+      "file": "selection_sw.png",
+      "sha256": "cbdc49feafa779a0e50af6da86d7b91fa468adc53e9cf43af1dbd49a42a1bd71"
+    },
+    {
+      "file": "selection_w.png",
+      "sha256": "cbdc49feafa779a0e50af6da86d7b91fa468adc53e9cf43af1dbd49a42a1bd71"
+    },
+    {
+      "file": "theme.txt",
+      "sha256": "de879bd8f246f93e388b9a85987b87bf4eb26d4874b583ecf589b69f9cea5d48"
+    }
+  ],
+  "grub_scripts": "all three native generated config files passed grub-script-check",
+  "font_present": true,
+  "original_workspace_modified": false,
+  "failure_preserved": "Original native branded build stopped at binary hook due to assumed cwd",
+  "input_squashfs": {
+    "sha256": "7639376a8bc626178205932248c792704c5d0e9fdae91fc76d6cfb1ceaa793b7",
+    "bytes": 755183616
+  },
+  "failed_build": {
+    "builder_revision": "7a3092ac84578db26a5cbe103862a29df9bf0238",
+    "distro_revision": "42c325193449e17e273e3bddd973ab37fc8820cc",
+    "signed_manifest_sha256": "f9163d42ae23e7957fa66bc3b62ba148362309cc6bdd96681cfa53fbfcd1a3b9",
+    "status": "failed at binary_hooks; no complete ISO accepted",
+    "cause": "Native binary_hooks cd binary before invoking the hook; its workspace-root-relative paths were incorrect"
+  }
+}

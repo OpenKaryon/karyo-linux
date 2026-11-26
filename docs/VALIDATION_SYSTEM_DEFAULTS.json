@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "scope": "Data component layout and native APT preference interpretation; package/image lifecycle acceptance follows separately",
+  "native_base": "Debian 13 amd64, APT 3.0.4",
+  "apt": {
+    "schema": 1,
+    "status": "passed",
+    "scope": "Actual native APT priority interpretation over the captured signed core repository; no future-ABI or install/upgrade claim",
+    "preference_sha256": "0757830a1e9ffd8a25e9e2c22d92f716e9e460f017c7188d4661144703457989",
+    "packages": {
+      "labwc": {
+        "candidate": "0.8.3-1+karyo12",
+        "policy_sha256": "d0022dd049499fcb4e106e08af79952dfa43a05d80abf534750dac3d517b3950",
+        "karyo_priority_700": true
+      },
+      "libwlroots-0.18": {
+        "candidate": "0.18.2-3+karyo4",
+        "policy_sha256": "3fbcdee98ca5b83d05de9663598b42d8116cc507c67192a7b8ea1a4b3ff36706",
+        "karyo_priority_700": true
+      },
+      "curl": {
+        "candidate": "8.14.1-2+deb13u7",
+        "policy_sha256": "fb97eec9289fa48278f2efda42d19f1c9154cb7ffa28752eab43000e52ddadad",
+        "karyo_priority_700": false
+      }
+    },
+    "host_status_unchanged": true
+  },
+  "selected_archive_manifest_sha256": "8f4db6ce2883188747ed06cf7fc4a687eb8a6b1460571b92a7f92202b1aa89bd",
+  "component_preflight": {
+    "full_distro_CTest": "passed",
+    "installed_files": 4,
+    "only_configuration_and_documentation": true,
+    "resolver_bytes_match_exercised_live_default": true
+  },
+  "open_gates": [
+    "Fresh image and installed root with this component",
+    "Upgrade/admin edits and future accepted compositor input cohort"
+  ],
+  "genuine_package": {
+    "source_revision": "d88e099de871ea3b4bd8bb3f7ee7c226c46c6f07",
+    "artifact": {
+      "file": "karyo-linux-system-defaults_0.1.0-1_amd64.deb",
+      "sha256": "f7865caee3c729e47dd6d6150e4ccd7db8dfc3742083fac78c321b3481593bd8",
+      "bytes": 13484
+    },
+    "validation": {
+      "ctest": "passed",
+      "ctest_scope": "all",
+      "ctest_regex": null
+    },
+    "native_control": {
+      "native_control": "passed",
+      "conffiles": [
+        "/etc/NetworkManager/conf.d/20-karyo-resolver.conf",
+        "/etc/apt/preferences.d/60-karyo-compositor.pref"
+      ],
+      "maintainer_scripts": "none"
+    }
+  }
+}

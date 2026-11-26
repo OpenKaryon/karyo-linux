@@ -25,3 +25,8 @@ style:
   SidebarText: "#f4f6f0"
   SidebarTextCurrent: "#ffffff"
   SidebarBackgroundCurrent: "#425b32"
+
+# A static own image meets the required slideshow schema without extra QML.
+slideshow: [wordmark.svg]
+uploadServer:
+  type: none

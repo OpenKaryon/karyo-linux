@@ -1,0 +1,34 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+ <defs>
+  <linearGradient id="desk"><stop stop-color="#111913"/><stop offset="1" stop-color="#263321"/></linearGradient>
+  <radialGradient id="cytoplasm"><stop stop-color="#4c5b3b" stop-opacity=".55"/><stop offset="1" stop-color="#34442f" stop-opacity=".24"/></radialGradient>
+  <linearGradient id="shade"><stop stop-color="#111913" stop-opacity=".96"/><stop offset=".58" stop-color="#111913" stop-opacity=".80"/><stop offset="1" stop-color="#111913" stop-opacity="0"/></linearGradient>
+ </defs>
+ <rect width="1920" height="1080" fill="url(#desk)"/>
+ <g stroke="#677952" stroke-opacity=".36" stroke-width="3">
+  <path d="M1100 74 C1290 -12 1655 24 1850 198 C2050 378 1990 800 1770 956 C1555 1110 1160 1035 1000 864 C845 698 860 248 1100 74Z" fill="url(#cytoplasm)"/>
+  <path d="M1116 98 C1310 14 1647 48 1834 217 C2015 392 1962 781 1754 934 C1548 1075 1178 1007 1022 845 C872 682 892 266 1116 98Z" fill="none"/>
+  <ellipse cx="1424" cy="462" rx="213" ry="198" fill="#243021" stroke="#7a8a5e" stroke-opacity=".5" stroke-width="7"/>
+  <ellipse cx="1424" cy="462" rx="191" ry="178" fill="#39472e" fill-opacity=".55" stroke-opacity=".24"/>
+  <circle cx="1480" cy="423" r="61" fill="#758661" fill-opacity=".32" stroke="none"/>
+ </g>
+ <g fill="none" stroke="#7a8a5e" stroke-opacity=".28" stroke-width="12" stroke-linecap="round">
+  <path d="M1120 365 C1195 289 1255 216 1370 217 M1110 413 C1180 326 1226 269 1318 257 M1108 472 C1156 396 1194 349 1226 335"/>
+  <path d="M1553 668 C1650 690 1740 651 1784 583 M1518 711 C1636 750 1769 704 1817 622 M1494 758 C1617 796 1739 771 1804 717"/>
+ </g>
+ <g transform="translate(1100 679) rotate(-28)">
+  <rect width="175" height="83" rx="42" fill="#62734c" fill-opacity=".28" stroke="#8fa073" stroke-opacity=".27" stroke-width="3"/>
+  <path d="M28 54 Q39 12 52 43 T80 38 T109 43 T141 29" fill="none" stroke="#9faf83" stroke-opacity=".35" stroke-width="6"/>
+ </g>
+ <g transform="translate(1647 233) rotate(26)">
+  <rect width="156" height="75" rx="38" fill="#62734c" fill-opacity=".25" stroke="#8fa073" stroke-opacity=".24" stroke-width="3"/>
+  <path d="M25 49 Q37 12 48 37 T75 34 T101 38 T130 25" fill="none" stroke="#9faf83" stroke-opacity=".31" stroke-width="5"/>
+ </g>
+ <g fill="#9aaa7e" fill-opacity=".22">
+  <circle cx="1144" cy="206" r="17"/><circle cx="1182" cy="823" r="24"/><circle cx="1270" cy="872" r="11"/>
+  <circle cx="1733" cy="452" r="29"/><circle cx="1781" cy="487" r="10"/><circle cx="1665" cy="855" r="18"/>
+  <circle cx="1552" cy="158" r="12"/><circle cx="1086" cy="554" r="9"/><circle cx="1867" cy="771" r="14"/>
+ </g>
+ <rect width="1920" height="1080" fill="url(#shade)"/>
+</svg>

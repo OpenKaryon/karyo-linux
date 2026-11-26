@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[Plymouth Theme]
+Name=Karyo Linux
+Description=Karyo logo and quiet progress indicator
+ModuleName=script
+
+[script]
+ImageDir=@CMAKE_INSTALL_FULL_DATADIR@/plymouth/themes/karyo
+ScriptFile=@CMAKE_INSTALL_FULL_DATADIR@/plymouth/themes/karyo/karyo.script

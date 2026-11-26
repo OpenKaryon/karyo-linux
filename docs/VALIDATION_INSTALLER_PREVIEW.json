@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "scope": "Minimal integration preview; not a Standard/Workstation release acceptance",
+  "iso": {
+    "file": "karyo-linux-standard-preview-0.1.0-installer-amd64.iso",
+    "bytes": 658657280,
+    "sha256": "2e3b6507e939b0fd1cc8fad6783cc52b8da9e1e3d398d98fc4251e3ed944d17f",
+    "builder_source": "ce2f5025343aa98567cc9920a6adaab86eb5339d",
+    "distro_source": "b36a54582bc427c8732c141764d0d45d5cd75e5a",
+    "installed_packages": 775,
+    "stock_kernel": "linux-image-6.12.118+deb13-amd64"
+  },
+  "offline_inspection": {
+    "exact_requested_packages_and_pins": true,
+    "entire_included_archive_inventory": true,
+    "archive_key_and_InRelease_signature": true,
+    "builder_account_and_private_signing_state_absent": true,
+    "root_password_locked": true
+  },
+  "live_first_boot": {
+    "bios": {
+      "network": "No NIC",
+      "Home": "observed",
+      "capture": {
+        "sha256": "9ea1ba9f9a4e489c3a58d5f7dab983407c38189605d6da41f39d2d078dfa2f29",
+        "dimensions": [
+          1280,
+          800
+        ]
+      }
+    },
+    "uefi": {
+      "network": "Own user-mode NAT",
+      "Home": "observed",
+      "capture": {
+        "sha256": "7b261bce6253615215b36e7f0395d127a209603e62b771d8255bdff256edcff7",
+        "dimensions": [
+          1280,
+          800
+        ]
+      }
+    },
+    "parallel_same_user_console_before_Home": "not used"
+  },
+  "installer_packages": {
+    "v2": {
+      "source_revision": "220de66209438299f246bdb13974a974148a7b4d",
+      "artifact": {
+        "file": "karyo-linux-installer_0.1.0-2_amd64.deb",
+        "sha256": "3c60e34998db29db0d0e39788228d96030604719aed6655326b36cac7c58c361",
+        "bytes": 17732
+      },
+      "validation": {
+        "ctest": "passed",
+        "ctest_scope": "all",
+        "ctest_regex": null
+      }
+    },
+    "v3": {
+      "source_revision": "eae95c1381700906ac7c8f1e56317d6079f80a2b",
+      "artifact": {
+        "file": "karyo-linux-installer_0.1.0-3_amd64.deb",
+        "sha256": "fd1de193cf1732574d8cc4422e5e2c4017dbd5ed9661fa47cb26efd79199d2a7",
+        "bytes": 18240
+      },
+      "validation": {
+        "ctest": "passed",
+        "ctest_scope": "all",
+        "ctest_regex": null
+      }
+    },
+    "v2_apt_upgrade": "Observed on BIOS and UEFI from checked read-only QA media",
+    "v3_apt_upgrade": "Observed on UEFI with exact checked Debian hwclock dependency, link off",
+    "opaque_gui": "Observed on both firmware types",
+    "authorization": "Ordinary upstream pkexec invoked; no separate password-dialog acceptance"
+  },
+  "first_bios_install": {
+    "status": "FAILED",
+    "disk": "Own fresh 24 GiB virtual disk, MSDOS/ext4",
+    "stage": "grub-install",
+    "cause": "Missing extraMounts left target /dev and udev unavailable",
+    "other_warning": "hwclock absent in original source root",
+    "earlier_stages": "Root copy, locale, account, owner and initramfs completed",
+    "manual_diagnostic_repair": {
+      "native_grub_install": "passed after mounting target virtual filesystems",
+      "update_grub": "passed",
+      "target_unmount_and_native_shutdown": "passed",
+      "boot_without_iso": "LightDM and subsequent normal Home login observed, no NIC",
+      "Home_capture": {
+        "sha256": "37efec3c98225f82080e035dbbf696b487a3ed3aeef602629c172c30bac81557",
+        "dimensions": [
+          1280,
+          800
+        ]
+      },
+      "full_installer_acceptance": false
+    }
+  },
+  "uefi_install": "Corrected v3 wizard proceeding; full disk write and reboot not accepted yet",
+  "open_gates": [
+    "Fresh full BIOS and UEFI installation from an image already containing v3 dependency closure",
+    "Manual partitioning and alongside behavior",
+    "Updated installed system upgrade/reboot",
+    "Final edition composition, defaults and firmware",
+    "Secure Boot, physical devices and Windows-host guest integration"
+  ]
+}

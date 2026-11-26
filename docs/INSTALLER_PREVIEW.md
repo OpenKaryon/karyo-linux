@@ -55,3 +55,37 @@ but runtime prerequisites rejected the regular resolv.conf copied during boot.
 The image's signed package/archive checks passed; that original image did not
 reach a graphical session. A diagnostic change in its temporary live overlay
 is separate from acceptance of a newly built image containing this fix.
+
+The first actual launcher invocation exposed a missing QML directory: Calamares
+interprets `--config` as the whole application-data directory, not only a
+settings-file location. The installer package now owns a symlink named `qml`
+to `/usr/share/calamares/qml`, supplied by its ordinary Calamares dependency.
+No upstream QML implementation is duplicated. The original preview remains a
+failed installer-launch input; graphical Home itself booted on both firmware
+types, including a BIOS guest with no NIC. An ad-hoc correction in that guest's
+temporary overlay is diagnostic until the corrected package is validated.
+
+The same native startup also requires a slideshow entry in branding.desc.
+A static own wordmark supplies it; automatic log upload is disabled.
+
+The first offline BIOS pass copied the root, configured its selected account,
+owner policy and initramfs, then failed at grub-install: it could not discover
+a device for /boot/grub. Native mount-module logging identified the missing
+extra-mount configuration. Supply proc/sysfs, device and udev binds, private
+target run and conditional EFI variables through the ordinary mount/umount
+modules. No new mount discovery implementation is added. The schema follows
+the upstream [3.3.14 mount example](https://github.com/calamares/calamares/blob/v3.3.14/src/modules/mount/mount.conf)
+(CC0). Debian 13 supplies hwclock in util-linux-extra, now an explicit dependency;
+the initial attempt lacked it and reported a separate nonfatal clock warning.
+A new complete install/reboot gate remains required.
+
+VALIDATION_INSTALLER_PREVIEW.json records the genuine v2/v3 package checks and
+normal offline APT upgrades. The initial BIOS attempt copied and configured its
+clean target but failed at bootloader installation. After a bounded diagnostic
+mount correction, native grub-install/update-grub succeeded; the disk was
+unmounted, shut down and booted without ISO to LightDM and then ordinary Home
+with no NIC. This proves the diagnosed boundary and installed-owner handoff,
+not a complete successful Calamares pass. A fresh image with the corrected
+installer and dependency closure still needs both full installation gates.
+Raw installer logs can contain generated credential hashes even for disposable
+QA accounts; this receipt deliberately contains no such logs or account data.

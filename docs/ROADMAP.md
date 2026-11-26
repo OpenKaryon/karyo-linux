@@ -19,11 +19,18 @@ Current observed state:
   install, conffile-preserving upgrade and purge. Final edition dependency
   closure, release key and publication are still separate work.
 - P2: genuine hybrid preview ISOs were built and their package, signature and
-  firmware-menu evidence recorded. Actual graphical live entry is still open.
+  firmware-menu evidence recorded. The installer preview reached Home on clean
+  BIOS/no-NIC and UEFI boots.
 - P3: own Calamares configuration, launcher, target policy and genuine packages
-  exist. Actual offline disk installation and first installed reboot are open.
-- P4-P7: remaining product defaults, complete editions and release matrix are
-  not accepted. A draft input or source test does not close these gates.
+  exist. A first offline BIOS pass reached grub-install and exposed missing
+  target virtual mounts, now configured. Manual diagnostic repair booted the
+  copied disk to normal Home without ISO or NIC; this does not close the full
+  Calamares install gate. Corrected UEFI installation is in progress.
+- P4: browser defaults have bounded native package/policy evidence. Native
+  Plymouth X11 and actual BIOS/UEFI GRUB theme renderers accepted the artwork.
+  Full boot transitions, owner palette and final system defaults remain open.
+- P5-P7: complete editions and the release matrix are not accepted. A draft
+  input or source test does not close these gates.
 
 See LIVE_PREVIEW.md and INSTALLER_PREVIEW.md for observed failure boundaries.
 No boot-menu, container or fixture result substitutes for installing and booting

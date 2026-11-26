@@ -1,0 +1,51 @@
+# Boot artwork payload
+
+This inactive component supplies a quiet sage GRUB menu, an original biological
+cell background and a Plymouth logo/progress theme. Installing it does not select
+a theme, change kernel arguments or restart a service. The payload has no
+initramfs regeneration hook; newly installed upstream dependencies may run their
+normal package hooks.
+System selection, theme synchronization, actual boot/shutdown and fallback are
+separate subsequent integration work. The initial palette is a static baseline.
+
+SVG sources are GPL-3.0-or-later. The cell illustration is original distribution
+artwork. The mark geometry follows public DE drawKaryoMark in src/paint.cpp at
+5a651d36e1cf109261909546bebae0ab81c451f6, under the same license. No private donor
+artwork, screenshot, external image or organization configuration is embedded.
+The wordmark uses the ordinary DejaVu Sans font supplied by the rendering SDK.
+
+The selected install component renders PNGs with native rsvg-convert in Builder's
+small optional distro SDK. Other components do not need that tool. SVG sources
+and the license are included with the package; exact resulting DEB and SDK hashes
+belong to the normal Builder manifest. GRUB uses the stock Unifont menu font.
+
+Plymouth displays progress or an indeterminate shutdown segment. Its explicit
+password/question callbacks remain available; ordinary status-log text is not
+drawn by this theme. This source alone does not prove a quiet kernel/initramfs
+handoff or that either native theme parser accepted the payload.
+
+Upstream interfaces: [GRUB themes](https://www.gnu.org/software/grub/manual/grub/grub.html#Theme-file-format),
+[Plymouth script API](https://wiki.freedesktop.org/www/Software/Plymouth/Scripts/).
+
+Native package acceptance is recorded in `VALIDATION_BOOT_ARTWORK.json`. The
+ordinary APT installation and Plymouth script renderer were exercised on an own
+Debian 13 QA VM. An isolated mount namespace supplied temporary daemon settings,
+and Xvfb provided a 1024x768 X11 renderer. Boot and shutdown mode captures were
+produced; the boot capture was visually inspected. The daemon exited normally,
+and the machine's default theme selection was preserved. This is a real native
+parser/render check, not proof of a firmware/kernel/display-manager transition.
+Password interaction, actual GRUB rendering and owner palette synchronization
+remain open. The initial serial-console run selected text output and is not
+counted as graphical acceptance.
+
+The unchanged packaged GRUB resources were subsequently loaded by real BIOS and
+UEFI GRUB from a small own grub-mkrescue fixture. It carries the exact extracted
+artwork and Debian's ordinary Unicode font on its boot medium. Both renders,
+selection changes and a submenu were observed at 1024x768; their capture and
+fixture hashes are in the receipt. The fixture's entries only print QA text,
+so this closes the native theme parser/render gate, not an OS boot, installed
+GRUB selection or Secure Boot gate. Earlier attempts using an additional media
+device were not counted because BIOS GRUB did not expose that device.
+
+The Plymouth question callback also rendered its temporary QA prompt. Answer
+entry and password interaction remain separate unaccepted cases.

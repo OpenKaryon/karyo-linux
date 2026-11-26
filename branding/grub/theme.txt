@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+desktop-image: "cell_background.png"
+desktop-color: "#111913"
+title-text: ""
+terminal-font: "Unifont Regular 16"
++ label { left = 10% top = 16% width = 80% height = 28 text = "Karyo Linux" color = "#eee7db" font = "Unifont Regular 16" }
++ boot_menu {
+ left = 10% top = 30% width = 80% height = 42%
+ item_font = "Unifont Regular 16"
+ item_color = "#bdcbb5"
+ selected_item_color = "#f4f7ef"
+ selected_item_pixmap_style = "selection_*.png"
+ item_height = 32
+ item_spacing = 5
+ item_padding = 10
+}
++ label { left = 10% top = 80% width = 80% height = 40 text = "@KEYMAP_MIDDLE@" color = "#a6b49b" font = "Unifont Regular 16" }
++ progress_bar { id = "__timeout__" left = 10% top = 90% width = 80% height = 5 fg_color = "#9cac83" bg_color = "#33402d" show_text = false }

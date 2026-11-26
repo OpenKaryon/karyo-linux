@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 cmake_minimum_required(VERSION 3.24)
 project(KaryoLinux VERSION 0.1.0 LANGUAGES NONE)
+set(CMAKE_INSTALL_LIBDIR lib CACHE PATH "Library data directory")
 include(GNUInstallDirs)
 option(BUILD_TESTING "Run distribution policy checks" ON)
 install(PROGRAMS platform/karyo-linux-owner DESTINATION ${CMAKE_INSTALL_SBINDIR} COMPONENT session-policy)
@@ -18,6 +19,11 @@ endif()
 # Separate installer payload. Installing it performs no disk operation.
 install(DIRECTORY installer/modules/karyo_target DESTINATION lib/calamares/modules COMPONENT installer)
 install(DIRECTORY installer/config/ DESTINATION ${CMAKE_INSTALL_DATADIR}/karyo-linux/installer COMPONENT installer)
+# --config selects the entire Calamares application data directory. Reuse its
+# packaged QML modules without copying or overriding the upstream payload.
+file(CREATE_LINK "/usr/share/calamares/qml" "${CMAKE_CURRENT_BINARY_DIR}/calamares-qml" SYMBOLIC)
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/calamares-qml"
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/karyo-linux/installer RENAME qml COMPONENT installer)
 install(PROGRAMS installer/karyo-linux-install DESTINATION ${CMAKE_INSTALL_BINDIR} COMPONENT installer)
 install(FILES installer/karyo-install.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications COMPONENT installer)
 install(FILES LICENSE docs/OWNER_POLICY.md DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-session-policy COMPONENT session-policy)
@@ -32,3 +38,16 @@ install(FILES browser/recommended.json DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/c
     RENAME 60-karyo.json COMPONENT browser-defaults)
 install(FILES LICENSE docs/BROWSER_DEFAULTS.md
     DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-browser-defaults COMPONENT browser-defaults)
+
+
+# Rendering runs only when this install component is selected; other distro
+# data packages keep using their existing SDK without an SVG tool dependency.
+find_program(RSVG_CONVERT rsvg-convert)
+configure_file(branding/render_boot_assets.cmake.in render_boot_assets.cmake @ONLY)
+configure_file(branding/plymouth/karyo.plymouth.in karyo.plymouth @ONLY)
+install(SCRIPT ${CMAKE_CURRENT_BINARY_DIR}/render_boot_assets.cmake COMPONENT boot-artwork)
+install(FILES branding/grub/theme.txt DESTINATION ${CMAKE_INSTALL_DATADIR}/grub/themes/karyo COMPONENT boot-artwork)
+install(FILES branding/plymouth/karyo.script ${CMAKE_CURRENT_BINARY_DIR}/karyo.plymouth
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/plymouth/themes/karyo COMPONENT boot-artwork)
+install(DIRECTORY branding/svg DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-boot-artwork COMPONENT boot-artwork)
+install(FILES LICENSE docs/BOOT_ARTWORK.md DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-boot-artwork COMPONENT boot-artwork)

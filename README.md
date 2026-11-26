@@ -6,8 +6,9 @@ Karyo desktop. Standard and Workstation are two edition plans built by the same
 
 **Status: native live-image previews and installer integration in progress.**
 Builder's repository, signing and image stages are implemented. Genuine hybrid
-preview images have been built and inspected, but graphical live entry and disk
-installation are not accepted yet. Standard and Workstation remain draft
+preview images have been built and inspected. Home was observed on real BIOS
+and UEFI QA boots, including BIOS without a NIC. Complete automated offline
+installation is still open; an initial bootloader failure has a scoped fix. Standard and Workstation remain draft
 release plans. The first base is Debian 13 (trixie), amd64, with the ordinary
 Debian kernel, APT and Debian Live tooling.
 

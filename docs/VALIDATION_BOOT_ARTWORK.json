@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "source_revision": "5de77160aa5acab96d88d0715f51b6409574d4f2",
+  "artifact": {
+    "file": "karyo-linux-boot-artwork_0.1.0-1_amd64.deb",
+    "sha256": "64dd37b149e86e236b2f33f75333423306f479a0e4d8ec6b9663a2455a04feca",
+    "bytes": 194732
+  },
+  "sdk_image_id": "sha256:d1c38a4057494dc0174c33edc5582ead9acde3396d6e84037d3718c872439f58",
+  "package_validation": {
+    "ctest": "passed",
+    "ctest_scope": "all",
+    "ctest_regex": null
+  },
+  "native_base": "Debian 13 amd64, own QA VM",
+  "plymouth_version": "24.004.60-5",
+  "scope": "Installed package, native Plymouth X11 renderer and actual BIOS/UEFI GRUB renderer; no OS boot handoff acceptance",
+  "observations": {
+    "normal_apt_install": "passed",
+    "theme_selection_changed_on_host": false,
+    "isolated_mount_namespace_config": "Theme=karyo, ShowDelay=0",
+    "renderer": "Plymouth X11 on Xvfb 1024x768x24, explicit local tty, serial consoles ignored",
+    "boot_script": "parsed, executed and visually inspected",
+    "shutdown_script": "parsed and executed",
+    "daemon_exit": 0,
+    "temporary_daemons_stopped": true,
+    "question_callback": "Native X11 prompt rendering visually inspected; no answer interaction acceptance"
+  },
+  "captures": {
+    "boot": {
+      "sha256": "adb69466c7fe08e4717b3f9ae2a2891831b50d9aa907e27d8dc6e8abac60004a",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    "shutdown": {
+      "sha256": "49026a4a9c89987f62481e6ae6305444eff0414eca58ed9339abf78c60e6d7c6",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    "question": {
+      "sha256": "cd84f65a3fb99870fb581369609d77496c86747789bce43c6cebd178f3759920",
+      "dimensions": [
+        1024,
+        768
+      ]
+    }
+  },
+  "open_gates": [
+    "Real boot and shutdown with selected theme",
+    "Password and question callback interaction",
+    "Kernel/initramfs/display-manager handoff",
+    "Owner palette synchronization"
+  ],
+  "grub": {
+    "version": "2.12-9+deb13u4",
+    "fixture_iso": {
+      "bytes": 22542336,
+      "sha256": "99edfef54906b4844b393e08903ce857605b9d383ee0d6d987ee886081384f90"
+    },
+    "producer": "Native grub-mkrescue with exact extracted artwork package and stock Debian unicode.pf2",
+    "captures": {
+      "bios": {
+        "render1": {
+          "sha256": "1c6061309f0d151a99249727edd92de13bee49f37529b7a043cd2b5f4feea089",
+          "dimensions": [
+            1024,
+            768
+          ]
+        },
+        "submenu": {
+          "sha256": "2a32b553f10aab96c6e2733efeff32d271624f4bfa1eb343d0e264589ce63c3f",
+          "dimensions": [
+            1024,
+            768
+          ]
+        }
+      },
+      "uefi": {
+        "render1": {
+          "sha256": "0e2d277d9c08c36f9848dbd6da686eff1c42c1ca29e9fedef3a09cae2438127b",
+          "dimensions": [
+            1024,
+            768
+          ]
+        },
+        "submenu": {
+          "sha256": "2a32b553f10aab96c6e2733efeff32d271624f4bfa1eb343d0e264589ce63c3f",
+          "dimensions": [
+            1024,
+            768
+          ]
+        }
+      }
+    },
+    "navigation": "Keyboard selection and opening a submenu observed on both firmware types",
+    "secure_boot": "not tested",
+    "os_boot": "not part of this fixture"
+  }
+}

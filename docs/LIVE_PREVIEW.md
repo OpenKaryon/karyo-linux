@@ -55,3 +55,10 @@ Home attachment; later retained resources are not evidence of a fresh-image
 failure. That modified guest is not accepted as a clean graphical boot. The
 next captured installer image must be observed from its first boot without
 opening another console session under the same account during preparation.
+
+The captured installer preview subsequently reached full Home on its clean BIOS
+(no NIC) and UEFI first boots. Its 775-package image and complete signed media
+archive passed offline inspection. See VALIDATION_INSTALLER_PREVIEW.json for
+exact source/artifact/capture binding. No additional same-user console was
+opened during this first Home preparation. The earlier failed images retain
+their stated boundaries and are not retroactively accepted.

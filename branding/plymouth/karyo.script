@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+Window.SetBackgroundTopColor(0.067, 0.098, 0.075);
+Window.SetBackgroundBottomColor(0.067, 0.098, 0.075);
+global.logo = Sprite(Image("mark.png"));
+global.logo.SetPosition((Window.GetWidth() - 96) / 2, Window.GetHeight() * 0.40 - 48, 2);
+global.name = Sprite(Image("wordmark.png"));
+global.name.SetPosition((Window.GetWidth() - 320) / 2, Window.GetHeight() * 0.40 + 66, 2);
+global.width = Math.Min(320, Window.GetWidth() * 0.6);
+global.left = (Window.GetWidth() - global.width) / 2;
+global.top = Window.GetHeight() * 0.40 + 155;
+global.track = Sprite(Image("progress_track.png").Scale(global.width, 6));
+global.track.SetPosition(global.left, global.top, 1);
+global.fill_image = Image("progress_fill.png");
+global.fill = Sprite(global.fill_image.Scale(1, 6));
+global.fill.SetPosition(global.left, global.top, 2);
+global.progress = 0;
+global.tick = 0;
+fun progress(duration, value) {
+ global.progress = Math.Clamp(value, 0, 1);
+ global.fill.SetImage(global.fill_image.Scale(Math.Max(1, global.width * global.progress), 6));
+ global.fill.SetX(global.left);
+}
+fun refresh() {
+ global.tick += 0.02;
+ if (Plymouth.GetMode() == "shutdown" || global.progress == 0) {
+  global.fill.SetImage(global.fill_image.Scale(global.width * 0.22, 6));
+  global.fill.SetX(global.left + global.width * 0.78 * (1 + Math.Sin(global.tick * 1.4)) / 2);
+ }
+}
+global.prompt = Sprite();
+global.answer = Sprite();
+fun normal() { global.prompt.SetOpacity(0); global.answer.SetOpacity(0); }
+fun question(prompt, answer) {
+ global.prompt.SetImage(Image.Text(prompt, 0.93, 0.91, 0.86));
+ global.answer.SetImage(Image.Text(answer, 0.93, 0.91, 0.86));
+ global.prompt.SetPosition((Window.GetWidth() - global.prompt.GetImage().GetWidth()) / 2, global.top + 35, 5);
+ global.answer.SetPosition((Window.GetWidth() - global.answer.GetImage().GetWidth()) / 2, global.top + 65, 5);
+ global.prompt.SetOpacity(1); global.answer.SetOpacity(1);
+}
+fun password(prompt, count) {
+ stars = "";
+ for (i = 0; i < Math.Min(count, 64); i++) stars += "*";
+ question(prompt, stars);
+}
+Plymouth.SetBootProgressFunction(progress);
+Plymouth.SetRefreshFunction(refresh);
+Plymouth.SetDisplayNormalFunction(normal);
+Plymouth.SetDisplayQuestionFunction(question);
+Plymouth.SetDisplayPasswordFunction(password);

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "source": {
+    "path": ".."
+  },
+  "package": {
+    "name": "karyo-linux-boot-artwork",
+    "version": "0.1.0-1",
+    "architecture": "amd64",
+    "maintainer": "Karyo Developers <developers@karyo.invalid>",
+    "description": "Inactive Karyo GRUB and Plymouth artwork",
+    "section": "x11",
+    "depends": [
+      "grub-common",
+      "plymouth",
+      "plymouth-label"
+    ]
+  },
+  "build": {
+    "directory": ".",
+    "component": "boot-artwork"
+  }
+}

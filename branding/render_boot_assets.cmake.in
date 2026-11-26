@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+if("@RSVG_CONVERT@" STREQUAL "RSVG_CONVERT-NOTFOUND")
+    message(FATAL_ERROR "Boot artwork needs the distro SDK with rsvg-convert")
+endif()
+file(MAKE_DIRECTORY "@CMAKE_CURRENT_BINARY_DIR@/render-cache")
+set(ENV{XDG_CACHE_HOME} "@CMAKE_CURRENT_BINARY_DIR@/render-cache")
+set(grub "$ENV{DESTDIR}@CMAKE_INSTALL_FULL_DATADIR@/grub/themes/karyo")
+set(plymouth "$ENV{DESTDIR}@CMAKE_INSTALL_FULL_DATADIR@/plymouth/themes/karyo")
+file(MAKE_DIRECTORY "${grub}" "${plymouth}")
+foreach(name cell_background selection_c selection_n selection_s selection_e selection_w selection_nw selection_ne selection_sw selection_se)
+    execute_process(COMMAND "@RSVG_CONVERT@" --output "${grub}/${name}.png"
+        "@CMAKE_CURRENT_SOURCE_DIR@/branding/svg/${name}.svg" RESULT_VARIABLE result)
+    if(NOT result EQUAL 0)
+        message(FATAL_ERROR "GRUB SVG rendering failed: ${name}")
+    endif()
+endforeach()
+foreach(name mark wordmark progress_track progress_fill)
+    execute_process(COMMAND "@RSVG_CONVERT@" --output "${plymouth}/${name}.png"
+        "@CMAKE_CURRENT_SOURCE_DIR@/branding/svg/${name}.svg" RESULT_VARIABLE result)
+    if(NOT result EQUAL 0)
+        message(FATAL_ERROR "Plymouth SVG rendering failed: ${name}")
+    endif()
+endforeach()

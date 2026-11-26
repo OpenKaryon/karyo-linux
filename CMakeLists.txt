@@ -22,3 +22,13 @@ install(PROGRAMS installer/karyo-linux-install DESTINATION ${CMAKE_INSTALL_BINDI
 install(FILES installer/karyo-install.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications COMPONENT installer)
 install(FILES LICENSE docs/OWNER_POLICY.md DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-session-policy COMPONENT session-policy)
 install(FILES LICENSE docs/INSTALLER_PREVIEW.md DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-installer COMPONENT installer)
+
+
+# Recommended policy stays below explicit user preferences. Initial preferences
+# affect only a new profile and do not replace Chromium's package-owned seed.
+install(FILES browser/initial_preferences.json DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/chromium
+    RENAME initial_preferences COMPONENT browser-defaults)
+install(FILES browser/recommended.json DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/chromium/policies/recommended
+    RENAME 60-karyo.json COMPONENT browser-defaults)
+install(FILES LICENSE docs/BROWSER_DEFAULTS.md
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-browser-defaults COMPONENT browser-defaults)

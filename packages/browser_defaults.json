@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "source": {
+    "path": ".."
+  },
+  "package": {
+    "name": "karyo-linux-browser-defaults",
+    "version": "0.1.0-1",
+    "architecture": "amd64",
+    "maintainer": "Karyo Developers <developers@karyo.invalid>",
+    "description": "User-overridable Chromium defaults for Karyo Linux",
+    "section": "web",
+    "depends": [
+      "chromium",
+      "chromium-sandbox",
+      "chromium-l10n"
+    ]
+  },
+  "build": {
+    "directory": ".",
+    "component": "browser-defaults"
+  }
+}

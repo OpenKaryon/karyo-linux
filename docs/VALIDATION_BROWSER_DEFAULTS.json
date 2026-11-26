@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "source_revision": "2ca3610ea2fcc0f412ec0e7bc47318d7a6a9e695",
+  "artifact": {
+    "file": "karyo-linux-browser-defaults_0.1.0-1_amd64.deb",
+    "sha256": "8a33d2fc3573f6fdbc90705d1ba7fae9f787db2d9d32832fff3d2bdfb5b99079",
+    "bytes": 13320
+  },
+  "sdk_image_id": "sha256:f5abf68140a71f3abffbdeac454e883bd9d71fa71bc10f42da648ae3f190dd20",
+  "package_validation": {
+    "ctest": "passed",
+    "ctest_scope": "all",
+    "ctest_regex": null
+  },
+  "native_base": "Debian13 amd64, own native QA VM",
+  "native": {
+    "version": "Chromium 156.0.8078.108 built on Debian GNU/Linux 13 (trixie)",
+    "package": "karyo-linux-browser-defaults=0.1.0-1",
+    "conffiles": [
+      " /etc/chromium/initial_preferences 9784f02f0641d1853154dcc4fb1499a9",
+      " /etc/chromium/policies/recommended/60-karyo.json 60cf2eb71b5334d604e675f62bedeeaf"
+    ],
+    "policy_sha256": "c1844c9c72a04485f77f34d85ccfaa04e7e628e81232bda8e1fd33dd531a99b4",
+    "initial_sha256": "959455c2313e1c9e2a0464f9db37cf68c26ed09d91f51c9607802abfa0cd4e8b",
+    "scope": "Native package/defaults and user choice; real closed-window tab restoration not accepted",
+    "startup": {
+      "controlledBy": "USER_POLICY",
+      "enforcement": "RECOMMENDED",
+      "key": "session.restore_on_startup",
+      "recommendedValue": 1,
+      "type": "NUMBER",
+      "value": 1
+    },
+    "default_search": {
+      "name": "Google",
+      "url": "https://www.google.com/search?q=%s",
+      "isRecommendedFromPolicy": true
+    },
+    "other_search_choices": 10,
+    "user_override": {
+      "controlledBy": "USER_POLICY",
+      "enforcement": "RECOMMENDED",
+      "key": "session.restore_on_startup",
+      "recommendedValue": 1,
+      "type": "NUMBER",
+      "value": 5
+    },
+    "user_override_after_relaunch": {
+      "controlledBy": "USER_POLICY",
+      "enforcement": "RECOMMENDED",
+      "key": "session.restore_on_startup",
+      "recommendedValue": 1,
+      "type": "NUMBER",
+      "value": 5
+    },
+    "debian_bookmarks": false,
+    "vendor_master_unchanged": true,
+    "result": "passed within stated scope"
+  },
+  "fixture_sha256": "b2dd34962e223714a0472437801881aaacd6eaaf9dcbfd4d34882078407d3602",
+  "temporary_account_removed": true,
+  "sandbox": "enabled, no no-sandbox option",
+  "open_gate": "Actual window-close tab restoration in full DE and final images"
+}

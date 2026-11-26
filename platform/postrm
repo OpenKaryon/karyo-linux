@@ -1,0 +1,7 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+set -eu
+if [ -d /run/systemd/system ]; then
+    systemctl daemon-reload
+fi
+# Removing a package never removes the selected owner, account or data.

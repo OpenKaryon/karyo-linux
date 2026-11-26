@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+componentName: karyo-linux
+welcomeStyleCalamares: false
+welcomeExpandingLogo: false
+windowExpanding: normal
+windowSize: 960px,640px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+strings:
+  productName: Karyo Linux
+  shortProductName: Karyo
+  version: "0.1"
+  shortVersion: "0.1"
+  versionedName: Karyo Linux 0.1
+  shortVersionedName: Karyo 0.1
+  bootloaderEntryName: Karyo Linux
+images:
+  productLogo: wordmark.svg
+  productIcon: wordmark.svg
+  productWelcome: wordmark.svg
+style:
+  SidebarBackground: "#263321"
+  SidebarText: "#f4f6f0"
+  SidebarTextCurrent: "#ffffff"
+  SidebarBackgroundCurrent: "#425b32"

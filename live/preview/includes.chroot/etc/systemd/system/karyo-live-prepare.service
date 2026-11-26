@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[Unit]
+Description=Prepare the live Karyo Home before graphical login
+ConditionKernelCommandLine=boot=live
+Wants=NetworkManager.service systemd-resolved.service
+After=live-config.service NetworkManager.service systemd-resolved.service
+Before=lightdm.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh /usr/libexec/karyo-live-prepare
+RemainAfterExit=yes
+
+[Install]
+WantedBy=graphical.target

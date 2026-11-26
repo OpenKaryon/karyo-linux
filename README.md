@@ -4,10 +4,12 @@ Karyo Linux is a Debian-based operating system with the independently packaged
 Karyo desktop. Standard and Workstation are two edition plans built by the same
 [Karyo Builder](https://github.com/OpenKaryon/karyo-builder).
 
-**Status: initial distribution inventory and draft edition plans.** No public
-image command or installable ISO is implemented by these files. The first base
-is Debian 13 (trixie), amd64. The ordinary Debian kernel, APT and Debian Live
-tooling remain responsible for their existing jobs.
+**Status: native live-image previews and installer integration in progress.**
+Builder's repository, signing and image stages are implemented. Genuine hybrid
+preview images have been built and inspected, but graphical live entry and disk
+installation are not accepted yet. Standard and Workstation remain draft
+release plans. The first base is Debian 13 (trixie), amd64, with the ordinary
+Debian kernel, APT and Debian Live tooling.
 
 This repository owns package selection, system defaults, boot/installer branding,
 edition layouts and image acceptance. The
@@ -20,6 +22,9 @@ See [architecture](docs/ARCHITECTURE.md), the
 [acceptance milestones](docs/ROADMAP.md). Draft JSON documents under editions
 and package_lists are reviewable product inputs, not supported Builder image
 recipes yet. Their format is explicitly marked `karyo-edition-draft/1`.
+The supported image-stage integration inputs live under images; see the
+[live preview](docs/LIVE_PREVIEW.md) and [installer preview](docs/INSTALLER_PREVIEW.md).
+They deliberately do not stand in for accepted release recipes.
 
 Development sources use HEAD, captured once as an exact revision for a build.
 Release tags will be selected later. Every image must record resolved inputs,

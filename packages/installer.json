@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "source": {
+    "path": ".."
+  },
+  "package": {
+    "name": "karyo-linux-installer",
+    "version": "0.1.0-1",
+    "architecture": "amd64",
+    "maintainer": "Karyo Developers <developers@karyo.invalid>",
+    "description": "Offline Karyo Linux Calamares configuration and target handoff",
+    "section": "admin",
+    "depends": [
+      "calamares",
+      "python3",
+      "squashfs-tools",
+      "rsync",
+      "grub-common",
+      "grub2-common",
+      "grub-pc-bin",
+      "grub-efi-amd64-bin",
+      "efibootmgr",
+      "dosfstools",
+      "e2fsprogs",
+      "console-setup",
+      "kbd",
+      "initramfs-tools",
+      "x11-xserver-utils",
+      "xauth",
+      "pkexec",
+      "karyo-linux-session-policy"
+    ]
+  },
+  "build": {
+    "directory": ".",
+    "component": "installer"
+  }
+}

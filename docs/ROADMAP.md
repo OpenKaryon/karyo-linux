@@ -11,10 +11,23 @@
 | P6 | Presets and installed upgrade | Planned package changes, preserved user data and two-version upgrade |
 | P7 | Release matrix and artifacts | Both editions, manifests/checksums/signing, documented actual device limits |
 
-Current state: P0 inventory and draft documents only. No repository or image
-stage is accepted by these files. Each stage updates its status with actual
-input identities and observed results. A fixture pass does not substitute for
-installing and booting the resulting ISO.
+Current observed state:
+
+- P0: licensed foundation and sanitized ownership inventory exist; full external
+  edition input versions and redistribution decisions remain unresolved.
+- P1: Builder's native archive/signing mechanism passed genuine signed APT
+  install, conffile-preserving upgrade and purge. Final edition dependency
+  closure, release key and publication are still separate work.
+- P2: genuine hybrid preview ISOs were built and their package, signature and
+  firmware-menu evidence recorded. Actual graphical live entry is still open.
+- P3: own Calamares configuration, launcher, target policy and genuine packages
+  exist. Actual offline disk installation and first installed reboot are open.
+- P4-P7: remaining product defaults, complete editions and release matrix are
+  not accepted. A draft input or source test does not close these gates.
+
+See LIVE_PREVIEW.md and INSTALLER_PREVIEW.md for observed failure boundaries.
+No boot-menu, container or fixture result substitutes for installing and booting
+the resulting ISO.
 
 Real Windows-host clipboard/DnD/display events, Secure Boot and physical laptop
 devices are explicit gates. Do not infer them from headless or ordinary OVMF

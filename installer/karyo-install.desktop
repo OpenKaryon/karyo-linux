@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Install Karyo Linux
+Name[ru]=Установить Karyo Linux
+Comment=Install this live system on a disk
+Comment[ru]=Установить эту live-систему на диск
+Exec=karyo-linux-install
+Icon=system-software-install
+Terminal=false
+Categories=System;
+StartupNotify=true

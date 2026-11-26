@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "source": {
+    "path": ".."
+  },
+  "package": {
+    "name": "karyo-linux-session-policy",
+    "version": "0.1.0-2",
+    "architecture": "amd64",
+    "maintainer": "Karyo Developers <developers@karyo.invalid>",
+    "description": "Initial Karyo Linux owner and main desktop policy",
+    "section": "admin",
+    "depends": [
+      "python3 (>= 3.12)",
+      "init-system-helpers",
+      "karyo-session",
+      "karyo-profile-runtime",
+      "karyo-profile-login",
+      "network-manager",
+      "systemd-resolved",
+      "lightdm"
+    ],
+    "maintainer_scripts": {
+      "postinst": "platform/postinst",
+      "postrm": "platform/postrm"
+    }
+  },
+  "build": {
+    "directory": ".",
+    "component": "session-policy"
+  }
+}

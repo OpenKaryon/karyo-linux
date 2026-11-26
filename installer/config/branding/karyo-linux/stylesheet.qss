@@ -1,0 +1,2 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+QMainWindow, QDialog { background-color: #f5f6f2; color: #20271b; }

@@ -11,7 +11,9 @@ already has installed DE acceptance. Choosing another greeter needs its own gate
 Builder resolves inputs, builds native packages, creates an APT repository,
 assembles the image and exports evidence. This repository describes what each
 edition selects. Workstation extends Standard rather than copying its pipeline.
-Planned repository and image commands are not considered implemented yet.
+Builder provides the native repository, signing and image commands. Distribution
+preview recipes exercise them; final edition closure and installed acceptance
+remain separate from implementing the mechanisms.
 
 ## System boundaries
 

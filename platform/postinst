@@ -1,0 +1,8 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+set -eu
+if [ -d /run/systemd/system ]; then
+    systemctl daemon-reload
+fi
+# LightDM requires the preparation unit; preserve administrator enable/mask
+# choices. Installing this payload never restarts the display manager.

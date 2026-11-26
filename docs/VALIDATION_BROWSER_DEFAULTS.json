@@ -22,7 +22,7 @@
     ],
     "policy_sha256": "c1844c9c72a04485f77f34d85ccfaa04e7e628e81232bda8e1fd33dd531a99b4",
     "initial_sha256": "959455c2313e1c9e2a0464f9db37cf68c26ed09d91f51c9607802abfa0cd4e8b",
-    "scope": "Native package/defaults and user choice; real closed-window tab restoration not accepted",
+    "scope": "Original native package/defaults and user choice fixture; ordinary window restoration is covered by normal_desktop_restore",
     "startup": {
       "controlledBy": "USER_POLICY",
       "enforcement": "RECOMMENDED",
@@ -60,5 +60,24 @@
   "fixture_sha256": "b2dd34962e223714a0472437801881aaacd6eaaf9dcbfd4d34882078407d3602",
   "temporary_account_removed": true,
   "sandbox": "enabled, no no-sandbox option",
-  "open_gate": "Actual window-close tab restoration in full DE and final images"
+  "open_gate": "Final installed editions must retain the same accepted defaults and independent user profiles",
+  "normal_desktop_restore": {
+    "scope": "Ordinary graphical Chromium window and taskbar launch in cold offline Home; no headless/CDP or sandbox bypass",
+    "iso_sha256": "0a7418f8ec8b13448993c712772c6b10d11bc02513defa863a463c98618da80f",
+    "source_browser_defaults_version": "0.1.0-1",
+    "observed_tabs": [
+      "KaryoAlpha",
+      "KaryoBeta"
+    ],
+    "first_run": "Completed ordinary Stay signed out without account credentials",
+    "close": "Normal window close button",
+    "reopen": "Taskbar icon with no explicit URLs or special flags",
+    "result": "both original local-file tabs visibly restored",
+    "captures_sha256": {
+      "chromium-two-tabs": "eec520956af40030ac3ae9f78de59d27299711f16129c251c1a033286f8d7471",
+      "chromium-closed": "f4ba1dfa9c2974437a0aaf997098719a47acaceb123a6ab05c8e73ef98d63573",
+      "chromium-signed-out": "4e0a4ab719851fea4436e9efc60c98998d10b6a4d61126e755ba00833025b46e",
+      "chromium-normal-restore": "e544900ea167c1b257bf5e61993250677c8495ac596b2d06440f04446d86086a"
+    }
+  }
 }

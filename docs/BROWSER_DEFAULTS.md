@@ -37,11 +37,16 @@ and the vendor master_preferences stayed byte-identical. The receipt records
 the DEB, source/SDK identity and installed conffile hashes. The temporary account
 and display were removed; the sandbox remained enabled.
 
-Actual closed-window tab restoration is still open. Automated restart probes
-did not recover their expected tabs, and instrumented close-window probes
-required a forced stop. These are retained unsuccessful QA observations, not
-evidence of successful tab restoration. Do not repeat those unchanged harnesses;
-finish that gate in a full ordinary DE session and the final images.
+Earlier automated restart probes failed to recover their expected tabs and
+required a forced stop. Those unsuccessful displayless harnesses do not provide
+the accepted observation below and should not be repeated unchanged.
 
 The policy/preference boundary follows Chromium's documentation:
 [configuration defaults](https://www.chromium.org/administrators/configuring-other-preferences/).
+
+A later complete desktop preview exercised ordinary window close and taskbar
+relaunch in its actual offline Home. Two local-file tabs visibly returned after
+the normal first-run sign-out choice, and again on a subsequent unmodified
+launch. No account, headless/CDP session or sandbox bypass was used. Exact ISO
+and capture identities are in the browser receipt; prior failed displayless
+harnesses are not counted as this observation.

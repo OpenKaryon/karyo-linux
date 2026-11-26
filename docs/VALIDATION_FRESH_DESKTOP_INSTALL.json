@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "scope": "Fresh unchanged Standard desktop preview; automatic erase layout, real Calamares GUI and installed disk boots, not final edition acceptance",
+  "iso": {
+    "file": "karyo-linux-standard-preview-0.1.0-desktop-amd64.iso",
+    "bytes": 1434411008,
+    "sha256": "0a7418f8ec8b13448993c712772c6b10d11bc02513defa863a463c98618da80f"
+  },
+  "configuration": {
+    "revision": "4657a4a08a56b570623d0301b3fb62e69b31718d",
+    "archive_sha256": "8b8396b40fa400acca92d7e4dd455e4392fe9fa377865783d664959b4cc0e4cf",
+    "directory": "live/branded"
+  },
+  "resolved_inputs": {
+    "file": "resolved_inputs.json",
+    "sha256": "f8223317ac9863ff200e34fc74c9708b25f32d033a6aa356f478677fd402be16",
+    "installed_packages": 941,
+    "additional_build_inputs": 30
+  },
+  "automatic_size_report": {
+    "file": "size_report.json",
+    "sha256": "aa6a8f47b1fd9cd8e210171dc6a45697cf262a3f6d7c0554925682b174f439cf"
+  },
+  "firmware": {
+    "bios": {
+      "network": "No NIC throughout live boot, installation and installed disk boot",
+      "target": "Own initially empty24GiB qcow2",
+      "layout": "MSDOS, ext4 root, native MBR GRUB",
+      "source_installer": "0.1.0-4, not upgraded during installation",
+      "completion": "Native bootloader job and succeeded completion; no target mounts remained; All done observed",
+      "normal_shutdown_and_iso_free_boot": true,
+      "normal_password_login_to_Home_and_terminal": true,
+      "installed_baseline": {
+        "dpkg_audit_empty": true,
+        "installed_apt_no_change_plan": true,
+        "kernel": "6.12.118+deb13-amd64",
+        "keyboard_us_ru_alt_shift": true,
+        "live_overrides_absent": true,
+        "ordinary_initial_account_only": true,
+        "resolver_native_stub": true,
+        "sudo_member": true,
+        "theme": "karyo"
+      },
+      "captures": {
+        "Home": {
+          "sha256": "1f2fc10dec8374541290fb35e57a776435387bf43e950c1aabafb59f9066c20a",
+          "dimensions": [
+            1280,
+            800
+          ]
+        },
+        "terminal": {
+          "sha256": "e17cafe7697973b7b234579244d795471b7e340b1cc22e1336efefe34c4df556",
+          "dimensions": [
+            1280,
+            800
+          ]
+        }
+      }
+    },
+    "uefi": {
+      "network": "No NIC throughout live boot, installation and installed disk boot",
+      "target": "Own initially empty24GiB qcow2",
+      "layout": "GPT,512MiB FAT32 ESP, ext4 root, native EFI GRUB and same firmware variables",
+      "source_installer": "0.1.0-4, not upgraded during installation",
+      "completion": "Native bootloader job and succeeded completion; no target mounts remained; All done observed",
+      "normal_shutdown_and_iso_free_boot": true,
+      "normal_password_login_to_Home_and_terminal": true,
+      "installed_baseline": {
+        "dpkg_audit_empty": true,
+        "installed_apt_no_change_plan": true,
+        "kernel": "6.12.118+deb13-amd64",
+        "keyboard_us_ru_alt_shift": true,
+        "live_overrides_absent": true,
+        "ordinary_initial_account_only": true,
+        "resolver_native_stub": true,
+        "sudo_member": true,
+        "theme": "karyo"
+      },
+      "captures": {
+        "Home": {
+          "sha256": "f6e49b2c922c751904237c167990c544842db9e4010b15937a5a3356c9dc26e1",
+          "dimensions": [
+            1280,
+            800
+          ]
+        },
+        "terminal": {
+          "sha256": "c9cfd58062778a94d91094b0d9b2f947a0635c6b9a76c635d7baffadacd4a7f1",
+          "dimensions": [
+            1280,
+            800
+          ]
+        }
+      }
+    }
+  },
+  "remaining": [
+    "Two compressed-root APT binary caches still present in this source ISO; next full-image native excludes gate pending",
+    "V5 appearance is a separately observed live package update, not part of this v4 source image",
+    "Manual partition, alongside-OS and encryption modes not accepted by these erase-disk passes",
+    "Final Standard/Workstation matrices, physical hardware and real host channels remain open"
+  ]
+}

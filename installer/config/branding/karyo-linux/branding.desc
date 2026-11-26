@@ -2,9 +2,9 @@
 ---
 componentName: karyo-linux
 welcomeStyleCalamares: false
-welcomeExpandingLogo: false
+welcomeExpandingLogo: true
 windowExpanding: normal
-windowSize: 960px,640px
+windowSize: 1040px,700px
 windowPlacement: center
 sidebar: widget
 navigation: widget
@@ -17,16 +17,15 @@ strings:
   shortVersionedName: Karyo 0.1
   bootloaderEntryName: Karyo Linux
 images:
-  productLogo: wordmark.svg
-  productIcon: wordmark.svg
-  productWelcome: wordmark.svg
+  productLogo: mark.svg
+  productIcon: mark.svg
+  productWelcome: welcome.svg
 style:
-  SidebarBackground: "#263321"
-  SidebarText: "#f4f6f0"
-  SidebarTextCurrent: "#ffffff"
-  SidebarBackgroundCurrent: "#425b32"
-
-# A static own image meets the required slideshow schema without extra QML.
-slideshow: [wordmark.svg]
+  SidebarBackground: "#f5ead8"
+  SidebarText: "#201e1d"
+  SidebarTextCurrent: "#643312"
+  SidebarBackgroundCurrent: "#eed7bf"
+# Native static-image slideshow; no extra QML engine or feature claims.
+slideshow: [welcome.svg]
 uploadServer:
   type: none

@@ -111,3 +111,42 @@ provides native Debian keyboard-file writing but no additional-layout default;
 the small target transformation retains that native file rather than replacing
 the whole keyboard module. Actual installed Settings and key switching remain
 required in addition to the focused preservation cases.
+
+## Installer appearance follow-up
+
+Installer v5 restores the warm Karyo palette, square cell mark, proportionate
+welcome artwork and primary navigation treatment. It selects the existing
+public Qt style plugin and fonts explicitly, with compositor-owned window
+decorations and an opaque main surface. No installer job, authorization,
+partitioning or keyboard logic changes in this appearance revision.
+
+The palette and navigation treatment are adapted from the Karyo prototype at
+`dcd0fc2653ef39f95575ce68f1cdddfd2aa74e1d`; the cell geometry already exists in
+this repository. Images follow the upstream
+[Calamares branding contract](https://github.com/calamares/calamares/blob/v3.3.14/src/branding/default/branding.desc):
+the sidebar/icon use a square asset and the welcome uses a separate wide image.
+No prototype URLs, provisioning or unverified slideshow claims are imported.
+
+The native v5 package build and existing distribution checks passed. A real
+live session then showed the opaque welcome, region, keyboard, partition,
+account and summary pages with readable controls, followed by normal
+cancellation before disk changes. The exact package and captures are recorded
+in VALIDATION_INSTALLER_APPEARANCE.json. The install-progress and finish pages
+remain part of the next complete-image gate; the existing desktop ISO contains
+v4 and does not acquire this appearance merely because its source was updated.
+
+## Fresh desktop-image installation
+
+The unchanged 941-package desktop ISO subsequently completed ordinary offline
+erase-disk installations on own empty BIOS/MBR and UEFI/GPT targets. Installer
+v4 and its dependency closure came directly from the source image; neither
+attempt required a live installer update or manual target repair. Both native
+bootloader jobs succeeded, all target mounts were gone, and All done appeared.
+
+After normal shutdown, each same disk booted without ISO or NIC through normal
+password login to Home and terminal. The initial account, sudo membership,
+US/RU and Alt+Shift defaults, native resolver and APT planning, clean dpkg state
+and absence of live overrides passed. Exact artifact/capture hashes and the
+remaining source-cache issue are in VALIDATION_FRESH_DESKTOP_INSTALL.json.
+These observations supersede the earlier fresh-source gate for that v4 preview;
+manual partition, alongside, encryption and final editions remain unaccepted.

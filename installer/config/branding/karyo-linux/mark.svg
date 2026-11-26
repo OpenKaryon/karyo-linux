@@ -1,0 +1,6 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 96 96">
+ <circle cx="48" cy="48" r="48" fill="#c67139"/>
+ <circle cx="61.5" cy="37.5" r="22.5" fill="#f9f4ed"/>
+ <circle cx="61.5" cy="37.5" r="7.5" fill="#728157"/>
+</svg>

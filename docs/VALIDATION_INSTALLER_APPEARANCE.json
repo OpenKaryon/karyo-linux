@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "scope": "Native appearance-only live package upgrade and ordinary graphical wizard; not final ISO or v5 installation acceptance",
+  "source_revision": "d46d0722c8299c4a8f621df6da4cc3ad1e5ce3ee",
+  "package": {
+    "file": "karyo-linux-installer_0.1.0-5_amd64.deb",
+    "sha256": "237ec1c76bbbdbf0aa76871fb68d4865e7d3b8c5df4b0ecb3fa09526be4ecd9b",
+    "bytes": 20944
+  },
+  "native_checks": {
+    "ctest": "passed",
+    "ctest_scope": "all",
+    "ctest_regex": null,
+    "dpkg_deb": "passed"
+  },
+  "live_source_iso_sha256": "0a7418f8ec8b13448993c712772c6b10d11bc02513defa863a463c98618da80f",
+  "live_original_installer_version": "0.1.0-4",
+  "style": "Existing public Karyo Qt6 plugin, declared style/font dependencies",
+  "surface": "Opaque main window observed over an open terminal",
+  "observations": [
+    "Square cell mark and wide welcome image preserve proportions",
+    "Warm sidebar, clear current step and primary navigation",
+    "Region and keyboard controls readable",
+    "Native partition map, erase warning and proposal readable",
+    "Empty/valid account fields and password validation readable",
+    "Summary and cancellation confirmation readable"
+  ],
+  "target": "Previously installed own UEFI QA disk; appearance wizard cancelled before any install confirmation",
+  "captures": {
+    "welcome": {
+      "sha256": "a7e198c4caaa7e260eb99136ad7653b5f41ac2eab09dd0cbb867ee4f2ecb8a37",
+      "dimensions": [
+        1280,
+        800
+      ]
+    },
+    "location": {
+      "sha256": "69eda4b07e66228a12211b693fa962702fef13ff08e9df1fcc9fcd3378af881b",
+      "dimensions": [
+        1280,
+        800
+      ]
+    },
+    "keyboard": {
+      "sha256": "849b5cb1638611fe6ba2cb48732bb65ffcbf016ea7ce16273e3e1ad042255b68",
+      "dimensions": [
+        1280,
+        800
+      ]
+    },
+    "partition_proposal": {
+      "sha256": "07e49ea754cdc35aff2c4000ea6f1595b5be4a34a261a27e2585eef32f355598",
+      "dimensions": [
+        1280,
+        800
+      ]
+    },
+    "account_empty": {
+      "sha256": "dabe20ebc0c18c400216bcb393ba704a7414d263b80341a9933260a65b5d5b9f",
+      "dimensions": [
+        1280,
+        800
+      ]
+    },
+    "account_valid": {
+      "sha256": "5d7a79aa43a7ffe432046965a2af4a26acfb278d83ef57b3e0b56a3a2e46d8af",
+      "dimensions": [
+        1280,
+        800
+      ]
+    },
+    "summary": {
+      "sha256": "1c1b030d9320fb16802cc6c15dd185fd22088fbcbf43545cc4eb0da08bed1b07",
+      "dimensions": [
+        1280,
+        800
+      ]
+    },
+    "cancel_confirmation": {
+      "sha256": "bd2a9e68fd5131435c1051daa8a8fd0d41b89b3ee6cea9d59ca6f0f61f51e546",
+      "dimensions": [
+        1280,
+        800
+      ]
+    },
+    "cancelled": {
+      "sha256": "f89070bed84c213678809fb0bbc45bd99e75179a151a1efd4a17f54ac166227c",
+      "dimensions": [
+        1280,
+        800
+      ]
+    }
+  },
+  "open_gates": [
+    "V5 install progress and finish in next complete source image",
+    "Both final edition installation matrices",
+    "Physical and HiDPI displays"
+  ]
+}

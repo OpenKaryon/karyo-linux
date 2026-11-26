@@ -7,9 +7,11 @@ Karyo desktop. Standard and Workstation are two edition plans built by the same
 **Status: native live-image previews and installer integration in progress.**
 Builder's repository, signing and image stages are implemented. Genuine hybrid
 preview images have been built and inspected. Home was observed on real BIOS
-and UEFI QA boots, including BIOS without a NIC. Complete automated offline
-installation is still open; an initial bootloader failure has a scoped fix. Standard and Workstation remain draft
-release plans. The first base is Debian 13 (trixie), amd64, with the ordinary
+and UEFI QA boots, including BIOS without a NIC. Fresh offline Calamares
+erase-disk installations completed on BIOS/MBR and UEFI/GPT. Both installed disks reached normal password login, Home and terminal
+without ISO or NIC. Final edition recipes, broader installer modes and release
+acceptance remain in progress; Standard and Workstation are draft release plans.
+The first base is Debian 13 (trixie), amd64, with the ordinary
 Debian kernel, APT and Debian Live tooling.
 
 This repository owns package selection, system defaults, boot/installer branding,

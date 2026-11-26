@@ -11,8 +11,9 @@ if [ -z "${DISPLAY:-}" ]; then
     echo "The live installer needs the desktop Xwayland display." >&2
     exit 1
 fi
+# Select the installed public Qt style without enabling optional client frames.
 # Native Calamares polkit policy retains normal administrator authorization.
 # Grant Xwayland access only while that installer invocation is running.
 /usr/bin/xhost +si:localuser:root >/dev/null
 trap '/usr/bin/xhost -si:localuser:root >/dev/null 2>&1 || true' EXIT HUP INT TERM
-/usr/bin/pkexec /usr/bin/calamares --config /usr/share/karyo-linux/installer -platform xcb -style Fusion
+/usr/bin/pkexec /usr/bin/calamares --config /usr/share/karyo-linux/installer -platform xcb -style Karyo

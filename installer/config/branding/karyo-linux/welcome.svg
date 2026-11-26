@@ -1,0 +1,18 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="280" viewBox="0 0 720 280">
+ <defs><clipPath id="card"><rect width="720" height="280" rx="24"/></clipPath></defs>
+ <g clip-path="url(#card)">
+  <rect width="720" height="280" fill="#f5ead8"/>
+  <circle cx="26" cy="310" r="205" fill="#ffc6a5"/>
+  <circle cx="110" cy="260" r="86" fill="#ccdbb2"/>
+  <circle cx="700" cy="5" r="150" fill="#e1eecc"/>
+  <circle cx="590" cy="225" r="27" fill="none" stroke="#ffe1d0" stroke-width="14"/>
+  <circle cx="655" cy="245" r="6" fill="#d67f48"/>
+ </g>
+ <g transform="translate(190 92)">
+  <circle cx="48" cy="48" r="48" fill="#c67139"/>
+  <circle cx="61.5" cy="37.5" r="22.5" fill="#f9f4ed"/>
+  <circle cx="61.5" cy="37.5" r="7.5" fill="#728157"/>
+ </g>
+ <text x="310" y="157" font-family="IBM Plex Sans, Noto Sans, sans-serif" font-size="44" font-weight="600" fill="#201e1d">Karyo Linux</text>
+</svg>

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "scope": "Native initramfs hook staging only; selected boot handoff not yet tested",
+  "scope": "Native hook staging, installed BIOS and UEFI APT upgrades and selected boots; final fresh images still open",
   "result": "passed",
   "ordinary_startup_arg": "--tty=/dev/tty13",
   "repeat_byte_stable": true,
@@ -18,8 +18,130 @@
     "source_inspected_not_executed": true
   },
   "open_gates": [
-    "Actual generated initramfs payload from package3",
-    "Selected installed boot and framebuffer handoff",
-    "Final fresh image boot"
-  ]
+    "Final fresh image boot on both firmware types",
+    "Full shutdown, selected owner-palette changes and physical hardware transitions"
+  ],
+  "installed_bios": {
+    "policy_package": {
+      "file": "karyo-linux-boot-policy_0.1.0-3_amd64.deb",
+      "sha256": "367c40803ac43cd35834cce27f11783af32bfcbcfa67a8d6caf18126efe142d2",
+      "bytes": 16020
+    },
+    "source_revision": "b930ab08c0a5879c32dfc593cc6d9c4dbd941764",
+    "initial_installer": "Fresh offline v4 from desktop image",
+    "source_iso_sha256": "0a7418f8ec8b13448993c712772c6b10d11bc02513defa863a463c98618da80f",
+    "apt_upgrade": "0.1.0-1 to 0.1.0-3, only this package changed",
+    "user_note_and_modified_conffile_preserved": true,
+    "generated_initrd_sha256": "ef6c07decf41502c8b5357109fa2e0392fd45c13715e6e5ac0df03a2c982e40a",
+    "generated_startup_tty13": true,
+    "installed_upstream_script_unchanged": true,
+    "normal_shutdown_then_iso_free_no_nic_boot": true,
+    "ordinary_password_login_to_Home_and_terminal": true,
+    "native_lightdm_handoff": [
+      "[+0.28s] DEBUG: Deactivating Plymouth",
+      "[+0.33s] DEBUG: Using VT 13",
+      "[+5.30s] DEBUG: Quitting Plymouth; retaining splash",
+      "[+128.95s] DEBUG: Using VT 14"
+    ],
+    "sampled_transition": {
+      "frames": 1720,
+      "capture_index_sha256": "6f77955ab40e649ebcc9be654b37b9be6732fafb3d64c7509b05b33cc4439551",
+      "maximum_interval_seconds": 0.1046,
+      "maximum_frame_capture_seconds": 0.0566,
+      "stages": [
+        {
+          "kind": "splash",
+          "start_seconds": 23.7955,
+          "first_frame": "00236.png",
+          "first_sha256": "1b30b31e943e803f69cb9daba368df2ee2c415635f4a73bd302764cbfd0f0869",
+          "frames": 480,
+          "end_seconds": 71.9793,
+          "last_frame": "00715.png"
+        },
+        {
+          "kind": "other-without-left-text",
+          "start_seconds": 72.0798,
+          "first_frame": "00716.png",
+          "first_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53",
+          "frames": 79,
+          "end_seconds": 79.9228,
+          "last_frame": "00794.png"
+        },
+        {
+          "kind": "greeter",
+          "start_seconds": 80.0233,
+          "first_frame": "00795.png",
+          "first_sha256": "c351516c787f92033b58f37b24276694a6df0f1d87f7a7512338c74c20e7e63c",
+          "frames": 925,
+          "end_seconds": 173.1023,
+          "last_frame": "01719.png"
+        }
+      ],
+      "human_observed_black_transition": true,
+      "no_console_text_candidate_between_splash_and_greeter": true,
+      "limit": "Numerical sample inspection and visually reviewed boundary frames, not OCR, physical hardware or unseen interval proof"
+    }
+  },
+  "installed_uefi": {
+    "policy_package": {
+      "file": "karyo-linux-boot-policy_0.1.0-3_amd64.deb",
+      "sha256": "367c40803ac43cd35834cce27f11783af32bfcbcfa67a8d6caf18126efe142d2",
+      "bytes": 16020
+    },
+    "source_revision": "b930ab08c0a5879c32dfc593cc6d9c4dbd941764",
+    "initial_installer": "Fresh offline v4 from desktop image",
+    "source_iso_sha256": "0a7418f8ec8b13448993c712772c6b10d11bc02513defa863a463c98618da80f",
+    "apt_upgrade": "0.1.0-1 to 0.1.0-3, only this package changed",
+    "user_note_and_modified_conffile_preserved": true,
+    "generated_initrd_sha256": "887ca3583f2ee55b2ca8031975a9bb860ca2b7bf7dbdb4dc48bcfd71553a6a1d",
+    "generated_startup_tty13": true,
+    "installed_upstream_script_unchanged": true,
+    "normal_shutdown_then_iso_free_no_nic_boot": true,
+    "ordinary_password_login_to_Home_and_terminal": true,
+    "native_lightdm_handoff": [
+      "[+0.18s] DEBUG: Deactivating Plymouth",
+      "[+0.23s] DEBUG: Using VT 13",
+      "[+4.00s] DEBUG: Quitting Plymouth; retaining splash",
+      "[+127.79s] DEBUG: Using VT 14"
+    ],
+    "sampled_transition": {
+      "frames": 1772,
+      "capture_index_sha256": "965ef86362e97cfdb69cf9796c649c8fbc779f557a660dd759dbbdbfc65ff8f6",
+      "maximum_interval_seconds": 0.4469,
+      "maximum_frame_capture_seconds": 0.0664,
+      "stages": [
+        {
+          "kind": "splash",
+          "start_seconds": 21.3915,
+          "first_frame": "00212.png",
+          "first_sha256": "1b30b31e943e803f69cb9daba368df2ee2c415635f4a73bd302764cbfd0f0869",
+          "frames": 410,
+          "end_seconds": 62.8857,
+          "last_frame": "00621.png"
+        },
+        {
+          "kind": "other-without-left-text",
+          "start_seconds": 62.9864,
+          "first_frame": "00622.png",
+          "first_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53",
+          "frames": 77,
+          "end_seconds": 70.6302,
+          "last_frame": "00698.png"
+        },
+        {
+          "kind": "greeter",
+          "start_seconds": 70.7307,
+          "first_frame": "00699.png",
+          "first_sha256": "618940a57b856827283be362a5d442f2af43eda882c700694374eb72c0c87517",
+          "frames": 1073,
+          "end_seconds": 178.602,
+          "last_frame": "01771.png"
+        }
+      ],
+      "human_observed_black_transition": true,
+      "no_console_text_candidate_between_splash_and_greeter": true,
+      "earlier_text_candidate": "OVMF BdsDxe firmware diagnostic before the OS bootloader; visually inspected separately",
+      "limit": "Numerical sample inspection and visually reviewed boundary frames; maximum gap447ms, not OCR, physical hardware or unseen interval proof"
+    }
+  }
 }

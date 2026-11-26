@@ -17,7 +17,7 @@ are intentionally not part of this public map. No private history is imported.
 | Standard input/localization | Linux | Shared keyboard/locale defaults for both editions | Selected installer language/layout remains usable |
 | Chromium defaults | Linux | Recommended search/tab defaults without copying a browser profile | Fresh first run and preserved existing user choices |
 | Password manager | External input/Linux | Select one shared payload in Standard and Workstation | Both Home and Work launch unprovisioned independent profiles |
-| IDE | External input/Linux | Workstation Home launcher; retain upstream package and update input | Actual ordinary Home launch, no duplicated payload |
+| IDE | External input/Linux | Workstation Home and Work launchers; retain upstream package and update input | Actual ordinary Home/Work launch, no duplicated payload |
 | Work messaging and mesh VPN | External input/Linux/DE | Work launchers/service instances; omit all organization addresses | Unconfigured first launch, own Work network and DNS |
 | Work container tools | External input/Linux/DE | Preserve rootless per-Work behavior; do not enable a host-wide root daemon | Separate daemon/socket, payload and logout/reboot |
 | Kubernetes CLI | External input/Linux | Include a verified provider for kubectl in Work | Executable version and ordinary command invocation |
@@ -36,7 +36,7 @@ are intentionally not part of this public map. No private history is imported.
 
 Both editions include the base applications, Chromium, Python/pip and the
 password manager. Standard starts with Home. Workstation has Home and Work.
-The reviewed layout shows the IDE in Home, the password manager in both, and
+The reviewed layout shows the IDE and password manager in both Home and Work, and
 messaging/mesh client launchers in Work. Container tools and kubectl belong to
 Work. Visibility does not copy binaries or replace daemon isolation.
 
@@ -44,3 +44,7 @@ The donor also contains organization-specific messaging/vault/control defaults.
 They are not product defaults and must not be transplanted. Full external
 versions, checksums and redistribution decisions are resolved as package inputs
 before Workstation image acceptance. Its draft plan is not a deployable recipe.
+
+The IDE artifact is deferred until its separately maintained Linux package is
+available. Its confirmed Home/Work visibility does not justify a placeholder
+executable, a duplicate payload or changing the IDE implementation.

@@ -1,2 +1,43 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
-QMainWindow, QDialog { background-color: #f5f6f2; color: #20271b; }
+/* Karyo draws ordinary controls. Scope additions to Calamares surfaces and
+ * navigation; do not replace native partition maps or warning semantics. */
+QWidget {
+    font-family: "IBM Plex Sans", "Noto Sans", "DejaVu Sans";
+}
+QMainWindow, QDialog, #mainApp {
+    background-color: #f9f4ed;
+    color: #201e1d;
+}
+#sidebarApp, #sidebarMenuApp {
+    background-color: #f5ead8;
+}
+#view-button-next, #view-button-install {
+    background-color: #c67139;
+    color: #f9f4ed;
+    border: none;
+    border-radius: 18px;
+    min-height: 36px;
+    padding: 0 22px;
+    font-weight: 600;
+}
+#view-button-next:hover, #view-button-install:hover { background-color: #b2622d; }
+#view-button-next:pressed, #view-button-install:pressed { background-color: #8c491a; }
+#view-button-next:disabled, #view-button-install:disabled {
+    background-color: #e5c4a8;
+    color: #f9f4ed;
+}
+#view-button-back, #view-button-cancel {
+    background-color: #eee7db;
+    color: #201e1d;
+    border: 1px solid #d8cfc2;
+    border-radius: 18px;
+    min-height: 36px;
+    padding: 0 22px;
+    font-weight: 600;
+}
+#view-button-back:hover, #view-button-cancel:hover { background-color: #e2dbcf; }
+#view-button-back:disabled, #view-button-cancel:disabled { color: #948b80; }
+#view-button-back, #view-button-next, #view-button-install, #view-button-cancel {
+    margin-bottom: 8px;
+}
+#view-button-cancel { margin-right: 10px; }

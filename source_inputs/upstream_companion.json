@@ -1,0 +1,619 @@
+{
+  "schema": 1,
+  "kind": "upstream-source-companion-input-lock",
+  "builder_source_view_revision": "408929255621a48c53cbc9545da24dfce6322397",
+  "scope": "Exact original public source inputs and original notices; no upstream binary rebuild or automatic license verdict",
+  "sources": [
+    {
+      "project": "moby",
+      "recipe": "source_inputs/upstream/moby.json",
+      "url": "https://github.com/moby/moby.git",
+      "revision": "54cd494d0b39abfc7a958fcc876f706271f8b909",
+      "archive": {
+        "file": "source.tar.gz",
+        "sha256": "312978e6a15b1d98f7ee34772515618ed2f7cf17700b00ee5df6de92e31a6adf",
+        "bytes": 23043520
+      },
+      "manifest_sha256": "932fa03a672581f4bc67f03833366d751ea98baf1c95c9ecb20adbc5b33a0225",
+      "recursive_modules": 1,
+      "members": 13483,
+      "unresolved_lfs": false,
+      "notice_files": 359,
+      "notice_inventory_sha256": "11a8639f9580b5dfd0360052dcdf5611707876affb7fa4eb2ac46b806985969c"
+    },
+    {
+      "project": "docker-cli",
+      "recipe": "source_inputs/upstream/docker_cli.json",
+      "url": "https://github.com/docker/cli.git",
+      "revision": "c48360f51c53d2029ab6721ad4d012f9e14df846",
+      "archive": {
+        "file": "source.tar.gz",
+        "sha256": "7dd10020bf6f84ceee90b67ee7eafa83f6c9d82cb2d51624c067b497094c39ec",
+        "bytes": 6867906
+      },
+      "manifest_sha256": "c10525de2a77888d93b5d6a395d30f581165012ece6c979e1d1c0197df2160fc",
+      "recursive_modules": 1,
+      "members": 4128,
+      "unresolved_lfs": false,
+      "notice_files": 116,
+      "notice_inventory_sha256": "745f519a4b638ac3bbbca766a3323557bca05bc0f2705908daf92e0c0fd49b6b"
+    },
+    {
+      "project": "containerd",
+      "recipe": "source_inputs/upstream/containerd.json",
+      "url": "https://github.com/containerd/containerd.git",
+      "revision": "b7a25261e029d68978bbf290df0a62fc819b3c51",
+      "archive": {
+        "file": "source.tar.gz",
+        "sha256": "0a8a4b2655c0add31e49f066fa9f22da4e12666efd4c8fe262dea6f25597b5cd",
+        "bytes": 12048591
+      },
+      "manifest_sha256": "bd112d8b0be08fa173abcf721cde3228d794e7171f997dc46193ed9ac643f69c",
+      "recursive_modules": 1,
+      "members": 6667,
+      "unresolved_lfs": false,
+      "notice_files": 189,
+      "notice_inventory_sha256": "1d14c38332ff23f9541b7da07d14591b587b8053b689c574d3bdb8e48c69718e"
+    },
+    {
+      "project": "runc",
+      "recipe": "source_inputs/upstream/runc.json",
+      "url": "https://github.com/opencontainers/runc.git",
+      "revision": "46365c62967c76a765a5e347f48f0c7b3b571fe9",
+      "archive": {
+        "file": "source.tar.gz",
+        "sha256": "7c995e230fdf221a162c0261fe5249ffe8add6dec70e2193a146ecf069cf3a9b",
+        "bytes": 2614572
+      },
+      "manifest_sha256": "6b98450879fceab3bd0dfb33f563b17328ee222889d340429d922a229e9091cf",
+      "recursive_modules": 1,
+      "members": 1232,
+      "unresolved_lfs": false,
+      "notice_files": 32,
+      "notice_inventory_sha256": "354a6e34921fd44b10519d0a120dc39855eeb7a229cc7d23b9a00635f11fd538"
+    },
+    {
+      "project": "buildx",
+      "recipe": "source_inputs/upstream/buildx.json",
+      "url": "https://github.com/docker/buildx.git",
+      "revision": "334b63fe2bb0f0e89a8fd067704a0d113f57ec25",
+      "archive": {
+        "file": "source.tar.gz",
+        "sha256": "0850d0271d0a28a1954b05a19ffb555a357d6dd3f58d595ffb3886214497f3d6",
+        "bytes": 15610581
+      },
+      "manifest_sha256": "9d0231283acc818df631719f364ba0f3380cfcb7e746768aa3b55c3395348718",
+      "recursive_modules": 1,
+      "members": 7664,
+      "unresolved_lfs": false,
+      "notice_files": 276,
+      "notice_inventory_sha256": "b8bdd4f4ca5bd391fb67feb67eca98940d61f0f30fd13c4a9146a4f2118f0358"
+    },
+    {
+      "project": "compose",
+      "recipe": "source_inputs/upstream/compose.json",
+      "url": "https://github.com/docker/compose.git",
+      "revision": "aee88dcde588d9dc7d8d2902f97b6b5502fdb771",
+      "archive": {
+        "file": "source.tar.gz",
+        "sha256": "c82a3b6a4d2ba57951251f677fbb3098145383b4f6025ca3debc92ac41e13c46",
+        "bytes": 983255
+      },
+      "manifest_sha256": "2fae8eeae99aefd3a48821071c01fdb1185c3b4ff5980f789a01e5b4af33309c",
+      "recursive_modules": 1,
+      "members": 1032,
+      "unresolved_lfs": false,
+      "notice_files": 2,
+      "notice_inventory_sha256": "1543dcc4b481d7bf063d210f32a5d1bd54bbd45d7c8c6337e0ff57d51b5fa41f"
+    },
+    {
+      "project": "rootlesskit",
+      "recipe": "source_inputs/upstream/rootlesskit.json",
+      "url": "https://github.com/rootless-containers/rootlesskit.git",
+      "revision": "888c3189e9cdf34dcdb19011e1c7c34eb94b5393",
+      "archive": {
+        "file": "source.tar.gz",
+        "sha256": "222ab7f1ceadb1e9bab7095870b95e61cf4a41476b29fd33da14938e9a9c0468",
+        "bytes": 108233
+      },
+      "manifest_sha256": "161d2f3448c9b16d9054d68f315345c430b512e5bebae19e50dc1872f8179546",
+      "recursive_modules": 1,
+      "members": 109,
+      "unresolved_lfs": false,
+      "notice_files": 1,
+      "notice_inventory_sha256": "41643c8375180a54dadc8a7d81d47a18434eae96a72b8653ec24c3e67069bf1c"
+    },
+    {
+      "project": "example_client",
+      "recipe": "source_inputs/upstream/example_client.json",
+      "url": "https://github.com/example_client/desktop.git",
+      "revision": "8bc5c9cad01007142b1a851f59a18508aec0e4e9",
+      "archive": {
+        "file": "source.tar.gz",
+        "sha256": "b7d07ac664ae7ff43f7c078dca26c60d04cef25594a5384351e4de0364402929",
+        "bytes": 3787750
+      },
+      "manifest_sha256": "7ea0675971f52f3aa7f6f6b1688d67694da5d08d0f849549d6037554ee5e1927",
+      "recursive_modules": 1,
+      "members": 844,
+      "unresolved_lfs": false,
+      "notice_files": 2,
+      "notice_inventory_sha256": "f83dd56d6da5cc2f7e4979475f36be54774e8c29dbc1a60a30c2954eca255efb"
+    },
+    {
+      "project": "kubernetes",
+      "recipe": "source_inputs/upstream/kubernetes.json",
+      "url": "https://github.com/kubernetes/kubernetes.git",
+      "revision": "f81a9c5f95912fd97b7c8aa4966301aeae84a253",
+      "archive": {
+        "file": "source.tar.gz",
+        "sha256": "32baee17ac9f006a57bd8e6311d88ac243175ff15a119aed9f9a21a462e7cda4",
+        "bytes": 41570455
+      },
+      "manifest_sha256": "bba514fe4264c682d733f9e130878efe17fcb356a036b9e0a68509440f8f7392",
+      "recursive_modules": 1,
+      "members": 31266,
+      "unresolved_lfs": false,
+      "notice_files": 471,
+      "notice_inventory_sha256": "bc9c510ba81c06e9efcbf650530a7bdb2e726dd849d8ae0bc6cd69d5f3932093"
+    },
+    {
+      "project": "external_provider",
+      "recipe": "source_inputs/upstream/external_provider.json",
+      "url": "https://github.com/external_providerio/external_provider.git",
+      "revision": "a48050004588a5651a4191bfa4e363da5ee273a3",
+      "archive": {
+        "file": "source.tar.gz",
+        "sha256": "02c00055063062317f8c47ee55317cc5f694913f0d504009eb4863d3bcfb41c8",
+        "bytes": 9522486
+      },
+      "manifest_sha256": "0b946c2b7214d6a286aa0a3e9233be3017ae1d41cad93c37bc1679272eed112e",
+      "recursive_modules": 1,
+      "members": 3411,
+      "unresolved_lfs": false,
+      "notice_files": 8,
+      "notice_inventory_sha256": "8b01f99fea565a63c0476c32fb29dda4f5d6a2b3d948a89f65c84d9743e9c8ca"
+    },
+    {
+      "project": "tini",
+      "recipe": "source_inputs/upstream/tini.json",
+      "url": "https://github.com/krallin/tini.git",
+      "revision": "de40ad007797e0dcd8b7126f27bb87401d224240",
+      "archive": {
+        "file": "source.tar.gz",
+        "sha256": "c49672a4f97cab50269326bbd9d1381ebdad27bff3ce9142b3b30d8fa648df3c",
+        "bytes": 32064
+      },
+      "manifest_sha256": "f8ef5ca66b94ab2cac8e9ec3baebbaf625dd6776804231ef53ac570fe6855300",
+      "recursive_modules": 1,
+      "members": 29,
+      "unresolved_lfs": false,
+      "notice_files": 1,
+      "notice_inventory_sha256": "93f435f8590f2ee322d39d0578e595ea3dd0e311941221153a63d94db44702d3"
+    }
+  ],
+  "package_sources": {
+    "docker-ce": [
+      "moby",
+      "tini"
+    ],
+    "docker-ce-cli": [
+      "docker-cli"
+    ],
+    "containerd.io": [
+      "containerd",
+      "runc"
+    ],
+    "docker-buildx-plugin": [
+      "buildx"
+    ],
+    "docker-compose-plugin": [
+      "compose"
+    ],
+    "docker-ce-rootless-extras": [
+      "moby",
+      "rootlesskit"
+    ],
+    "example_client-desktop": [
+      "example_client"
+    ],
+    "kubectl": [
+      "kubernetes"
+    ],
+    "external_provider": [
+      "external_provider"
+    ],
+    "external_provider-ui": [
+      "external_provider"
+    ]
+  },
+  "bitwarden_oss_view": {
+    "schema": 1,
+    "source_revision": "28b247ac34877882aaef4faea082a9f3bb201114",
+    "snapshot_manifest_sha256": "04e84ce13c56ed55be495c7dccc343eaeb4e05381f093a62727ed569bc2c1f05",
+    "original_archive": {
+      "file": "source.tar.gz",
+      "sha256": "0079b262d45fdfa5ffaee0e43e0553a457866938b1e347e6ff7c924fecee94d1",
+      "bytes": 55132279
+    },
+    "view_archive": {
+      "file": "source.tar.gz",
+      "sha256": "3d93ffca22f7cd0ef94920d5a42fe2fd4bbd7d0ce15a400a32875333c7029f04",
+      "bytes": 53977791
+    },
+    "view_manifest_sha256": "639004290d4b1f3b993131d04acf4115211ab6d80e29700254ce5e5796050a50",
+    "policy": {
+      "schema": 1,
+      "snapshot_manifest_sha256": "04e84ce13c56ed55be495c7dccc343eaeb4e05381f093a62727ed569bc2c1f05",
+      "exclude_directories": [
+        "bitwarden_license"
+      ],
+      "reason": "Source companion for the selected upstream OSS desktop variant; omit the separately licensed directory identified by the upstream root license, preserving every retained file unchanged"
+    },
+    "retained_members": 8977,
+    "excluded_members": 1116,
+    "retained_member_hashes_rechecked": true,
+    "original_archive_unchanged": true,
+    "desktop_license_field": "GPL-3.0",
+    "upstream_oss_build_entry": "npm run build:oss",
+    "upstream_oss_artifact_prefix": "oss-",
+    "scope": "Source view only; separately licensed directory omitted, all retained code unchanged, existing OSS binary unchanged; no upstream build/reproduction claim",
+    "sdk_image_id": "sha256:35a4ae21b95d615c9c74a9a62b75d7cdcf341ffc7c9187b6cf70d9a13e1ad748",
+    "memory_limit_mib": 768,
+    "network": "none"
+  },
+  "packaged_notices": [
+    {
+      "package": "bitwarden",
+      "artifact": "oss-Bitwarden-2026.11.0-amd64.deb",
+      "artifact_sha256": "ab9e0fda0fed3787517c1919966271831f888cfbee711adeaf3e1afb57eb4a8f",
+      "notices": [
+        {
+          "path": "opt/Bitwarden/LICENSES.chromium.html",
+          "sha256": "7ae82e97b8a60b9d97871e0e11a05285aea2d42bef665f93f6a4f415235839ed",
+          "bytes": 19956022
+        },
+        {
+          "path": "opt/Bitwarden/LICENSE.electron.txt",
+          "sha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d",
+          "bytes": 1096
+        }
+      ],
+      "go_build_identities": []
+    },
+    {
+      "package": "docker-ce",
+      "artifact": "docker-ce_5%3a29.10.1-1~debian.13~trixie_amd64.deb",
+      "artifact_sha256": "af77252e0f414f3fdb957592d3f39ce94a60307ca37fb728ce2318f9d52d68a5",
+      "notices": [],
+      "go_build_identities": [
+        {
+          "path": "usr/bin/docker-proxy",
+          "identity": {
+            "path": [
+              "github.com/moby/moby/v2/cmd/docker-proxy"
+            ],
+            "mod": [
+              "github.com/moby/moby/v2",
+              "v2.0.0-beta.31.0.20261124180305-54cd494d0b39"
+            ],
+            "vcs.revision": "54cd494d0b39abfc7a958fcc876f706271f8b909",
+            "vcs.time": "2026-11-24T18:03:05Z",
+            "vcs.modified": "false"
+          }
+        },
+        {
+          "path": "usr/bin/dockerd",
+          "identity": {
+            "path": [
+              "github.com/moby/moby/v2/cmd/dockerd"
+            ],
+            "mod": [
+              "github.com/moby/moby/v2",
+              "v2.0.0-beta.31.0.20261124180305-54cd494d0b39"
+            ],
+            "vcs.revision": "54cd494d0b39abfc7a958fcc876f706271f8b909",
+            "vcs.time": "2026-11-24T18:03:05Z",
+            "vcs.modified": "false"
+          }
+        }
+      ]
+    },
+    {
+      "package": "docker-ce-cli",
+      "artifact": "docker-ce-cli_5%3a29.10.1-1~debian.13~trixie_amd64.deb",
+      "artifact_sha256": "fd3f4bfe55bdfc1fc87e51c464590c3186573151decd8311acb83b5dbdfbe47e",
+      "notices": [],
+      "go_build_identities": [
+        {
+          "path": "usr/bin/docker",
+          "identity": {
+            "path": [
+              "github.com/docker/cli/cmd/docker"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "package": "containerd.io",
+      "artifact": "containerd.io_2.4.2-4~debian.13~trixie_amd64.deb",
+      "artifact_sha256": "a23e96d1dda8900cc46b96d4f41c73222c3a706a6a593e98f6095a916662bf02",
+      "notices": [
+        {
+          "path": "usr/share/doc/containerd.io/copyright",
+          "sha256": "75117cb25ae194921521e457ddd0575f29a2e1ba14de1b075f3b92dcc5b98671",
+          "bytes": 1055
+        }
+      ],
+      "go_build_identities": [
+        {
+          "path": "usr/bin/containerd",
+          "identity": {
+            "path": [
+              "github.com/containerd/containerd/v2/cmd/containerd"
+            ],
+            "mod": [
+              "github.com/containerd/containerd/v2",
+              "v2.4.2"
+            ],
+            "vcs.revision": "b7a25261e029d68978bbf290df0a62fc819b3c51",
+            "vcs.time": "2026-10-13T22:25:12Z",
+            "vcs.modified": "false"
+          }
+        },
+        {
+          "path": "usr/bin/containerd-shim-runc-v2",
+          "identity": {
+            "path": [
+              "github.com/containerd/containerd/v2/cmd/containerd-shim-runc-v2"
+            ],
+            "mod": [
+              "github.com/containerd/containerd/v2",
+              "v2.4.2"
+            ],
+            "vcs.revision": "b7a25261e029d68978bbf290df0a62fc819b3c51",
+            "vcs.time": "2026-10-13T22:25:12Z",
+            "vcs.modified": "false"
+          }
+        },
+        {
+          "path": "usr/bin/ctr",
+          "identity": {
+            "path": [
+              "github.com/containerd/containerd/v2/cmd/ctr"
+            ],
+            "mod": [
+              "github.com/containerd/containerd/v2",
+              "v2.4.2"
+            ],
+            "vcs.revision": "b7a25261e029d68978bbf290df0a62fc819b3c51",
+            "vcs.time": "2026-10-13T22:25:12Z",
+            "vcs.modified": "false"
+          }
+        },
+        {
+          "path": "usr/bin/runc",
+          "identity": {
+            "path": [
+              "github.com/opencontainers/runc"
+            ],
+            "mod": [
+              "github.com/opencontainers/runc",
+              "v1.5.3"
+            ],
+            "vcs.revision": "46365c62967c76a765a5e347f48f0c7b3b571fe9",
+            "vcs.time": "2026-11-12T07:34:35Z",
+            "vcs.modified": "false"
+          }
+        }
+      ]
+    },
+    {
+      "package": "docker-buildx-plugin",
+      "artifact": "docker-buildx-plugin_0.39.1-1~debian.13~trixie_amd64.deb",
+      "artifact_sha256": "23ce9f5e567db2c482c4d62d9e3816d6adc27776b1459905ecfef89bbee52008",
+      "notices": [],
+      "go_build_identities": [
+        {
+          "path": "usr/libexec/docker/cli-plugins/docker-buildx",
+          "identity": {
+            "path": [
+              "github.com/docker/buildx/cmd/buildx"
+            ],
+            "mod": [
+              "github.com/docker/buildx",
+              "v0.39.1"
+            ],
+            "vcs.revision": "334b63fe2bb0f0e89a8fd067704a0d113f57ec25",
+            "vcs.time": "2026-11-19T18:58:23Z",
+            "vcs.modified": "false"
+          }
+        }
+      ]
+    },
+    {
+      "package": "docker-compose-plugin",
+      "artifact": "docker-compose-plugin_5.8.0-1~debian.13~trixie_amd64.deb",
+      "artifact_sha256": "6c8608b64841dc00d0da20788ebdfbfe9bbc8fbad744a921781fbdf46af822f2",
+      "notices": [],
+      "go_build_identities": [
+        {
+          "path": "usr/libexec/docker/cli-plugins/docker-compose",
+          "identity": {
+            "path": [
+              "github.com/docker/compose/v5/cmd"
+            ],
+            "mod": [
+              "github.com/docker/compose/v5",
+              "v5.8.0"
+            ],
+            "vcs.revision": "aee88dcde588d9dc7d8d2902f97b6b5502fdb771",
+            "vcs.time": "2026-11-17T12:48:57Z",
+            "vcs.modified": "false"
+          }
+        }
+      ]
+    },
+    {
+      "package": "docker-ce-rootless-extras",
+      "artifact": "docker-ce-rootless-extras_5%3a29.10.1-1~debian.13~trixie_amd64.deb",
+      "artifact_sha256": "c743f85b9734fb039fda20ea804bae6020d443a2937ccaf57055bee7bf30d00f",
+      "notices": [],
+      "go_build_identities": [
+        {
+          "path": "usr/bin/rootlesskit",
+          "identity": {
+            "path": [
+              "github.com/rootless-containers/rootlesskit/v3/cmd/rootlesskit"
+            ],
+            "mod": [
+              "github.com/rootless-containers/rootlesskit/v3",
+              "v3.3.0",
+              "h1:DrwwCK1W/yTpLbgBipzRXU+Y4nH8nUaFwoEfHJz3nls="
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "package": "example_client-desktop",
+      "artifact": "example_client-desktop_6.4.0_amd64.deb",
+      "artifact_sha256": "41a3b081deb5756a18b7b8083ddf735219bd4434573f2573a932fc2ce58500e2",
+      "notices": [
+        {
+          "path": "opt/example_client/LICENSES.chromium.html",
+          "sha256": "214152f78cc0b611f63ff8faefcc6670c4605ffbff05f092bb671e6df80ce741",
+          "bytes": 5598206
+        },
+        {
+          "path": "opt/example_client/LICENSE.txt",
+          "sha256": "4d93ac3d52a176c37a82bd8366410c42e4af3e8ebd3f7386fb08c1cfbd926cb1",
+          "bytes": 11459
+        },
+        {
+          "path": "opt/example_client/LICENSE.electron.txt",
+          "sha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d",
+          "bytes": 1096
+        },
+        {
+          "path": "opt/example_client/resources/app.asar.unpacked/node_modules/cf-prefs/LICENSE",
+          "sha256": "9bd4c33ca6ddc6430aa20b4f6307ab1358b7879e88710730f008152a3f21c4a8",
+          "bytes": 1070
+        },
+        {
+          "path": "opt/example_client/resources/app.asar.unpacked/node_modules/macos-notification-state/node_modules/node-addon-api/LICENSE.md",
+          "sha256": "4fcf69bbecb999ec8fa0ece62bc8934b7cdd45061ac1a8b1939a09be64cd4352",
+          "bytes": 1245
+        },
+        {
+          "path": "opt/example_client/resources/app.asar.unpacked/node_modules/macos-notification-state/LICENSE",
+          "sha256": "c371ad5f6bed0faf04eda3b45bf3ddb569adef1569c2f0d42b33844ad161a716",
+          "bytes": 1081
+        },
+        {
+          "path": "opt/example_client/resources/app.asar.unpacked/node_modules/registry-js/LICENSE",
+          "sha256": "371fcc6c09ada2d6103115f65cbe5e892893086c3abe837859753150fcfb808e",
+          "bytes": 1092
+        },
+        {
+          "path": "opt/example_client/resources/app.asar.unpacked/node_modules/windows-focus-assist/node_modules/node-addon-api/LICENSE.md",
+          "sha256": "4fcf69bbecb999ec8fa0ece62bc8934b7cdd45061ac1a8b1939a09be64cd4352",
+          "bytes": 1245
+        },
+        {
+          "path": "opt/example_client/resources/app.asar.unpacked/node_modules/windows-focus-assist/LICENSE",
+          "sha256": "4737f1ceb451b2ccf438941ed02bd9333a4ba3794033023d185837d239555f64",
+          "bytes": 1091
+        },
+        {
+          "path": "opt/example_client/NOTICE.txt",
+          "sha256": "78621d952be2c2c4bd44456fea11193e96408bdb0dcc5f7494fb9e8de4249804",
+          "bytes": 127120
+        }
+      ],
+      "go_build_identities": []
+    },
+    {
+      "package": "kubectl",
+      "artifact": "kubectl_1.37.3-1.1_amd64.deb",
+      "artifact_sha256": "1d97113356bf6e19381ada7657bd588ad27d193a3f3084d1e7b77675063656ae",
+      "notices": [
+        {
+          "path": "usr/share/doc/kubectl/LICENSE",
+          "sha256": "0a01c61fe0ccc3f477daf3666d75088bf86c5b651f4f5c8ad0a47e36611a6dc1",
+          "bytes": 11596
+        }
+      ],
+      "go_build_identities": [
+        {
+          "path": "usr/bin/kubectl",
+          "identity": {
+            "path": [
+              "k8s.io/kubernetes/cmd/kubectl"
+            ],
+            "mod": [
+              "k8s.io/kubernetes",
+              "v1.37.3"
+            ],
+            "vcs.revision": "f81a9c5f95912fd97b7c8aa4966301aeae84a253",
+            "vcs.time": "2026-11-25T10:39:40Z",
+            "vcs.modified": "false"
+          }
+        }
+      ]
+    },
+    {
+      "package": "external_provider-ui",
+      "artifact": "external_provider-ui_0.82.1_linux_amd64.deb",
+      "artifact_sha256": "88b36705e8bdd8c297722412ef801519ad9f9b829efd44594d004d35fbe9a937",
+      "notices": [],
+      "go_build_identities": [
+        {
+          "path": "usr/bin/external_provider-ui",
+          "identity": {
+            "path": [
+              "github.com/external_providerio/external_provider/client/ui"
+            ],
+            "mod": [
+              "github.com/external_providerio/external_provider",
+              "v0.82.1"
+            ],
+            "vcs.revision": "a48050004588a5651a4191bfa4e363da5ee273a3",
+            "vcs.time": "2026-11-09T23:01:51Z",
+            "vcs.modified": "false"
+          }
+        }
+      ]
+    },
+    {
+      "package": "external_provider",
+      "artifact": "external_provider_0.82.1_linux_amd64.deb",
+      "artifact_sha256": "4adff2bbc1529942e914c181badfc17585c78f0532ccaf6c000f5c9300d9a632",
+      "notices": [],
+      "go_build_identities": [
+        {
+          "path": "usr/bin/external_provider",
+          "identity": {
+            "path": [
+              "github.com/external_providerio/external_provider/client"
+            ],
+            "mod": [
+              "github.com/external_providerio/external_provider",
+              "v0.82.1"
+            ],
+            "vcs.revision": "a48050004588a5651a4191bfa4e363da5ee273a3",
+            "vcs.time": "2026-11-09T23:01:51Z",
+            "vcs.modified": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "source_notice_files_total": 1461,
+  "remaining_release_work": [
+    "Assemble the final image-matched source/notices companion and publish it with artifact checksums after review",
+    "Select/record frozen compatibility runtime inputs separately; do not represent a source-preparation receipt as an installed engine",
+    "Complete image and installed runtime acceptance; source preparation alone proves none of it"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "source": {
+    "url": "https://github.com/containerd/containerd.git",
+    "revision": "b7a25261e029d68978bbf290df0a62fc819b3c51"
+  }
+}

@@ -81,6 +81,41 @@
     },
     "commercial_directory_regular_files": 1116,
     "scope": "Exact upstream tree/source inventory, not a rebuild or GPL-only redistribution approval",
-    "public_source_mirror": "Not prepared: full upstream snapshot also contains separately licensed commercial source"
+    "public_source_mirror": "Open-source view prepared outside Git using the exact upstream license directory boundary; full mixed-license snapshot is not a release input; publication remains separate",
+    "open_source_view": {
+      "schema": 1,
+      "source_revision": "28b247ac34877882aaef4faea082a9f3bb201114",
+      "snapshot_manifest_sha256": "04e84ce13c56ed55be495c7dccc343eaeb4e05381f093a62727ed569bc2c1f05",
+      "original_archive": {
+        "file": "source.tar.gz",
+        "sha256": "0079b262d45fdfa5ffaee0e43e0553a457866938b1e347e6ff7c924fecee94d1",
+        "bytes": 55132279
+      },
+      "view_archive": {
+        "file": "source.tar.gz",
+        "sha256": "3d93ffca22f7cd0ef94920d5a42fe2fd4bbd7d0ce15a400a32875333c7029f04",
+        "bytes": 53977791
+      },
+      "view_manifest_sha256": "639004290d4b1f3b993131d04acf4115211ab6d80e29700254ce5e5796050a50",
+      "policy": {
+        "schema": 1,
+        "snapshot_manifest_sha256": "04e84ce13c56ed55be495c7dccc343eaeb4e05381f093a62727ed569bc2c1f05",
+        "exclude_directories": [
+          "bitwarden_license"
+        ],
+        "reason": "Source companion for the selected upstream OSS desktop variant; omit the separately licensed directory identified by the upstream root license, preserving every retained file unchanged"
+      },
+      "retained_members": 8977,
+      "excluded_members": 1116,
+      "retained_member_hashes_rechecked": true,
+      "original_archive_unchanged": true,
+      "desktop_license_field": "GPL-3.0",
+      "upstream_oss_build_entry": "npm run build:oss",
+      "upstream_oss_artifact_prefix": "oss-",
+      "scope": "Source view only; separately licensed directory omitted, all retained code unchanged, existing OSS binary unchanged; no upstream build/reproduction claim",
+      "sdk_image_id": "sha256:35a4ae21b95d615c9c74a9a62b75d7cdcf341ffc7c9187b6cf70d9a13e1ad748",
+      "memory_limit_mib": 768,
+      "network": "none"
+    }
   }
 }

@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "source": {
+    "url": "https://github.com/docker/compose.git",
+    "revision": "aee88dcde588d9dc7d8d2902f97b6b5502fdb771"
+  }
+}

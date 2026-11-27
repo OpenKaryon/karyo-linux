@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "source": {
+    "url": "https://github.com/moby/moby.git",
+    "revision": "54cd494d0b39abfc7a958fcc876f706271f8b909"
+  }
+}

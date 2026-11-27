@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "source": {
+    "url": "https://github.com/docker/cli.git",
+    "revision": "c48360f51c53d2029ab6721ad4d012f9e14df846"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "source": {
+    "url": "https://github.com/kubernetes/kubernetes.git",
+    "revision": "f81a9c5f95912fd97b7c8aa4966301aeae84a253"
+  }
+}

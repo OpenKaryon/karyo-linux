@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "source": {
+    "url": "https://github.com/docker/buildx.git",
+    "revision": "334b63fe2bb0f0e89a8fd067704a0d113f57ec25"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "source": {
+    "url": "https://github.com/rootless-containers/rootlesskit.git",
+    "revision": "888c3189e9cdf34dcdb19011e1c7c34eb94b5393"
+  }
+}

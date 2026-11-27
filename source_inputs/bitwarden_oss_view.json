@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "snapshot_manifest_sha256": "04e84ce13c56ed55be495c7dccc343eaeb4e05381f093a62727ed569bc2c1f05",
+  "exclude_directories": [
+    "bitwarden_license"
+  ],
+  "reason": "Source companion for the selected upstream OSS desktop variant; omit the separately licensed directory identified by the upstream root license, preserving every retained file unchanged"
+}

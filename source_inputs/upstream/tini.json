@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "source": {
+    "url": "https://github.com/krallin/tini.git",
+    "revision": "de40ad007797e0dcd8b7126f27bb87401d224240"
+  }
+}

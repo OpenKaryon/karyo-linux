@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "scope": "Two actual saved Standard-base offline Calamares installations upgraded through native signed APT, rebooted and observed in Home; final fresh images and Workstation matrix remain separate",
+  "cases": [
+    {
+      "firmware": "bios",
+      "partition_table": "MBR",
+      "original_installed_iso_sha256": "0a7418f8ec8b13448993c712772c6b10d11bc02513defa863a463c98618da80f",
+      "update_media_sha256": "989c4a01dafdac8f8f1571e2dd9beb53f87be0b642d58aca606d03d7bd6736d1",
+      "signed_repository_manifest_sha256": "df7977db6a96013b2288c6daec51c4a34038c80cd0007a3e2a753e14f68ed930",
+      "selected_recipe_sha256": "3c715ab8e3f0d2272ffc03ddbeb4df516e29742c7e97c8639ccf5b978fc0919d",
+      "installed_package_architecture_identities_after": 1167,
+      "old_installer_version": "0.1.0-4",
+      "selected_installer_version": "0.1.0-7",
+      "requested_exact_versions_verified": true,
+      "ordinary_account_rows_existing_desktop_metadata_note_admin_conffile_preserved": true,
+      "normal_reboot_changed_boot_identity": true,
+      "actual_home_and_terminal_after_reboot": true,
+      "native_postboot_checks": "passed",
+      "normal_acpi_shutdown_exit": 0
+    },
+    {
+      "firmware": "uefi",
+      "partition_table": "GPT",
+      "original_installed_iso_sha256": "0a7418f8ec8b13448993c712772c6b10d11bc02513defa863a463c98618da80f",
+      "update_media_sha256": "48c1c3a5d7bac21771829add320c37b516471d5cc701db5d4380ad6bc17c1d21",
+      "signed_repository_manifest_sha256": "df7977db6a96013b2288c6daec51c4a34038c80cd0007a3e2a753e14f68ed930",
+      "selected_recipe_sha256": "3c715ab8e3f0d2272ffc03ddbeb4df516e29742c7e97c8639ccf5b978fc0919d",
+      "installed_package_architecture_identities_after": 1167,
+      "old_installer_version": "0.1.0-4",
+      "selected_installer_version": "0.1.0-7",
+      "requested_exact_versions_verified": true,
+      "ordinary_account_rows_existing_desktop_metadata_note_admin_conffile_preserved": true,
+      "normal_reboot_changed_boot_identity": true,
+      "actual_home_and_terminal_after_reboot": true,
+      "native_postboot_checks": "passed",
+      "normal_acpi_shutdown_exit": 0
+    }
+  ],
+  "transaction": [
+    "Same exact signed71-input archive and normal signed Debian dependency sources",
+    "Native APT no-remove plan and install; local administrator conffile retained through ordinary dpkg conffile policy",
+    "No automatic autoremove or data restoration after the transaction",
+    "Exact Package/Architecture/Version identities read independently after install and again after reboot"
+  ],
+  "administrator_mount_context": "Home has its own mount view. A system update service explicitly mounted its read-only archive in the system view; desktop isolation was not changed.",
+  "qa_observer_limits": [
+    "The first BIOS checker expected gpgv on minimal Debian, which uses sqv; it failed before installation",
+    "A later BIOS checker completed native APT but misread an architecture-qualified binary display name; a separate read-only identity checker passed without rerunning APT",
+    "The first UEFI service could not open a Home-private media path and exited before running the checker; the system-view mount was then supplied explicitly",
+    "Original failed attempts and immutable inputs remain retained; failed observer units are not represented as successful units"
+  ],
+  "open": [
+    "Current Standard and Workstation final ISO live/install/runtime matrices",
+    "Populated Work and Lab upgrade preservation in the complete Workstation matrix",
+    "Whole boot and shutdown visual transitions, including final installer appearance",
+    "Public update channel, release signing identity and physical/Secure Boot qualification"
+  ]
+}

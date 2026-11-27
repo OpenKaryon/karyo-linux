@@ -1,0 +1,13 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+set -eu
+case "${1:-}" in
+    install|upgrade|abort-upgrade)
+        # Let dpkg retain and update the vendor entry separately. Its application
+        # ID is also the upstream window class, so one branded desktop entry
+        # supplies the menu, taskbar and compositor with the same icon.
+        dpkg-divert --package karyo-linux-installer --add --rename \
+            --divert /usr/share/applications/calamares.desktop.distrib \
+            /usr/share/applications/calamares.desktop
+        ;;
+esac

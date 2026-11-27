@@ -27,7 +27,8 @@ file(CREATE_LINK "/usr/share/calamares/qml" "${CMAKE_CURRENT_BINARY_DIR}/calamar
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/calamares-qml"
     DESTINATION ${CMAKE_INSTALL_DATADIR}/karyo-linux/installer RENAME qml COMPONENT installer)
 install(PROGRAMS installer/karyo-linux-install DESTINATION ${CMAKE_INSTALL_BINDIR} COMPONENT installer)
-install(FILES installer/karyo-install.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications COMPONENT installer)
+install(FILES installer/karyo-install.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications
+    RENAME calamares.desktop COMPONENT installer)
 install(FILES LICENSE docs/OWNER_POLICY.md DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-session-policy COMPONENT session-policy)
 install(FILES LICENSE docs/INSTALLER_PREVIEW.md DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-installer COMPONENT installer)
 

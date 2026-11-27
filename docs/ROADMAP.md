@@ -32,7 +32,11 @@ Current observed state:
   upgrades/handoffs have scoped evidence. The v5 installer appearance was observed
   separately from the source image. Full transitions, selected owner palette,
   final-image hygiene/defaults and physical display gates remain open.
-- P5-P7: complete editions and the release matrix are not accepted. A draft
+- P6: saved genuine Standard-base BIOS/MBR and UEFI/GPT installations completed
+  signed current-cohort APT upgrade, normal reboot to Home/terminal, independent
+  account/desktop/data/conffile preservation checks and normal shutdown. See
+  INSTALLED_UPDATES.md. The complete Workstation update remains separate.
+- P5/P7: complete editions and the release matrix are not accepted. A draft
   input or source test does not close these gates.
 
 See LIVE_PREVIEW.md, INSTALLER_PREVIEW.md and

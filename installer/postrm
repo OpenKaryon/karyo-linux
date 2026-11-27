@@ -1,0 +1,20 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+set -eu
+restore=no
+case "${1:-}" in
+    remove|abort-install|disappear) restore=yes ;;
+    abort-upgrade)
+        if [ -n "${2:-}" ] && dpkg --compare-versions "$2" lt 0.1.0-8; then
+            restore=yes
+        fi
+        ;;
+esac
+if [ "$restore" = yes ] && \
+    [ "$(dpkg-divert --listpackage /usr/share/applications/calamares.desktop)" = karyo-linux-installer ]; then
+    # The old package's postrm runs after a replacement has been unpacked. Do
+    # not undo the diversion on an ordinary upgrade, or replace another owner.
+    dpkg-divert --package karyo-linux-installer --remove --rename \
+        --divert /usr/share/applications/calamares.desktop.distrib \
+        /usr/share/applications/calamares.desktop
+fi

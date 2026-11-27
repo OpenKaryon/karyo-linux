@@ -24,8 +24,10 @@ Unexpected ordinary target accounts are retained and reported, not deleted.
 No live home, application profile, VPN enrollment or browser state is copied
 from the running desktop. The unpacked source is the clean image filesystem.
 
-The launcher uses ordinary upstream Calamares pkexec authorization, a temporary
-root Xwayland permission revoked on exit, and Qt Fusion. The initial branding
+The initial launcher used ordinary upstream Calamares pkexec authorization, a
+temporary root Xwayland permission revoked on exit, and Qt Fusion. Current
+installer revisions retain that authorization and select the Karyo Qt style
+explicitly; see the appearance follow-up below. The initial branding
 uses opaque window colors and a simple original wordmark; final boot/desktop
 artwork belongs to the separate branding stage. Actual opacity, dialog size,
 authorization and partition/install/reboot behavior still need native GUI QA.
@@ -162,3 +164,22 @@ keeps upstream Calamares, authorization and target-disk behavior unchanged.
 The actual new-image title/taskbar association and progress/finish visuals still
 require native observation. Upstream documents the window-icon branding field
 in its [default descriptor](https://github.com/calamares/calamares/blob/calamares/src/branding/default/branding.desc).
+
+
+## Branded application identity
+
+Revision8 installs the branded entry as `calamares.desktop`, matching the
+upstream window class. The earlier `karyo-install` entry had the right image
+path but was displayed using the DE's download-role glyph; windows still
+matched the vendor Calamares entry first. The real v7 welcome and cancellation
+pages were opaque and styled correctly, but title/taskbar association did not
+use the product mark. A Qt default-window-icon argument did not change that
+observed association and is not added to the launcher.
+
+The package uses the ordinary Debian `dpkg-divert` lifecycle to preserve the
+vendor entry, including its future updates, and restore it on removal. It does
+not modify Calamares or the DE's application matcher. This is an application
+entry, not a conffile or a systemd unit. See the
+[Debian diversion guidance](https://www.debian.org/doc/debian-policy/ap-pkg-diversions.html).
+Native package lifecycle and actual v8 menu/window/progress/finish observations
+remain required; metadata alone does not close those gates.

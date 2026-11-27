@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "status": "scoped package identity acceptance; graphical and whole-image gates open",
+  "installer": {
+    "version": "0.1.0-8",
+    "source_revision": "305ed719c66fad3f690f3238b4b5fe9bbf3340c8",
+    "deb_sha256": "e5f15df614fabfb461d7d7ddba75a10841d9ad6e89a9579cf171962860f0b2cd"
+  },
+  "vendor": {
+    "package": "calamares",
+    "version": "3.3.14-1",
+    "deb_sha256": "8e124c35d726dca93d90880f8a7dc55e6fc5cf5efb7d8ad2234b86d9188af801",
+    "entry_sha256": "5268327ce6ad09f6213c538838e603c20b72a2fbbd523ac76b4f465debc3eb8e"
+  },
+  "ordinary_dpkg": {
+    "scope": "Real production DEBs with ordinary dpkg unpack/reinstall/remove in a disposable Debian container. Full dependency configuration, GUI and whole-image acceptance are separate.",
+    "events": [
+      {
+        "operation": "unpack-real-vendor",
+        "returncode": 0
+      },
+      {
+        "operation": "unpack-real-installer7",
+        "returncode": 0
+      },
+      {
+        "operation": "upgrade-unpack-real-installer8",
+        "returncode": 0
+      },
+      {
+        "operation": "reinstall-real-vendor",
+        "returncode": 0
+      },
+      {
+        "operation": "reinstall-real-installer8",
+        "returncode": 0
+      },
+      {
+        "operation": "remove-real-installer8",
+        "returncode": 0
+      },
+      {
+        "operation": "purge-removed-installer8",
+        "returncode": 0
+      }
+    ],
+    "branded_entry_sha256": "2de90d7c5cdb3e34221dc2d73980ea3c8ba2666334934717e87115132fd1f48f",
+    "vendor_reinstall_preserved_branding": true,
+    "installer_reinstall_preserved_vendor": true,
+    "remove_restored_exact_vendor_entry": true,
+    "legacy_launcher_removed": true
+  },
+  "ordinary_native_apt": {
+    "source_iso_sha256": "0f8d16cebb2c799daab6d7d29d7c8fcc99f6f5bf4c86c83e5f89cc8d31e17bf9",
+    "from": "0.1.0-7",
+    "to": "0.1.0-8",
+    "selected_package_changes": [
+      "karyo-linux-installer"
+    ],
+    "configuration_and_triggers_returncode": 0,
+    "live_session_status": "diagnostically recovered using temporary live-unit ordering and controller restart; not unchanged-ISO cold acceptance",
+    "disk_installation": "not-run"
+  },
+  "appearance": {
+    "v7_welcome_and_cancel": "observed opaque Karyo surfaces",
+    "v7_window_and_taskbar": "generic vendor icon observed",
+    "default_qt_window_icon_argument": "did not change association; not adopted",
+    "v8_menu_window_taskbar": "not-yet-observed",
+    "v8_progress_and_finish": "not-yet-observed"
+  },
+  "limits": [
+    "No Calamares or DE matcher executable changed",
+    "Native dpkg unpack lifecycle does not establish dependency configuration; the separate native APT observation supplies that narrower result",
+    "No source-image filesystem was modified by the live APT update",
+    "Fresh final-image BIOS/UEFI, installation and reboot remain separate gates"
+  ]
+}

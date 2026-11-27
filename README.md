@@ -27,8 +27,13 @@ and package_lists are reviewable product inputs, not supported Builder image
 recipes yet. Their format is explicitly marked `karyo-edition-draft/1`.
 The supported image-stage integration inputs live under images; see the
 [live preview](docs/LIVE_PREVIEW.md) and [installer preview](docs/INSTALLER_PREVIEW.md).
+The [development installation guide](docs/INSTALLATION.md) describes the live and
+installed flow without claiming that unfinished final-image gates have passed.
 The [current edition recipes](docs/EDITION_RECIPES.md) combine the newer accepted
 components and original vendor inputs; their whole-image release gates remain open.
+
+See also the [development change notes](docs/CHANGELOG.md) and the scoped
+[installer identity checks](docs/VALIDATION_INSTALLER_IDENTITY.json).
 
 Development sources use HEAD, captured once as an exact revision for a build.
 Release tags will be selected later. Every image must record resolved inputs,

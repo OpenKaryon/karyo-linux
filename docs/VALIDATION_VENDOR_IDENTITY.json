@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "native_full_build_failure": {
+    "stage": "Native full Standard build from distro99da85a and Builder8874f64",
+    "unit_exit_code": 1,
+    "failed_package": "karyo-linux-release_0.1.0-1_amd64.deb",
+    "cause": "Native bootstrap_debootstrap LOCAL /etc/os-release diversion to /etc/os-release.debootstrap; prior package correctly refused another owner",
+    "oom_observed": false,
+    "memory_peak_bytes": 3155648512,
+    "artifact_accepted": false
+  },
+  "corrected_packages": [
+    {
+      "source_revision": "f2defa3b13361391039c334d3f2ce20f16270e34",
+      "artifact": {
+        "file": "karyo-linux-installer_0.1.0-6_amd64.deb",
+        "sha256": "3ad82513343470b7f5223725d843a3f3da0f2ae5011ef2bb061afbc5d122b914",
+        "bytes": 21660
+      },
+      "validation": {
+        "ctest": "passed",
+        "ctest_scope": "all",
+        "ctest_regex": null,
+        "dpkg_deb": "passed"
+      }
+    },
+    {
+      "source_revision": "f2defa3b13361391039c334d3f2ce20f16270e34",
+      "artifact": {
+        "file": "karyo-linux-release_0.1.0-2_amd64.deb",
+        "sha256": "044324fd6d2557899d9de472e5191ca6bf08fce8344928d5c6f83018745ec3c5",
+        "bytes": 13768
+      },
+      "validation": {
+        "ctest": "passed",
+        "ctest_scope": "all",
+        "ctest_regex": null,
+        "dpkg_deb": "passed"
+      }
+    }
+  ],
+  "native_package_and_bootstrap_replay": {
+    "schema": 1,
+    "package_sha256": "044324fd6d2557899d9de472e5191ca6bf08fce8344928d5c6f83018745ec3c5",
+    "base_files_sha256": "f5a0546098f38bad5843380521781fe7214e5a283d3bed63f79c505545f262af",
+    "results": [
+      {
+        "variant": "standard",
+        "install": true,
+        "metadata_upgrade": true,
+        "vendor_restore_on_remove": true,
+        "clean_dpkg": true,
+        "real_base_files_update": true,
+        "administrator_etc_policy_untouched": true
+      },
+      {
+        "variant": "administrator",
+        "install": true,
+        "metadata_upgrade": true,
+        "vendor_restore_on_remove": true,
+        "clean_dpkg": true,
+        "real_base_files_update": true,
+        "administrator_etc_policy_untouched": true
+      },
+      {
+        "variant": "live-build",
+        "install": true,
+        "metadata_upgrade": true,
+        "vendor_restore_on_remove": true,
+        "clean_dpkg": true,
+        "native_bootstrap_diversion_preserved": true,
+        "live_metadata_retained": true,
+        "native_diversion_cleanup": true,
+        "fresh_target_vendor_symlink": true
+      }
+    ],
+    "memory_limit_mib": 512,
+    "network": "none",
+    "scope": "Native package lifecycle and exact ordinary live-build metadata replay; not a successful clean full image"
+  },
+  "upstream_stages": {
+    "bootstrap_debootstrap": "Native local diversion, Debian fields plus IMAGE_ID and BUILD_ID",
+    "chroot_hacks": "After packages and hooks, native --local --remove --no-rename"
+  },
+  "limitations": [
+    "Replay uses three disposable native Debian containers without network, not a successful new full image",
+    "Full clean image, graphical installation progress/finish and installed reboot/update remain open",
+    "The unreleased revision1 /etc-diversion candidate is not a supported migration input"
+  ]
+}

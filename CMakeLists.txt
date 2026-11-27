@@ -104,9 +104,8 @@ install(PROGRAMS boot/plymouth_handoff_hook DESTINATION ${CMAKE_INSTALL_DATADIR}
 install(FILES boot/plymouth_start.conf DESTINATION lib/systemd/system/plymouth-start.service.d
     RENAME 50-karyo-handoff.conf COMPONENT boot-policy)
 
-# Debian keeps its vendor identity and package ownership. A native diversion
-# gives the distro its own editable /etc override without rebuilding base-files.
-install(FILES identity/os_release DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}
+# Own vendor defaults leave /etc overrides and live-build's temporary diversion alone.
+install(FILES identity/os_release DESTINATION lib
     RENAME os-release COMPONENT release-identity)
 install(FILES LICENSE docs/RELEASE_IDENTITY.md
     DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-release COMPONENT release-identity)
@@ -130,3 +129,12 @@ install(FILES platform/workstation_sources/vendors.sources DESTINATION ${CMAKE_I
 if(BUILD_TESTING)
   add_test(NAME distro-workstation-containers COMMAND ${Python3_EXECUTABLE} -B -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/tests -p test_rootless_setup.py)
 endif()
+
+# Presets are ordinary metapackages. Native APT owns planning and dependencies.
+foreach(preset everyday development science_data ml_ai bioinformatics)
+  string(REPLACE "_" "-" preset_binary "${preset}")
+  install(FILES presets/${preset}.json DESTINATION ${CMAKE_INSTALL_DATADIR}/karyo-linux/presets
+      COMPONENT preset-${preset})
+  install(FILES LICENSE docs/PRESETS.md DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-preset-${preset_binary}
+      COMPONENT preset-${preset})
+endforeach()

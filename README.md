@@ -9,8 +9,8 @@ Builder's repository, signing and image stages are implemented. Genuine hybrid
 preview images have been built and inspected. Home was observed on real BIOS
 and UEFI QA boots, including BIOS without a NIC. Fresh offline Calamares
 erase-disk installations completed on BIOS/MBR and UEFI/GPT. Both installed disks reached normal password login, Home and terminal
-without ISO or NIC. Final edition recipes, broader installer modes and release
-acceptance remain in progress; Standard and Workstation are draft release plans.
+without ISO or NIC. Current Standard/Workstation integration recipes are prepared; their new whole-image
+acceptance, broader installer modes and release checks remain in progress.
 The first base is Debian 13 (trixie), amd64, with the ordinary
 Debian kernel, APT and Debian Live tooling.
 
@@ -27,7 +27,8 @@ and package_lists are reviewable product inputs, not supported Builder image
 recipes yet. Their format is explicitly marked `karyo-edition-draft/1`.
 The supported image-stage integration inputs live under images; see the
 [live preview](docs/LIVE_PREVIEW.md) and [installer preview](docs/INSTALLER_PREVIEW.md).
-They deliberately do not stand in for accepted release recipes.
+The [current edition recipes](docs/EDITION_RECIPES.md) combine the newer accepted
+components and original vendor inputs; their whole-image release gates remain open.
 
 Development sources use HEAD, captured once as an exact revision for a build.
 Release tags will be selected later. Every image must record resolved inputs,

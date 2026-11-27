@@ -1,0 +1,712 @@
+{
+  "schema": 1,
+  "native_signed_apt_closure": {
+    "schema": 1,
+    "status": "passed",
+    "source_heads": {
+      "builder": "8874f64c13aea6604c26ce30e8302b3a60238df7",
+      "distro": "99da85a82582a62d164bf9d059fd8aecb1df3621"
+    },
+    "editions": {
+      "standard": {
+        "signed_manifest_sha256": "3d014c7fc4a9b2aaf2c1f3aedd09021598947213c9a5ed284f0636f35f0ddabe",
+        "recipe_sha256": "cd52ce137704cbbe93ba0e4931a20535388f471b81cc1da2cc3073016466f573",
+        "direct_packages": 109,
+        "plans": {
+          "image": {
+            "sha256": "6998abf5631184b3a461ea8a5299165ab8c79bc73e4ec64f91e1c4ba63cde7e7",
+            "planned_installations": 917
+          },
+          "preset-everyday": {
+            "sha256": "7bd7c32270288af0f2d92552495a600a3ebf00685bed53d9a4c4dc56a843096b",
+            "planned_installations": 468
+          },
+          "preset-development": {
+            "sha256": "6caaf8b3b6152ab1f3ee7959381f8ccb7750d284911026065fd4ed00d7780e0c",
+            "planned_installations": 168
+          },
+          "preset-science-data": {
+            "sha256": "7dacc1003dd17926c777efc01e5622d487f729fc0bac50db196526f90b59583f",
+            "planned_installations": 272
+          },
+          "preset-ml-ai": {
+            "sha256": "e3abfe984aeb923ed9a930a96e0df80531a6aebface3f3f02962225a587970b1",
+            "planned_installations": 357
+          },
+          "preset-bioinformatics": {
+            "sha256": "a4c426bcd916b7df61806aa0837e46e87d97c3b302d5fc6eb4973b2a1542b060",
+            "planned_installations": 440
+          }
+        }
+      },
+      "workstation": {
+        "signed_manifest_sha256": "b41c4b2ff6aa61581f4e1eca248ca46ec065b20e6b9d8759ff0a9235d34e9fdd",
+        "recipe_sha256": "8e7ba057a9bd7e44bc77a98287a896a8bfbe37a72319cda99ca18ed513c13bc6",
+        "direct_packages": 124,
+        "plans": {
+          "image": {
+            "sha256": "1eb1533aa9303e67869262b9508a60b96053ff496de87603eb02b39182fde6cf",
+            "planned_installations": 958
+          }
+        }
+      }
+    },
+    "host_status_unchanged": true,
+    "scope": "Native empty-status signed APT dependency planning; no host install, application runtime or final image acceptance"
+  },
+  "input_packages": {
+    "standard": [
+      {
+        "file": "karyo-appcenter-catalog_0.1.0-1_amd64.deb",
+        "sha256": "f0d317607de4191b70d545c51117c200c3be170570cc5015c40a8de2c7dd27d6",
+        "bytes": 33940
+      },
+      {
+        "file": "karyo-appcenter_0.1.0-1_amd64.deb",
+        "sha256": "cce5af1388bd9d4b7f8db20ee14dea0529cd034785cc7a50c8a53ddae55d53ad",
+        "bytes": 282136
+      },
+      {
+        "file": "karyo-archive-rar_0.1.0-1_amd64.deb",
+        "sha256": "1d4e1b67316a05940fb08b740af1c8e9808761e803fcac705bf1963e95534970",
+        "bytes": 12496
+      },
+      {
+        "file": "karyo-archive_0.1.0-1_amd64.deb",
+        "sha256": "4587eca43b449b1130f3e6ec075db7187403c5f690d2f4fdf92139217dcaf423",
+        "bytes": 218984
+      },
+      {
+        "file": "karyo-calculator_0.1.0-1_amd64.deb",
+        "sha256": "15dd59c5790a477063dd72c17380ec99115d0c3fb8fa23e0e814894d740e91c5",
+        "bytes": 184960
+      },
+      {
+        "file": "karyo-camera_0.1.0-1_amd64.deb",
+        "sha256": "f063a970d4b9e12dce6786085b8e1ed2c42324d3d9dd95194ad798b6e8b6441e",
+        "bytes": 133944
+      },
+      {
+        "file": "karyo-clock_0.1.0-1_amd64.deb",
+        "sha256": "fea8b1a5c573601372e5f6788f07df330171a7cc9b3ee7a09db6c4e1f07ad4f0",
+        "bytes": 178288
+      },
+      {
+        "file": "karyo-desktop-integration-dev_0.1.0-1_amd64.deb",
+        "sha256": "bf75a761d17b47af5c896b9f2713a70faf23cdaf20d3d836b2b9a66d13a9e658",
+        "bytes": 80200
+      },
+      {
+        "file": "karyo-editor_0.1.0-1_amd64.deb",
+        "sha256": "9aa04d5a079ba1e27187416656d231c6302776d98bad882700b832c5c1e9f33d",
+        "bytes": 208616
+      },
+      {
+        "file": "karyo-files_0.1.0-1_amd64.deb",
+        "sha256": "fe8d2c2a6b71216d0da84610b560e086640bef9fcef06ecc2752eacd40aa80f3",
+        "bytes": 368420
+      },
+      {
+        "file": "karyo-fonts_0.1.0-1_amd64.deb",
+        "sha256": "0f9de687c944cff75b62abdf2a87800c296f5c22b67b3139a976a30a7e819b64",
+        "bytes": 673408
+      },
+      {
+        "file": "karyo-greeter_0.1.0-1_amd64.deb",
+        "sha256": "b1624e05eb58cafa21e2b53d4669c767672928a9a9106f807013088e6a810246",
+        "bytes": 211824
+      },
+      {
+        "file": "karyo-lock_0.1.0-1_amd64.deb",
+        "sha256": "82e5121b32286d046ae531aaff2b4b20e0adfbc4c44880331eda4eb213e35b10",
+        "bytes": 173980
+      },
+      {
+        "file": "karyo-monitor_0.1.0-1_amd64.deb",
+        "sha256": "9b9cafd9dce2c5cbf73459fca0f73ee6c61a056a56754f072e93b591b421fad0",
+        "bytes": 290508
+      },
+      {
+        "file": "karyo-photos_0.1.0-1_amd64.deb",
+        "sha256": "b9efb002e3e5dd81746969426d2db32a7c6f678a3dfde9dbdce591d5a37d0c62",
+        "bytes": 182076
+      },
+      {
+        "file": "karyo-player_0.1.0-1_amd64.deb",
+        "sha256": "4e6b0b08e1350c904e81cba34159bf7f06b60fd033a3d9a0051f90242c1d4e73",
+        "bytes": 190120
+      },
+      {
+        "file": "karyo-profile-login_0.1.0-1_amd64.deb",
+        "sha256": "1912529f80f2a240caae72d1ca968b83d62fef5759badba11f11608e9731fcde",
+        "bytes": 24532
+      },
+      {
+        "file": "karyo-reader_0.1.0-1_amd64.deb",
+        "sha256": "3b9c1cf1b535a810a2b57935d355b7b47cfacf25c8216cc5edcb49b20cc8c7a1",
+        "bytes": 165076
+      },
+      {
+        "file": "karyo-session-entry_0.1.0-1_amd64.deb",
+        "sha256": "41908f5bf7b71b42dbfa34487f9d374ae1394fbf6b908c0cc1bdd6e16fd8c562",
+        "bytes": 24920
+      },
+      {
+        "file": "karyo-session_0.1.0-1_amd64.deb",
+        "sha256": "21200cb51c3b414877c91716973bef32ed00adfaa05ee06bb19daab4a09c43a3",
+        "bytes": 20724
+      },
+      {
+        "file": "karyo-settings_0.1.0-1_amd64.deb",
+        "sha256": "be87cd2b349662561ad32e69d7416f9a628c78e57d460d3e7e2055dffa7e9046",
+        "bytes": 439592
+      },
+      {
+        "file": "karyo-shell_0.1.0-1_amd64.deb",
+        "sha256": "31f9852385a541d56c1f06d55f90622eba9e6a9a04e4f487a0707fa0ef16a9c1",
+        "bytes": 577032
+      },
+      {
+        "file": "karyo-snip_0.1.0-1_amd64.deb",
+        "sha256": "cc15d202d3b7a73ed6e1fcf4210032b404857b0fe4ef625b37f551b2b2eee2b9",
+        "bytes": 227108
+      },
+      {
+        "file": "karyo-software_0.1.0-1_amd64.deb",
+        "sha256": "a4b1cbed14e5f61ad58d9611b887e8542f8db4456a51d2e3be258a82bc8fce49",
+        "bytes": 30732
+      },
+      {
+        "file": "karyo-style-dev_0.1.0-1_amd64.deb",
+        "sha256": "a53c34ab413947dd8e73d7676b23fdb644e1cb79d9815bce6183728d86e01813",
+        "bytes": 44612
+      },
+      {
+        "file": "karyo-style_0.1.0-1_amd64.deb",
+        "sha256": "a2b0b9cef8ba4049d429e51b28e71d737dd4ab14dc42478f77061eeee73445a7",
+        "bytes": 113828
+      },
+      {
+        "file": "karyo-terminal_0.1.0-1_amd64.deb",
+        "sha256": "2a6fd2860833af8b37e23745e2e416f7ab1c37afa76ef0224d9003dbae4c7dc4",
+        "bytes": 141780
+      },
+      {
+        "file": "karyo-ui-foundation-dev_0.1.0-1_amd64.deb",
+        "sha256": "dea24ac033398b87364e456b4258de8b56c47855fafa0d3419f9893d4f6f544a",
+        "bytes": 59896
+      },
+      {
+        "file": "karyo-vmware-session_0.1.1-1_amd64.deb",
+        "sha256": "c437ad5c244d5dd8571a2a7ba36e65224d859c186a362f15335df298b7274eda",
+        "bytes": 21296
+      },
+      {
+        "file": "karyo-vmware-shared-folders_0.1.0-1_amd64.deb",
+        "sha256": "746f61ac292ba1355ab2a59568e4893a04967eef32a6b6a23ee0c884b1f592d2",
+        "bytes": 16916
+      },
+      {
+        "file": "karyo-vmware-shutdown_0.1.0-1_amd64.deb",
+        "sha256": "d2d998a2480cdb803b4868290bebf61bc8719bee105c8c0b61571526c128708f",
+        "bytes": 14640
+      },
+      {
+        "file": "karyo-widgets-dev_0.1.0-1_amd64.deb",
+        "sha256": "638731cf6c3f065411ba8986ef22cd357627ed8a93357415490cc837e1ac32b3",
+        "bytes": 63588
+      },
+      {
+        "file": "karyo-xclipboard_0.1.0-1_amd64.deb",
+        "sha256": "43ef31d9c65430c268b3f60237481a3b1ec2c4e7c3e87e28713debf7671e9050",
+        "bytes": 19740
+      },
+      {
+        "file": "labwc_0.8.3-1+karyo12_amd64.deb",
+        "sha256": "c80047bc5d3b5f550df3122bf817ee08c5d615981b8404631fa95d7be1b3ac55",
+        "bytes": 268784
+      },
+      {
+        "file": "libwlroots-0.18_0.18.2-3+karyo4_amd64.deb",
+        "sha256": "a8710a26da667c56804e3bf3d9f2d15ca0ccce2f1d03e3e872806a9d00f350c8",
+        "bytes": 382984
+      },
+      {
+        "file": "karyo-profile-accounts_0.1.3-2_amd64.deb",
+        "sha256": "ab77bc6dd366e43cb6a4ce2162c29aafbf3af4e6c7f77c7a16f52edea4669e72",
+        "bytes": 162764
+      },
+      {
+        "file": "karyo-profile-clipboard_0.1.3-2_amd64.deb",
+        "sha256": "afc896771470c169d97cb210d6472a57967ab45a6f8d8cd31d8d34bfa714d353",
+        "bytes": 50372
+      },
+      {
+        "file": "karyo-profile-host_0.1.3-2_amd64.deb",
+        "sha256": "60ee6710f6818e91fbfd5d25515b2b2679ae68c5401caecf0f6e35c2ddc51f04",
+        "bytes": 45384
+      },
+      {
+        "file": "karyo-profile-external_provider-client_0.1.3-2_amd64.deb",
+        "sha256": "a0f2247903f8162a27dbdbee19fbb2a6a20ed5fec04042b8c66cb989bb9a9383",
+        "bytes": 45548
+      },
+      {
+        "file": "karyo-profile-password-sync_0.1.3-2_amd64.deb",
+        "sha256": "aeb12c9fec3b37a32001f59dd94f238fd2da199601130f20ed8ec8bab0358d13",
+        "bytes": 45820
+      },
+      {
+        "file": "karyo-profile-session_0.1.3-2_amd64.deb",
+        "sha256": "c01ba173e55c28e79ae9764cdbffc8b48b5f90b55678734bb624c20b8500d364",
+        "bytes": 45444
+      },
+      {
+        "file": "karyo-profile-lightdm_0.1.3-2_amd64.deb",
+        "sha256": "2d0731c93e26423a56cff0c66dc8e1f6de0f1df83074fac59729dc065877acc2",
+        "bytes": 1272
+      },
+      {
+        "file": "karyo-profile-networkd_0.1.3-2_amd64.deb",
+        "sha256": "9ef33363695bfbbe1e806c4a3b3232f8a892147d5947de327222b9378e776f2d",
+        "bytes": 45260
+      },
+      {
+        "file": "karyo-profile-runtime_0.1.3-3_amd64.deb",
+        "sha256": "aa5c3458949a479af630a124edee1aef1f001a2a8385aeb7555e759e18d3dc1a",
+        "bytes": 46608
+      },
+      {
+        "file": "karyo-linux-session-policy_0.1.0-2_amd64.deb",
+        "sha256": "3eedf5c678f4e63073a4d8d613834523dcff6bf4fe77b37f37b239aa0f29f6ad",
+        "bytes": 15248
+      },
+      {
+        "file": "karyo-linux-browser-defaults_0.1.0-1_amd64.deb",
+        "sha256": "8a33d2fc3573f6fdbc90705d1ba7fae9f787db2d9d32832fff3d2bdfb5b99079",
+        "bytes": 13320
+      },
+      {
+        "file": "karyo-linux-system-defaults_0.1.0-1_amd64.deb",
+        "sha256": "f7865caee3c729e47dd6d6150e4ccd7db8dfc3742083fac78c321b3481593bd8",
+        "bytes": 13484
+      },
+      {
+        "file": "oss-Bitwarden-2026.11.0-amd64.deb",
+        "sha256": "ab9e0fda0fed3787517c1919966271831f888cfbee711adeaf3e1afb57eb4a8f",
+        "bytes": 129552832
+      },
+      {
+        "file": "karyo-linux-boot-artwork_0.1.0-2_amd64.deb",
+        "sha256": "dbd90ed1e484cae379b2744aed1263f87fdca93852b3c02b0d4e6dd1f58483e0",
+        "bytes": 244436
+      },
+      {
+        "file": "karyo-linux-boot-policy_0.1.0-3_amd64.deb",
+        "sha256": "367c40803ac43cd35834cce27f11783af32bfcbcfa67a8d6caf18126efe142d2",
+        "bytes": 16020
+      },
+      {
+        "file": "karyo-linux-installer_0.1.0-5_amd64.deb",
+        "sha256": "237ec1c76bbbdbf0aa76871fb68d4865e7d3b8c5df4b0ecb3fa09526be4ecd9b",
+        "bytes": 20944
+      },
+      {
+        "file": "karyo-linux-boot-palette_0.1.0-1_amd64.deb",
+        "sha256": "5045263c3fb6d8785eab5620a10aa94dd71941776b5b8edadfc05897616c294a",
+        "bytes": 17776
+      },
+      {
+        "file": "karyo-linux-release_0.1.0-1_amd64.deb",
+        "sha256": "cac62df2d70497766c7be04bb570181b19d4d2925d9e84707c6f4e584f1dfc5b",
+        "bytes": 13684
+      },
+      {
+        "file": "karyo-preset-everyday_0.1.0-1_amd64.deb",
+        "sha256": "7b2916dcddc0d41e4bd3d3b11c85c00c9f2da9f2342dc1134c3adba6d08d8a02",
+        "bytes": 13424
+      },
+      {
+        "file": "karyo-preset-development_0.1.0-1_amd64.deb",
+        "sha256": "012bb3f6c11f810552c5e60d49b71022c1926ceb80623bad73c6ae210fc9d080",
+        "bytes": 13444
+      },
+      {
+        "file": "karyo-preset-science-data_0.1.0-1_amd64.deb",
+        "sha256": "b9230e9e38b4be07a3fbf3e9a13842021065d1e3048cda5805591d2cca5b4e78",
+        "bytes": 13440
+      },
+      {
+        "file": "karyo-preset-ml-ai_0.1.0-1_amd64.deb",
+        "sha256": "e08910f955575b8c2ca2eb54e82aa0c6d5a99c3f7ff0c710c223b8c6560b1344",
+        "bytes": 13460
+      },
+      {
+        "file": "karyo-preset-bioinformatics_0.1.0-1_amd64.deb",
+        "sha256": "601f0cc29fd0360166b955355873219c11193d513b58e8083b5a276139f857b2",
+        "bytes": 13500
+      },
+      {
+        "file": "kubectl_1.37.3-1.1_amd64.deb",
+        "sha256": "1d97113356bf6e19381ada7657bd588ad27d193a3f3084d1e7b77675063656ae",
+        "bytes": 12077604
+      }
+    ],
+    "workstation": [
+      {
+        "file": "karyo-appcenter-catalog_0.1.0-1_amd64.deb",
+        "sha256": "f0d317607de4191b70d545c51117c200c3be170570cc5015c40a8de2c7dd27d6",
+        "bytes": 33940
+      },
+      {
+        "file": "karyo-appcenter_0.1.0-1_amd64.deb",
+        "sha256": "cce5af1388bd9d4b7f8db20ee14dea0529cd034785cc7a50c8a53ddae55d53ad",
+        "bytes": 282136
+      },
+      {
+        "file": "karyo-archive-rar_0.1.0-1_amd64.deb",
+        "sha256": "1d4e1b67316a05940fb08b740af1c8e9808761e803fcac705bf1963e95534970",
+        "bytes": 12496
+      },
+      {
+        "file": "karyo-archive_0.1.0-1_amd64.deb",
+        "sha256": "4587eca43b449b1130f3e6ec075db7187403c5f690d2f4fdf92139217dcaf423",
+        "bytes": 218984
+      },
+      {
+        "file": "karyo-calculator_0.1.0-1_amd64.deb",
+        "sha256": "15dd59c5790a477063dd72c17380ec99115d0c3fb8fa23e0e814894d740e91c5",
+        "bytes": 184960
+      },
+      {
+        "file": "karyo-camera_0.1.0-1_amd64.deb",
+        "sha256": "f063a970d4b9e12dce6786085b8e1ed2c42324d3d9dd95194ad798b6e8b6441e",
+        "bytes": 133944
+      },
+      {
+        "file": "karyo-clock_0.1.0-1_amd64.deb",
+        "sha256": "fea8b1a5c573601372e5f6788f07df330171a7cc9b3ee7a09db6c4e1f07ad4f0",
+        "bytes": 178288
+      },
+      {
+        "file": "karyo-desktop-integration-dev_0.1.0-1_amd64.deb",
+        "sha256": "bf75a761d17b47af5c896b9f2713a70faf23cdaf20d3d836b2b9a66d13a9e658",
+        "bytes": 80200
+      },
+      {
+        "file": "karyo-editor_0.1.0-1_amd64.deb",
+        "sha256": "9aa04d5a079ba1e27187416656d231c6302776d98bad882700b832c5c1e9f33d",
+        "bytes": 208616
+      },
+      {
+        "file": "karyo-files_0.1.0-1_amd64.deb",
+        "sha256": "fe8d2c2a6b71216d0da84610b560e086640bef9fcef06ecc2752eacd40aa80f3",
+        "bytes": 368420
+      },
+      {
+        "file": "karyo-fonts_0.1.0-1_amd64.deb",
+        "sha256": "0f9de687c944cff75b62abdf2a87800c296f5c22b67b3139a976a30a7e819b64",
+        "bytes": 673408
+      },
+      {
+        "file": "karyo-greeter_0.1.0-1_amd64.deb",
+        "sha256": "b1624e05eb58cafa21e2b53d4669c767672928a9a9106f807013088e6a810246",
+        "bytes": 211824
+      },
+      {
+        "file": "karyo-lock_0.1.0-1_amd64.deb",
+        "sha256": "82e5121b32286d046ae531aaff2b4b20e0adfbc4c44880331eda4eb213e35b10",
+        "bytes": 173980
+      },
+      {
+        "file": "karyo-monitor_0.1.0-1_amd64.deb",
+        "sha256": "9b9cafd9dce2c5cbf73459fca0f73ee6c61a056a56754f072e93b591b421fad0",
+        "bytes": 290508
+      },
+      {
+        "file": "karyo-photos_0.1.0-1_amd64.deb",
+        "sha256": "b9efb002e3e5dd81746969426d2db32a7c6f678a3dfde9dbdce591d5a37d0c62",
+        "bytes": 182076
+      },
+      {
+        "file": "karyo-player_0.1.0-1_amd64.deb",
+        "sha256": "4e6b0b08e1350c904e81cba34159bf7f06b60fd033a3d9a0051f90242c1d4e73",
+        "bytes": 190120
+      },
+      {
+        "file": "karyo-profile-login_0.1.0-1_amd64.deb",
+        "sha256": "1912529f80f2a240caae72d1ca968b83d62fef5759badba11f11608e9731fcde",
+        "bytes": 24532
+      },
+      {
+        "file": "karyo-reader_0.1.0-1_amd64.deb",
+        "sha256": "3b9c1cf1b535a810a2b57935d355b7b47cfacf25c8216cc5edcb49b20cc8c7a1",
+        "bytes": 165076
+      },
+      {
+        "file": "karyo-session-entry_0.1.0-1_amd64.deb",
+        "sha256": "41908f5bf7b71b42dbfa34487f9d374ae1394fbf6b908c0cc1bdd6e16fd8c562",
+        "bytes": 24920
+      },
+      {
+        "file": "karyo-session_0.1.0-1_amd64.deb",
+        "sha256": "21200cb51c3b414877c91716973bef32ed00adfaa05ee06bb19daab4a09c43a3",
+        "bytes": 20724
+      },
+      {
+        "file": "karyo-settings_0.1.0-1_amd64.deb",
+        "sha256": "be87cd2b349662561ad32e69d7416f9a628c78e57d460d3e7e2055dffa7e9046",
+        "bytes": 439592
+      },
+      {
+        "file": "karyo-shell_0.1.0-1_amd64.deb",
+        "sha256": "31f9852385a541d56c1f06d55f90622eba9e6a9a04e4f487a0707fa0ef16a9c1",
+        "bytes": 577032
+      },
+      {
+        "file": "karyo-snip_0.1.0-1_amd64.deb",
+        "sha256": "cc15d202d3b7a73ed6e1fcf4210032b404857b0fe4ef625b37f551b2b2eee2b9",
+        "bytes": 227108
+      },
+      {
+        "file": "karyo-software_0.1.0-1_amd64.deb",
+        "sha256": "a4b1cbed14e5f61ad58d9611b887e8542f8db4456a51d2e3be258a82bc8fce49",
+        "bytes": 30732
+      },
+      {
+        "file": "karyo-style-dev_0.1.0-1_amd64.deb",
+        "sha256": "a53c34ab413947dd8e73d7676b23fdb644e1cb79d9815bce6183728d86e01813",
+        "bytes": 44612
+      },
+      {
+        "file": "karyo-style_0.1.0-1_amd64.deb",
+        "sha256": "a2b0b9cef8ba4049d429e51b28e71d737dd4ab14dc42478f77061eeee73445a7",
+        "bytes": 113828
+      },
+      {
+        "file": "karyo-terminal_0.1.0-1_amd64.deb",
+        "sha256": "2a6fd2860833af8b37e23745e2e416f7ab1c37afa76ef0224d9003dbae4c7dc4",
+        "bytes": 141780
+      },
+      {
+        "file": "karyo-ui-foundation-dev_0.1.0-1_amd64.deb",
+        "sha256": "dea24ac033398b87364e456b4258de8b56c47855fafa0d3419f9893d4f6f544a",
+        "bytes": 59896
+      },
+      {
+        "file": "karyo-vmware-session_0.1.1-1_amd64.deb",
+        "sha256": "c437ad5c244d5dd8571a2a7ba36e65224d859c186a362f15335df298b7274eda",
+        "bytes": 21296
+      },
+      {
+        "file": "karyo-vmware-shared-folders_0.1.0-1_amd64.deb",
+        "sha256": "746f61ac292ba1355ab2a59568e4893a04967eef32a6b6a23ee0c884b1f592d2",
+        "bytes": 16916
+      },
+      {
+        "file": "karyo-vmware-shutdown_0.1.0-1_amd64.deb",
+        "sha256": "d2d998a2480cdb803b4868290bebf61bc8719bee105c8c0b61571526c128708f",
+        "bytes": 14640
+      },
+      {
+        "file": "karyo-widgets-dev_0.1.0-1_amd64.deb",
+        "sha256": "638731cf6c3f065411ba8986ef22cd357627ed8a93357415490cc837e1ac32b3",
+        "bytes": 63588
+      },
+      {
+        "file": "karyo-xclipboard_0.1.0-1_amd64.deb",
+        "sha256": "43ef31d9c65430c268b3f60237481a3b1ec2c4e7c3e87e28713debf7671e9050",
+        "bytes": 19740
+      },
+      {
+        "file": "labwc_0.8.3-1+karyo12_amd64.deb",
+        "sha256": "c80047bc5d3b5f550df3122bf817ee08c5d615981b8404631fa95d7be1b3ac55",
+        "bytes": 268784
+      },
+      {
+        "file": "libwlroots-0.18_0.18.2-3+karyo4_amd64.deb",
+        "sha256": "a8710a26da667c56804e3bf3d9f2d15ca0ccce2f1d03e3e872806a9d00f350c8",
+        "bytes": 382984
+      },
+      {
+        "file": "karyo-profile-accounts_0.1.3-2_amd64.deb",
+        "sha256": "ab77bc6dd366e43cb6a4ce2162c29aafbf3af4e6c7f77c7a16f52edea4669e72",
+        "bytes": 162764
+      },
+      {
+        "file": "karyo-profile-clipboard_0.1.3-2_amd64.deb",
+        "sha256": "afc896771470c169d97cb210d6472a57967ab45a6f8d8cd31d8d34bfa714d353",
+        "bytes": 50372
+      },
+      {
+        "file": "karyo-profile-host_0.1.3-2_amd64.deb",
+        "sha256": "60ee6710f6818e91fbfd5d25515b2b2679ae68c5401caecf0f6e35c2ddc51f04",
+        "bytes": 45384
+      },
+      {
+        "file": "karyo-profile-external_provider-client_0.1.3-2_amd64.deb",
+        "sha256": "a0f2247903f8162a27dbdbee19fbb2a6a20ed5fec04042b8c66cb989bb9a9383",
+        "bytes": 45548
+      },
+      {
+        "file": "karyo-profile-password-sync_0.1.3-2_amd64.deb",
+        "sha256": "aeb12c9fec3b37a32001f59dd94f238fd2da199601130f20ed8ec8bab0358d13",
+        "bytes": 45820
+      },
+      {
+        "file": "karyo-profile-session_0.1.3-2_amd64.deb",
+        "sha256": "c01ba173e55c28e79ae9764cdbffc8b48b5f90b55678734bb624c20b8500d364",
+        "bytes": 45444
+      },
+      {
+        "file": "karyo-profile-lightdm_0.1.3-2_amd64.deb",
+        "sha256": "2d0731c93e26423a56cff0c66dc8e1f6de0f1df83074fac59729dc065877acc2",
+        "bytes": 1272
+      },
+      {
+        "file": "karyo-profile-networkd_0.1.3-2_amd64.deb",
+        "sha256": "9ef33363695bfbbe1e806c4a3b3232f8a892147d5947de327222b9378e776f2d",
+        "bytes": 45260
+      },
+      {
+        "file": "karyo-profile-runtime_0.1.3-3_amd64.deb",
+        "sha256": "aa5c3458949a479af630a124edee1aef1f001a2a8385aeb7555e759e18d3dc1a",
+        "bytes": 46608
+      },
+      {
+        "file": "karyo-linux-session-policy_0.1.0-2_amd64.deb",
+        "sha256": "3eedf5c678f4e63073a4d8d613834523dcff6bf4fe77b37f37b239aa0f29f6ad",
+        "bytes": 15248
+      },
+      {
+        "file": "karyo-linux-browser-defaults_0.1.0-1_amd64.deb",
+        "sha256": "8a33d2fc3573f6fdbc90705d1ba7fae9f787db2d9d32832fff3d2bdfb5b99079",
+        "bytes": 13320
+      },
+      {
+        "file": "karyo-linux-system-defaults_0.1.0-1_amd64.deb",
+        "sha256": "f7865caee3c729e47dd6d6150e4ccd7db8dfc3742083fac78c321b3481593bd8",
+        "bytes": 13484
+      },
+      {
+        "file": "oss-Bitwarden-2026.11.0-amd64.deb",
+        "sha256": "ab9e0fda0fed3787517c1919966271831f888cfbee711adeaf3e1afb57eb4a8f",
+        "bytes": 129552832
+      },
+      {
+        "file": "karyo-linux-boot-artwork_0.1.0-2_amd64.deb",
+        "sha256": "dbd90ed1e484cae379b2744aed1263f87fdca93852b3c02b0d4e6dd1f58483e0",
+        "bytes": 244436
+      },
+      {
+        "file": "karyo-linux-boot-policy_0.1.0-3_amd64.deb",
+        "sha256": "367c40803ac43cd35834cce27f11783af32bfcbcfa67a8d6caf18126efe142d2",
+        "bytes": 16020
+      },
+      {
+        "file": "karyo-linux-installer_0.1.0-5_amd64.deb",
+        "sha256": "237ec1c76bbbdbf0aa76871fb68d4865e7d3b8c5df4b0ecb3fa09526be4ecd9b",
+        "bytes": 20944
+      },
+      {
+        "file": "karyo-linux-boot-palette_0.1.0-1_amd64.deb",
+        "sha256": "5045263c3fb6d8785eab5620a10aa94dd71941776b5b8edadfc05897616c294a",
+        "bytes": 17776
+      },
+      {
+        "file": "karyo-linux-release_0.1.0-1_amd64.deb",
+        "sha256": "cac62df2d70497766c7be04bb570181b19d4d2925d9e84707c6f4e584f1dfc5b",
+        "bytes": 13684
+      },
+      {
+        "file": "karyo-preset-everyday_0.1.0-1_amd64.deb",
+        "sha256": "7b2916dcddc0d41e4bd3d3b11c85c00c9f2da9f2342dc1134c3adba6d08d8a02",
+        "bytes": 13424
+      },
+      {
+        "file": "karyo-preset-development_0.1.0-1_amd64.deb",
+        "sha256": "012bb3f6c11f810552c5e60d49b71022c1926ceb80623bad73c6ae210fc9d080",
+        "bytes": 13444
+      },
+      {
+        "file": "karyo-preset-science-data_0.1.0-1_amd64.deb",
+        "sha256": "b9230e9e38b4be07a3fbf3e9a13842021065d1e3048cda5805591d2cca5b4e78",
+        "bytes": 13440
+      },
+      {
+        "file": "karyo-preset-ml-ai_0.1.0-1_amd64.deb",
+        "sha256": "e08910f955575b8c2ca2eb54e82aa0c6d5a99c3f7ff0c710c223b8c6560b1344",
+        "bytes": 13460
+      },
+      {
+        "file": "karyo-preset-bioinformatics_0.1.0-1_amd64.deb",
+        "sha256": "601f0cc29fd0360166b955355873219c11193d513b58e8083b5a276139f857b2",
+        "bytes": 13500
+      },
+      {
+        "file": "karyo-linux-workstation-defaults_0.1.0-2_amd64.deb",
+        "sha256": "6cc2b9aa7e8b9b166c7ac3d4f516ddb491f74e0566f206bbfb1aef366c1ff093",
+        "bytes": 22712
+      },
+      {
+        "file": "docker-ce_5%3a29.10.1-1~debian.13~trixie_amd64.deb",
+        "sha256": "af77252e0f414f3fdb957592d3f39ce94a60307ca37fb728ce2318f9d52d68a5",
+        "bytes": 24963056
+      },
+      {
+        "file": "docker-ce-cli_5%3a29.10.1-1~debian.13~trixie_amd64.deb",
+        "sha256": "fd3f4bfe55bdfc1fc87e51c464590c3186573151decd8311acb83b5dbdfbe47e",
+        "bytes": 8614400
+      },
+      {
+        "file": "containerd.io_2.4.2-4~debian.13~trixie_amd64.deb",
+        "sha256": "a23e96d1dda8900cc46b96d4f41c73222c3a706a6a593e98f6095a916662bf02",
+        "bytes": 23263268
+      },
+      {
+        "file": "docker-buildx-plugin_0.39.1-1~debian.13~trixie_amd64.deb",
+        "sha256": "23ce9f5e567db2c482c4d62d9e3816d6adc27776b1459905ecfef89bbee52008",
+        "bytes": 18003924
+      },
+      {
+        "file": "docker-compose-plugin_5.8.0-1~debian.13~trixie_amd64.deb",
+        "sha256": "6c8608b64841dc00d0da20788ebdfbfe9bbc8fbad744a921781fbdf46af822f2",
+        "bytes": 8572204
+      },
+      {
+        "file": "docker-ce-rootless-extras_5%3a29.10.1-1~debian.13~trixie_amd64.deb",
+        "sha256": "c743f85b9734fb039fda20ea804bae6020d443a2937ccaf57055bee7bf30d00f",
+        "bytes": 10653944
+      },
+      {
+        "file": "example_client-desktop_6.4.0_amd64.deb",
+        "sha256": "41a3b081deb5756a18b7b8083ddf735219bd4434573f2573a932fc2ce58500e2",
+        "bytes": 106454256
+      },
+      {
+        "file": "kubectl_1.37.3-1.1_amd64.deb",
+        "sha256": "1d97113356bf6e19381ada7657bd588ad27d193a3f3084d1e7b77675063656ae",
+        "bytes": 12077604
+      },
+      {
+        "file": "external_provider-ui_0.82.1_linux_amd64.deb",
+        "sha256": "88b36705e8bdd8c297722412ef801519ad9f9b829efd44594d004d35fbe9a937",
+        "bytes": 12077840
+      },
+      {
+        "file": "external_provider_0.82.1_linux_amd64.deb",
+        "sha256": "4adff2bbc1529942e914c181badfc17585c78f0532ccaf6c000f5c9300d9a632",
+        "bytes": 15864072
+      }
+    ]
+  },
+  "scope": "Exact package inputs, native package builds and signed APT empty-status dependency planning only",
+  "open_gates": [
+    "Actual complete-image hygiene and size",
+    "Both firmware/live/installer/installed paths for this new cohort",
+    "Installer installation-progress and finish appearance",
+    "Workstation ordinary rootless payload, desktop network/DNS and logout/reboot",
+    "Deferred independently maintained IDE package",
+    "Release source/notice publication and physical/real-host acceptance"
+  ]
+}

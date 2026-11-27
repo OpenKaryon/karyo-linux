@@ -2,13 +2,13 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 set -eu
 case "$1" in
-    purge|abort-install)
-        owner=$(dpkg-divert --listpackage /etc/os-release)
+    remove|purge|abort-install)
+        owner=$(dpkg-divert --listpackage /usr/lib/os-release)
         if [ "$owner" = karyo-linux-release ]; then
-            # dpkg removes our conffile before purge. Native rename refuses to
-            # overwrite an unexpected remaining file; do not delete it here.
-            dpkg-divert --package karyo-linux-release --divert /etc/os-release.debian-karyo \
-                --rename --remove /etc/os-release
+            # Native dpkg has removed our non-conffile before remove/purge.
+            # Do not delete unexpected objects to make restoration succeed.
+            dpkg-divert --package karyo-linux-release --divert /usr/lib/os-release.debian-karyo \
+                --rename --remove /usr/lib/os-release
         fi
         ;;
 esac

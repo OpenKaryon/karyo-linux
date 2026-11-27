@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "result": {
+    "schema": 1,
+    "status": "passed",
+    "native_signed_apt_install": [
+      "development",
+      "science-data",
+      "ml-ai",
+      "bioinformatics"
+    ],
+    "removed_only": "science-data",
+    "retained_other_presets": [
+      "development",
+      "ml-ai",
+      "bioinformatics"
+    ],
+    "retained_shared_dependencies": true,
+    "native_numpy_sklearn_torch_cpu": true,
+    "kubectl_client": true,
+    "samtools": true,
+    "temporary_user_data_retained": true,
+    "clean_dpkg": true,
+    "scope": "Disposable native Debian package consumer, 768 MiB/one CPU; not a final image or user profile test"
+  },
+  "input": {
+    "scope": "Unchanged signed repository metadata and only the six package payloads needed by the native preset consumer; omitted binary entries are not requested",
+    "signed_manifest_sha256": "3d014c7fc4a9b2aaf2c1f3aedd09021598947213c9a5ed284f0636f35f0ddabe"
+  },
+  "runtime": {
+    "image_id": "sha256:d1c38a4057494dc0174c33edc5582ead9acde3396d6e84037d3718c872439f58",
+    "memory_limit_bytes": 805306368,
+    "cpu_quota_nanocpus": 1000000000,
+    "exit_code": 0,
+    "oom_killed": false
+  },
+  "remaining_inventory": {
+    "karyo-preset-bioinformatics": {
+      "version": "0.1.0-1",
+      "status": "install ok installed"
+    },
+    "karyo-preset-development": {
+      "version": "0.1.0-1",
+      "status": "install ok installed"
+    },
+    "karyo-preset-ml-ai": {
+      "version": "0.1.0-1",
+      "status": "install ok installed"
+    },
+    "kubectl": {
+      "version": "1.37.3-1.1",
+      "status": "install ok installed"
+    },
+    "python3-matplotlib": {
+      "version": "3.10.1+dfsg1-4",
+      "status": "install ok installed"
+    },
+    "python3-numpy": {
+      "version": "1:2.2.4+ds-1",
+      "status": "install ok installed"
+    },
+    "python3-pandas": {
+      "version": "2.2.3+dfsg-9",
+      "status": "install ok installed"
+    },
+    "python3-scipy": {
+      "version": "1.15.3-1",
+      "status": "install ok installed"
+    },
+    "python3-sklearn": {
+      "version": "1.4.2+dfsg-8",
+      "status": "install ok installed"
+    },
+    "python3-torch": {
+      "version": "2.6.0+dfsg-7",
+      "status": "install ok installed"
+    },
+    "samtools": {
+      "version": "1.21-1",
+      "status": "install ok installed"
+    },
+    "karyo-preset-science-data": {
+      "version": null,
+      "status": "absent after ordinary removal; no conffiles remain"
+    }
+  },
+  "logs_sha256": {
+    "update.log": "912ea769ba9622503c66868a9c9d89659f8ef717411602c6ecb10b2ccad347ff",
+    "install-plan.log": "38a2a725f8d798dd07d2785df274c5d0f7bef3e87b1fcef492e7dd15eba86256",
+    "install.log": "92a86329bcd4c09f3d8c2702b2e1a06a01b2db5faab9124a4e67bb9c9348a2a9",
+    "remove-plan.log": "d5cb701099bef61874f36fa3f29819468aeffee5333fb12206844365ee6171ca",
+    "remove.log": "c8bda53c68a68a7b8cbf6bbe0ecb41785336664dab7ee41f4afe3a9498ee02d4",
+    "python.log": "6695de72c8f3f2474f07d51cddeb5b30d30dac5f4cd1b198e538b65bcfc61652",
+    "kubectl.log": "e605573aeaa2c9046a20b4cda8b2e4f344ae8d1cf0a274c1b334ebc461c6f7bf",
+    "samtools.log": "d7b9b921baeecb27304e98075da74d81943081489207fc762bc90d84ea4d89cb"
+  },
+  "limitations": [
+    "Native Debian package consumer acceptance, not the final image or graphical AppCenter flow",
+    "The retained data observation covers a temporary dataset marker, not arbitrary application datasets",
+    "Everyday is covered by signed dependency planning and awaits the new whole-image install acceptance"
+  ]
+}

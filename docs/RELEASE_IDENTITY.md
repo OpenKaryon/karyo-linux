@@ -1,35 +1,42 @@
-# Distribution identity
+# Distribution vendor identity
 
 The [os-release format](https://www.freedesktop.org/software/systemd/man/latest/os-release.html)
-gives Karyo its own NAME, PRETTY_NAME, ID and version,
-with ID_LIKE=debian and VERSION_CODENAME=trixie. Debian still supplies the
-ordinary kernel, base-files package and /usr/lib/os-release. The distro does
-not fork base-files or replace its vendor file, and Debian updates remain
-independent of rebuilding an ISO.
+provides vendor defaults in /usr/lib/os-release, with /etc/os-release taking
+precedence. Revision2 uses that boundary: the package-owned native dpkg diversion
+saves Debian's vendor file and installs Karyo's vendor identity without forking
+base-files. Debian updates replace their diverted vendor file; removing the
+distribution identity package restores that current Debian vendor file.
 
-Debian owns /etc/os-release as a symlink. Before unpacking the distro's regular
-conffile, a package-owned native [dpkg diversion](https://manpages.debian.org/trixie/dpkg/dpkg-divert.1.en.html)
-saves that path separately.
-An unrelated diversion, pre-existing backup, administrator-owned regular file
-or nonstandard identity symlink stops installation before changing the identity.
-Only the ordinary Debian vendor link (or an absent override) is adopted. The distro's /etc/os-release follows ordinary
-dpkg conffile handling, including preserving explicit administrator edits.
+The package never replaces an administrator /etc override or takes an /etc
+diversion from another owner. Vendor files follow normal non-conffile dpkg
+semantics; administrator customization belongs in /etc, with ordinary Debian
+diversion handling where needed for base-files' packaged symlink. An unrelated
+vendor diversion, unexpected vendor layout or pre-existing backup stops setup.
+The unreleased revision1 /etc-diversion candidate is not silently migrated.
 
-Normal removal retains that configuration and diversion. Explicit purge removes
-the distro conffile and asks native dpkg-divert to restore the original Debian
-vendor link. Native rename refuses a remaining conflicting object;
-the script does not delete unknown identity files to make cleanup succeed.
-There is no login-time rewrite, package download, kernel change or service
-restart. Source identity alone does not establish edition/application behavior.
+Actual native live-build testing found why revision1 could not be selected in
+an image: bootstrap_debootstrap creates a LOCAL /etc/os-release diversion to
+os-release.debootstrap and a temporary regular file containing IMAGE_ID/BUILD_ID.
+The earlier container-only receipt remains historical evidence for revision1;
+it did not cover that ordinary native build context.
 
-[Native package lifecycle observations](VALIDATION_RELEASE_IDENTITY.json)
-cover install, a metadata-only version upgrade retaining an administrator
-comment, a real Debian base-files update, normal removal and explicit purge.
-The restored vendor symlink resolves to Debian's updated file. A separate
-container confirms that a pre-existing administrator regular file is refused
-without modifying its bytes or creating a diversion. Both finish with a clean
-dpkg audit, without network access or personal-system changes.
+The optional fresh-image hook acts only after the new vendor package is installed
+and only on that exact native LOCAL view. It copies Karyo's vendor fields while
+retaining the native live/build identifiers, leaving upstream chroot_hacks to
+remove its own diversion. It does not rewrite installed systems. Calamares'
+fresh-target module then replaces only the known copied live view with the
+ordinary vendor symlink; installed vendor data contains no live-only identifiers.
 
-Image selection and fresh-install detection remain open. The existing desktop
-preview predates this component and still identifies its installed root as
-Debian; its successful boot observations remain separate.
+The corrected package/native-bootstrap replay, full fresh image, installer
+progress/finish and installed update observations are required before acceptance.
+No failed image or manually repaired target is a successful fresh build.
+
+
+[Corrected native observations](VALIDATION_VENDOR_IDENTITY.json) capture the
+failed first image and successful revision2 replay. Three disposable Debian
+containers cover the ordinary vendor symlink, an independent administrator
+LOCAL /etc override, and the exact native bootstrap diversion/live fields.
+Own-package upgrade/removal and a real base-files update preserve their separate
+ownership. The fresh live hook and target vendor symlink are exercised, and all
+dpkg audits finish clean. No failed chroot was repaired to claim success; a new
+full build from the corrected cohort remains required.

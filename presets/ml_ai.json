@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "ml_ai",
+  "package": "karyo-preset-ml-ai",
+  "capabilities": [
+    "numerical-python",
+    "notebooks",
+    "classical-ml",
+    "cpu-tensor-runtime"
+  ],
+  "packages": [
+    "python3-venv",
+    "python3-numpy",
+    "python3-scipy",
+    "python3-pandas",
+    "python3-matplotlib",
+    "jupyter-notebook",
+    "python3-sklearn",
+    "python3-torch"
+  ],
+  "behavior": "Native APT metapackage; no account, service, data deletion or automatic autoremove action"
+}

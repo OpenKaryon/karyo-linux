@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "source": {
+    "path": ".."
+  },
+  "package": {
+    "name": "karyo-preset-bioinformatics",
+    "version": "0.1.0-1",
+    "architecture": "amd64",
+    "maintainer": "Karyo Developers <developers@karyo.invalid>",
+    "description": "Karyo Linux bioinformatics capabilities",
+    "section": "metapackages",
+    "depends": [
+      "python3-venv",
+      "python3-numpy",
+      "python3-scipy",
+      "python3-pandas",
+      "python3-matplotlib",
+      "jupyter-notebook",
+      "samtools",
+      "bcftools",
+      "bedtools",
+      "ncbi-blast+",
+      "mafft",
+      "fastqc"
+    ]
+  },
+  "build": {
+    "directory": ".",
+    "component": "preset-bioinformatics"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "bioinformatics",
+  "package": "karyo-preset-bioinformatics",
+  "capabilities": [
+    "numerical-python",
+    "notebooks",
+    "alignment",
+    "sequence-analysis",
+    "quality-control"
+  ],
+  "packages": [
+    "python3-venv",
+    "python3-numpy",
+    "python3-scipy",
+    "python3-pandas",
+    "python3-matplotlib",
+    "jupyter-notebook",
+    "samtools",
+    "bcftools",
+    "bedtools",
+    "ncbi-blast+",
+    "mafft",
+    "fastqc"
+  ],
+  "behavior": "Native APT metapackage; no account, service, data deletion or automatic autoremove action"
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "source": {
+    "path": ".."
+  },
+  "package": {
+    "name": "karyo-preset-science-data",
+    "version": "0.1.0-1",
+    "architecture": "amd64",
+    "maintainer": "Karyo Developers <developers@karyo.invalid>",
+    "description": "Karyo Linux science data capabilities",
+    "section": "metapackages",
+    "depends": [
+      "python3-venv",
+      "python3-numpy",
+      "python3-scipy",
+      "python3-pandas",
+      "python3-matplotlib",
+      "jupyter-notebook"
+    ]
+  },
+  "build": {
+    "directory": ".",
+    "component": "preset-science_data"
+  }
+}

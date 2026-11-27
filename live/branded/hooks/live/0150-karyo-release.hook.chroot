@@ -1,0 +1,24 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+set -eu
+status=$(dpkg-query -W -f='${db:Status-Status}' karyo-linux-release 2>/dev/null || true)
+[ "$status" = installed ] || exit 0
+# bootstrap_debootstrap owns this temporary /etc file until chroot_hacks.
+# Customize only that exact fresh-image view after package configuration; the
+# ordinary identity package never takes another owner's /etc diversion.
+test "$(dpkg-divert --listpackage /etc/os-release)" = LOCAL
+test "$(dpkg-divert --truename /etc/os-release)" = /etc/os-release.debootstrap
+test -f /etc/os-release
+test ! -L /etc/os-release
+test -f /usr/lib/os-release
+grep -Fxq 'ID=karyo' /usr/lib/os-release
+grep -Fxq 'IMAGE_ID=live' /etc/os-release
+build=$(sed -n 's/^BUILD_ID=//p' /etc/os-release)
+printf '%s\n' "$build" | grep -Eq '^[0-9]{8}T[0-9]{6}Z$'
+temporary=$(mktemp /etc/.karyo-live-identity.XXXXXX)
+trap 'rm -f "$temporary"' EXIT HUP INT TERM
+cat /usr/lib/os-release > "$temporary"
+printf 'IMAGE_ID=live\nBUILD_ID=%s\n' "$build" >> "$temporary"
+chmod 0644 "$temporary"
+mv "$temporary" /etc/os-release
+# Upstream chroot_hacks removes its LOCAL diversion with --no-rename later.

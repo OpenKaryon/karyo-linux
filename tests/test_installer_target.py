@@ -13,12 +13,14 @@ module = importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 class InstallerTargetTest(unittest.TestCase):
     def target(self, root):
         for relative in ('etc/systemd/system/lightdm.service.d', 'etc/systemd/system/graphical.target.wants',
-                         'etc/lightdm/lightdm.conf.d', 'usr/libexec'):
+                         'etc/lightdm/lightdm.conf.d', 'usr/libexec', 'usr/lib'):
             (root / relative).mkdir(parents=True, exist_ok=True)
         (root / 'etc/passwd').write_text('root:x:0:0:root:/root:/bin/bash\nowner:x:1000:1000::/home/owner:/bin/bash\n')
         for relative in module.LIVE_FILES:
             (root / relative).write_text('live-only fixture')
         (root / 'etc/resolv.conf').write_text('nameserver 192.0.2.53\n')
+        (root / 'usr/lib/os-release').write_text('NAME=Karyo\nID=karyo\n')
+        (root / 'etc/os-release').write_text('NAME=Karyo\nID=karyo\nIMAGE_ID=live\nBUILD_ID=20261127T010000Z\n')
 
     def test_installed_owner_replaces_only_live_policy_without_starting_services(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -28,6 +30,8 @@ class InstallerTargetTest(unittest.TestCase):
             self.assertTrue(all(not (root / name).exists() for name in module.LIVE_FILES))
             self.assertEqual(preserved.read_text(),'preserve')
             self.assertEqual(os.readlink(root / 'etc/resolv.conf'),'../run/systemd/resolve/stub-resolv.conf')
+            self.assertEqual(os.readlink(root / 'etc/os-release'),'../usr/lib/os-release')
+            self.assertNotIn('IMAGE_ID', (root / 'usr/lib/os-release').read_text())
             self.assertEqual(calls,[['/usr/sbin/karyo-linux-owner','set-owner','owner'],
                                     ['/usr/sbin/update-initramfs','-u','-k','all']])
             self.assertEqual((root/'etc/lightdm/lightdm.conf.d/40-karyo-session.conf').read_text(),
@@ -50,6 +54,24 @@ class InstallerTargetTest(unittest.TestCase):
                 module.configure_target(root,'owner',lambda argv:calls.append(argv))
             self.assertFalse(calls)
             self.assertTrue(all((root / name).exists() for name in module.LIVE_FILES))
+
+    def test_unexpected_identity_is_retained_before_other_target_changes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);self.target(root)
+            path=root/'etc/os-release';path.write_text('NAME=Administrator\nID=custom\n')
+            calls=[]
+            with self.assertRaisesRegex(ValueError,'Unexpected live identity contents'):
+                module.configure_target(root,'owner',lambda argv:calls.append(argv))
+            self.assertFalse(calls)
+            self.assertEqual(path.read_text(),'NAME=Administrator\nID=custom\n')
+            self.assertTrue(all((root / name).exists() for name in module.LIVE_FILES))
+
+    def test_installed_identity_link_is_idempotent(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);self.target(root)
+            module.configure_identity(root)
+            module.configure_identity(root)
+            self.assertEqual(os.readlink(root/'etc/os-release'),'../usr/lib/os-release')
 
 
 class KeyboardDefaultsTest(unittest.TestCase):

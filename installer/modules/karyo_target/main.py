@@ -97,10 +97,32 @@ def configure_keyboard(root):
         if os.path.exists(temporary):os.unlink(temporary)
 
 
+def configure_identity(root):
+    """Drop the known live-only identity view in the fresh installation target."""
+    vendor = target_path(root, 'usr/lib/os-release')
+    if vendor.is_symlink() or not vendor.is_file() or vendor.stat().st_size > 16384:
+        raise ValueError('The target vendor identity is unavailable')
+    text = vendor.read_text()
+    if 'ID=karyo' not in text.splitlines():
+        raise ValueError('The target vendor identity is not Karyo')
+    path = target_path(root, 'etc/os-release')
+    expected = '../usr/lib/os-release'
+    if path.is_symlink() and os.readlink(path) == expected:
+        return
+    if path.is_symlink() or not path.is_file() or path.stat().st_size > 16384:
+        raise ValueError('Unexpected live identity object in the target')
+    original = path.read_text()
+    tail = original[len(text):] if original.startswith(text) else ''
+    if original != text and re.fullmatch(r'IMAGE_ID=live\nBUILD_ID=[0-9]{8}T[0-9]{6}Z\n', tail) is None:
+        raise ValueError('Unexpected live identity contents in the target')
+    path.unlink();path.symlink_to(expected)
+
+
 def configure_target(root, username, call):
     root = Path(root).resolve(strict=True)
     if root == Path('/') or not root.is_dir():raise ValueError('Use the mounted installation target')
     configured_account(root, username)
+    configure_identity(root)
     configure_keyboard(root)
     # The squashfs source has no live account. Never delete arbitrary users or
     # homes to make a target look clean. Unexpected accounts stop installation.

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "source": {
+    "path": ".."
+  },
+  "package": {
+    "name": "karyo-preset-ml-ai",
+    "version": "0.1.0-1",
+    "architecture": "amd64",
+    "maintainer": "Karyo Developers <developers@karyo.invalid>",
+    "description": "Karyo Linux ml ai capabilities",
+    "section": "metapackages",
+    "depends": [
+      "python3-venv",
+      "python3-numpy",
+      "python3-scipy",
+      "python3-pandas",
+      "python3-matplotlib",
+      "jupyter-notebook",
+      "python3-sklearn",
+      "python3-torch"
+    ]
+  },
+  "build": {
+    "directory": ".",
+    "component": "preset-ml_ai"
+  }
+}

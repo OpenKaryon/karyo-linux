@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "science_data",
+  "package": "karyo-preset-science-data",
+  "capabilities": [
+    "numerical-python",
+    "tabular-data",
+    "plotting",
+    "notebooks"
+  ],
+  "packages": [
+    "python3-venv",
+    "python3-numpy",
+    "python3-scipy",
+    "python3-pandas",
+    "python3-matplotlib",
+    "jupyter-notebook"
+  ],
+  "behavior": "Native APT metapackage; no account, service, data deletion or automatic autoremove action"
+}

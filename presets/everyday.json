@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "everyday",
+  "package": "karyo-preset-everyday",
+  "capabilities": [
+    "desktop",
+    "browser",
+    "password-manager",
+    "python"
+  ],
+  "packages": [
+    "karyo-session",
+    "karyo-files",
+    "karyo-terminal",
+    "chromium",
+    "bitwarden",
+    "python3-pip",
+    "python-is-python3"
+  ],
+  "behavior": "Native APT metapackage; no account, service, data deletion or automatic autoremove action"
+}

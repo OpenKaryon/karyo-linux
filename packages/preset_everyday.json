@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "source": {
+    "path": ".."
+  },
+  "package": {
+    "name": "karyo-preset-everyday",
+    "version": "0.1.0-1",
+    "architecture": "amd64",
+    "maintainer": "Karyo Developers <developers@karyo.invalid>",
+    "description": "Karyo Linux everyday capabilities",
+    "section": "metapackages",
+    "depends": [
+      "karyo-session",
+      "karyo-files",
+      "karyo-terminal",
+      "chromium",
+      "bitwarden",
+      "python3-pip",
+      "python-is-python3"
+    ]
+  },
+  "build": {
+    "directory": ".",
+    "component": "preset-everyday"
+  }
+}

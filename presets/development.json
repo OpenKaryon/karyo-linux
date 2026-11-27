@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "development",
+  "package": "karyo-preset-development",
+  "capabilities": [
+    "native-build",
+    "debugger",
+    "python-environments",
+    "kubernetes-cli"
+  ],
+  "packages": [
+    "git",
+    "build-essential",
+    "cmake",
+    "pkg-config",
+    "gdb",
+    "python3-venv",
+    "jq",
+    "kubectl"
+  ],
+  "behavior": "Native APT metapackage; no account, service, data deletion or automatic autoremove action"
+}

@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "scope": "Intermediate Workstation contents, failed cold boot and separately installed-disk upgrade observations; not final release acceptance",
+  "image": {
+    "file": "karyo-linux-workstation-0.1.0-dev.20261127.1-amd64.iso",
+    "bytes": 2627606528,
+    "sha256": "b631efd384567835ddb37c2a0fb94217c99081be49d9869405fe58dd04d42ac4"
+  },
+  "contents": {
+    "status": "passed",
+    "installed_package_architecture_identities": 1207,
+    "source_mapping": {
+      "status": "complete mapping",
+      "installed_binaries": 1207,
+      "debian_source_identities": 683,
+      "unresolved": [],
+      "image_manifest_sha256": "eb5d254e0a498169d3276248dbeb75998b88f0e42503fa06ea58bc0e1b0fecec",
+      "source_index_sha256": "a45fdcea0d1218eec7430aaac74f1e2630183a0eed72b27eb1180ab1c9aecead",
+      "companion_manifest_sha256": "4fb8c731f3915c9d61ba172d001c3f6750b0db8eaa77bcf9917e80acf7d2ea38"
+    }
+  },
+  "authenticated_source_collection": {
+    "verified_archive_files": 2181,
+    "verified_archive_bytes": 5094033749,
+    "scope": "Union of both intermediate edition maps; final combined publication remains open"
+  },
+  "cold_live_uefi": {
+    "network": "No NIC",
+    "status": "failed",
+    "observed": "Returned to text login because the live preparation unit failed its display-manager dependency",
+    "diagnosis": "The ten-second activation client stopped waiting while its fixed networking service was still starting; the service subsequently completed",
+    "source_fix": "DE 94784cf54891ba3abe7dfa320fadfb7e6b68b892",
+    "read_only_delayed_unit_fixture": "passed; two own12-second units, production files unchanged",
+    "rebuilt_image_graphical_acceptance": "pending"
+  },
+  "separate_installed_upgrade": {
+    "origin": "Earlier genuine signed Workstation package cohort on an actual offline Calamares target; not a successful boot claim for the image above",
+    "signed_archive_verified": true,
+    "native_apt_no_removals": true,
+    "installed_package_architecture_identities": 1207,
+    "both_account_rows_profiles_user_notes_admin_conffile_preserved": true,
+    "new_boot_id_after_normal_reboot": true,
+    "ordinary_home_login_work_switch_and_terminal": "observed",
+    "profile_host_active": true,
+    "kernel": "6.12.118+deb13-amd64",
+    "distinct_home_work_network_namespaces": true,
+    "ordinary_dns_lookup_passed_in_both": true,
+    "active_vpn_payloads_and_physical_carrier_switch": "not established by this observation"
+  },
+  "local_observation_receipt_sha256": {
+    "wkold28-upgrade7-result.json": "334f6a1c363e6c9adde07eaeb7c5750ddaf9d6751e50ce0034af88fc2056b0d8",
+    "wkold28-upgrade7-postboot-result.json": "cf5d0e23bdbeb0e6229a53fddb3a5b96088181c50a4594b65ba4886976907aeb",
+    "wkold28-network-baseline-result.json": "fc6acc3423a7391f2a7c429a1341f16ba4fc33fdcb072abd770764800576af26",
+    "work6-runtime-candidate-result.json": "500f62e0d9956a1211f28c3b3ca04d07906c4f44d7c59a55b944aa602f3cebc9"
+  },
+  "open_gates": [
+    "Rebuilt corrected Workstation cold live and offline install in BIOS and UEFI",
+    "Final installed Home/Work external VPN, authentication, reconnect and carrier-transition scenarios",
+    "Final source/notices/checksum/signature publication",
+    "Deferred IDE package and separately tracked physical, Windows-host and Secure Boot acceptance"
+  ]
+}

@@ -62,3 +62,23 @@ companion selects installer version 0.1.0-7 and does not pretend its source is t
 same as the intermediate 0.1.0-6 input. This metadata check neither mirrors every
 Debian source archive nor accepts the final edition image or vendor runtime.
 Both final installed sets still require their own source and notice matching.
+
+
+## Later complete intermediate edition maps
+
+Standard and Workstation image6 each have complete exact source mappings:
+1,167/1,207 installed package-architecture identities and 666/683 Debian source
+identities respectively. Their union requires 2,181 original Debian source
+archive files totaling5,094,033,749 bytes, all captured and SHA256-checked against
+the authenticated Sources records. Source, Built-Using and Static-Built-Using
+bindings are included; the earlier unresolved installer snapshot is not treated
+as the new selected installer source.
+
+The next profiles cohort updates nine own binary/source bindings while retaining
+the other own packages, compositor patches and compatibility engines. Its draft
+companion includes fourteen own source archives, twelve upstream source/view
+inputs and1,483 original source notice files. These counts describe that staged
+companion; the final ISO maps still select their exact required files and must
+detect any changed Debian versions. Final source/notices/checksum/signature
+publication remains open. Capturing an external publisher's exact public source
+does not claim a bit-for-bit reproduction of its vendor binary.

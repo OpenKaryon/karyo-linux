@@ -65,13 +65,14 @@
     "v7_welcome_and_cancel": "observed opaque Karyo surfaces",
     "v7_window_and_taskbar": "generic vendor icon observed",
     "default_qt_window_icon_argument": "did not change association; not adopted",
-    "v8_menu_window_taskbar": "not-yet-observed",
-    "v8_progress_and_finish": "not-yet-observed"
+    "v8_menu_window_taskbar": "observed on unchanged Standard image6",
+    "v8_progress_and_finish": "observed during genuine offline UEFI installation on unchanged Standard image6"
   },
   "limits": [
     "No Calamares or DE matcher executable changed",
     "Native dpkg unpack lifecycle does not establish dependency configuration; the separate native APT observation supplies that narrower result",
     "No source-image filesystem was modified by the live APT update",
     "Fresh final-image BIOS/UEFI, installation and reboot remain separate gates"
-  ]
+  ],
+  "image6_followup": "VALIDATION_STANDARD_IMAGE6.json"
 }

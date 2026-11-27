@@ -76,3 +76,28 @@ exists.
 The release report must separately identify any remaining physical hardware,
 Windows-host integration, firmware and update limits. VM results do not qualify
 a laptop camera, wireless device, suspend cycle or hybrid GPU.
+
+
+## Observed manual free-space case
+
+The image6 Standard installer completed a manual offline installation in free
+space beside a separate existing Debian system on an own UEFI QA disk.
+The existing 124MiB FAT16 EFI partition did not meet the installer's current
+300MiB/FAT32 requirement; a new512MiB FAT32 EFI partition and a new ext4 root
+were created in free space instead. No existing root was resized or formatted.
+The original three partition identities/geometries and eight critical files,
+including original EFI loaders, matched their pre-installation records.
+
+Both installed kernels booted from their own roots without the source ISO.
+Karyo's package/account/defaults baseline passed through ordinary console login,
+but its first graphical login returned to the greeter and is not accepted.
+The original Debian boot, retained SSH identity, account and file hashes passed,
+followed by normal shutdown. These are separate observations, not a successful
+graphical dual-boot release claim.
+
+The installer did not add a neighboring Debian menu entry to Karyo GRUB in this
+case. Original-OS boot was selected explicitly through a one-time QA firmware
+entry pointing to its verified old EFI loader; Karyo remained first in the
+normal firmware order. Automatic neighbor detection, resizing, Windows dual
+boot and Secure Boot therefore remain separate gates. See
+`VALIDATION_MANUAL_ALONGSIDE_IMAGE6.json` for the precise boundaries.

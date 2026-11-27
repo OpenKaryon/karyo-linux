@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "scope": "Standard image6 exact contents, cold live BIOS/UEFI boots and genuine offline installations; not final edition release acceptance",
+  "image": {
+    "file": "karyo-linux-0.1.0-dev.20261127.1-amd64.iso",
+    "bytes": 2096330752,
+    "sha256": "796afb1d7af580986bfb4db887f896fbb4f8d97185c5543913d311eff08277ef",
+    "builder_revision": "89773fc35c8981d20ef78b8e571c78f4e5e51925",
+    "configuration_revision": "305ed719c66fad3f690f3238b4b5fe9bbf3340c8"
+  },
+  "contents": {
+    "installed_package_count": 1167,
+    "stock_kernel": [
+      "linux-image-6.12.118+deb13-amd64"
+    ],
+    "excluded_browser_and_desktop_packages_absent": true,
+    "requested_packages_present": true,
+    "pinned_versions_match": true,
+    "build_only_exact_version_preferences_absent": true,
+    "build_account_absent": true,
+    "root_password_locked": true,
+    "private_signing_state_absent": true,
+    "ordinary_apt_caches_and_indexes_empty": true,
+    "build_logs_empty": true,
+    "machine_id_uninitialized": true,
+    "complete_signed_media_archive_preserved": true,
+    "included_archive_signature": "verified"
+  },
+  "debian_sources": {
+    "mapping_status": "complete mapping",
+    "installed_binaries": 1167,
+    "source_identities": 666,
+    "unresolved": [],
+    "mapping_sha256": "00adb3eb746d2e2008e568fb977156f839b92c130bcb20bb33e3dc37620f65fa",
+    "verified_archive_files": 2128,
+    "verified_archive_bytes": 5032879331,
+    "collection_scope": "Original files authenticated by captured signed Debian Sources metadata; final combined source publication and detached signatures remain open"
+  },
+  "actual_live_boots": {
+    "firmware": [
+      "BIOS",
+      "UEFI"
+    ],
+    "network": "No NIC",
+    "guest": "Own clean QEMU TCG, two CPUs,3072MiB, fresh24GiB empty disk",
+    "outcome": "Home observed without live package edits, RAM unit patches or controller restart",
+    "sampled_prepassword_frames": {
+      "bios": 3067,
+      "uefi": 4169
+    },
+    "scope": "Sampled framebuffer observations; not a physical zero-flicker or SecureBoot claim"
+  },
+  "installer": {
+    "version": "0.1.0-8",
+    "package_sha256": "e5f15df614fabfb461d7d7ddba75a10841d9ad6e89a9579cf171962860f0b2cd",
+    "menu_window_taskbar": "Product mark observed on all three surfaces",
+    "appearance": "Opaque warm cream and terracotta wizard, proportionate artwork, native controls, progress and finish observed",
+    "uefi_offline_install": "Completed on own empty GPT target,512MiBFAT32ESP+ext4, native bootloader succeeded, all target mounts removed",
+    "installed_boot": "Source ISO removed and no NIC; native EFI disk boot, ordinary password login and Home observed",
+    "native_installed_baseline": "Passed package versions, account/sudo, resolver, keyboard, theme and live-payload removal",
+    "bios_offline_install": "Completed on own empty MSDOS/MBR ext4 target, native bootloader succeeded, all target mounts removed",
+    "bios_installed_boot": "No source ISO or NIC; ordinary password login, Home and terminal observed"
+  },
+  "capture_sha256": {
+    "menu": "7df084731d52acfbc0458584ba98f385f4c1056198614403dcfb32de8cbed7f3",
+    "welcome": "ec22dc9ed2c7cca01dfcaf3acb71515d61d6753cf93a55df5e727c9f764bfd9f",
+    "partition_proposal": "d41b3b682b1aad3e032ad920b5e55c2072aaee8f335faf70ecb30443e7d4c7bf",
+    "progress": "27ecc8a3742f0dc42ca69df176c3479935b5f3c3da334969e36275f1de7e6a33",
+    "finish": "bbe167a4c749b65be6396d199e8359c562562025bdce7c839fc600c227d6f0c9",
+    "bios_live_home": "4aef2ca3ab3b941100577c0a98510fd91a72950d0f52aab8109af8d82f0ba96e",
+    "uefi_live_home": "4b463fae63b693bee3f55d202c84fe646c7008a8a37c7a35da95b2896af3f495",
+    "uefi_installed_home": "52d93473b64e9a02f511ea37cdf7d3857d272ca347bcc6486179bae495125176",
+    "bios_finish": "0596214cdb25465c665a91a7e421f4ed13f1722df493814a7067f0c4736be911",
+    "bios_installed_terminal": "8d09f8fbb5d3f055178450dacb64cb167efa5d435b8abd382aa271cea86880fb"
+  },
+  "open_gates": [
+    "Standard final-cohort installed UEFI reboot and complete update matrix",
+    "Complete Workstation cold/install/roles/VPN/DNS and populated update matrix",
+    "Manual partition and alongside preservation",
+    "Final combined sources/notices/manifests/checksums/signatures and release publication",
+    "Physical hardware, real Windows-host interaction and SecureBoot",
+    "Next image cohort must carry the separately verified cold-switch client wait fix"
+  ],
+  "inspection_note": "Original tmpfs extraction hit its memory cap; retained failure. Complete inspection then passed using disk-backed temporary storage at the same1536MiB cap.",
+  "installed_baseline": {
+    "kernel": "6.12.118+deb13-amd64",
+    "installed_package_architecture_identities": 1167,
+    "requested_packages_and_exact_versions_present": true,
+    "ordinary_account_and_sudo": true,
+    "ordinary_account_count": 1,
+    "no_live_user_or_live_overrides": true,
+    "root_password_locked": true,
+    "release_id_karyo_like_debian": true,
+    "installed_resolver_stub": true,
+    "keyboard_us_ru_alt_shift": true,
+    "profile_host_active": true,
+    "python3_alias": "Python 3.13.5",
+    "plymouth_theme": "karyo-light-terracotta",
+    "root_used_bytes": 5341339648,
+    "shutdown": "Normal ACPI powerdown, own QEMU exited zero",
+    "scope": "Actual installed Standard UEFI baseline, no source ISO or NIC; no physical performance or application-flow claim"
+  },
+  "bios_installed_baseline": {
+    "kernel": "6.12.118+deb13-amd64",
+    "installed_package_architecture_identities": 1167,
+    "requested_packages_and_exact_versions_present": true,
+    "ordinary_account_and_sudo": true,
+    "ordinary_account_count": 1,
+    "no_live_user_or_live_overrides": true,
+    "root_password_locked": true,
+    "release_id_karyo_like_debian": true,
+    "installed_resolver_stub": true,
+    "keyboard_us_ru_alt_shift": true,
+    "profile_host_active": true,
+    "python3_alias": "Python 3.13.5",
+    "plymouth_theme": "karyo-light-terracotta",
+    "normal_reboot_different_boot_identity": true,
+    "ordinary_postboot_home_and_terminal": true,
+    "profile_host_active_after_reboot": true,
+    "shutdown": "Normal ACPI powerdown, own QEMU exited zero",
+    "scope": "Own actual installed BIOS disk; no source ISO or NIC"
+  }
+}

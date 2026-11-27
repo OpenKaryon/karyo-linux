@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "scope": "Actual manual free-space alongside installation and both native OS boots on an own disposable UEFI disk; graphical Karyo login remains open",
+  "source_iso_sha256": "796afb1d7af580986bfb4db887f896fbb4f8d97185c5543913d311eff08277ef",
+  "installer_version": "0.1.0-8",
+  "layout": {
+    "original_os": "Debian13",
+    "original_partitions": 3,
+    "original_small_esp": "124MiB FAT16; not reused because installer requires FAT32 and at least300MiB",
+    "new_esp": "512MiB FAT32 in original free space",
+    "new_root": "ext4 in remaining original free space",
+    "old_root_resize": "not performed"
+  },
+  "installation": {
+    "native_bootloader_and_target_unmount": true,
+    "original_partition_geometry_types_guids_preserved": 3,
+    "original_files_and_efi_hashes_preserved": 8,
+    "new_root_and_esp_fstab_match": true,
+    "normal_calamares_completion": true
+  },
+  "karyo_disk_boot": {
+    "source_iso": "removed",
+    "network": "no NIC",
+    "root": "/dev/vda3",
+    "kernel": "6.12.118+deb13-amd64",
+    "installed_packages_and_exact_versions": "passed1167 identities",
+    "ordinary_account_sudo_resolver_keyboard_and_live_payload_removal": "passed",
+    "first_graphical_login": "returned to greeter with main-network preparation failure; not accepted",
+    "diagnostic_tty_login": "ordinary retained password; baseline reads only"
+  },
+  "original_debian_boot": {
+    "root": "/dev/vda1",
+    "esp": "/dev/vda15",
+    "actual_original_ssh_identity": "matched retained pre-installation pin",
+    "original_account_and_critical_files": "operational and hash-matched",
+    "no_karyo_packages_on_original_os": true,
+    "normal_shutdown_exit": 0,
+    "firmware_selection": "Explicit own QA create-only EFI entry and one-time BootNext; normal Karyo-first order preserved",
+    "new_nic_firmware_options": "OVMF appended PXE/HTTP boot options; original order prefix retained"
+  },
+  "automatic_neighbor_grub_entry": false,
+  "unqualified_cases": [
+    "Automatic neighbor detection",
+    "Existing root resize",
+    "Windows dual boot",
+    "Encryption",
+    "Secure Boot",
+    "Physical hardware",
+    "Accepted final-cohort graphical alongside login"
+  ],
+  "local_observation_receipt_sha256": {
+    "along6-install-uefi-result.json": "72d546a89cab1eb3a127c8369a987c57816a6fa920fc06c8f6807b5a1fb4426b",
+    "along6-preservation-v2-result.json": "2b79076e085c53518771864e40cb902a0ff5e3278b2e1cccad76ff9f548ace3a",
+    "along6disk-uefi-baseline-result.json": "c8630c279c40cfd11adb2f9690b8724fe5cc07b573548e1e096efbd1617abe77",
+    "along6-original-debian-result.json": "be49da0ddd55d9799ccb541f9e21c116f60a74a4bfcc69ef37df21ade385c456"
+  }
+}

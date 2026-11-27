@@ -183,3 +183,22 @@ entry, not a conffile or a systemd unit. See the
 [Debian diversion guidance](https://www.debian.org/doc/debian-policy/ap-pkg-diversions.html).
 Native package lifecycle and actual v8 menu/window/progress/finish observations
 remain required; metadata alone does not close those gates.
+
+## Observed revision8 source image
+
+The unchanged Standard image6 now cold-boots to Home on BIOS and UEFI without a
+network interface. The ordinary menu entry, window title and taskbar all display
+the product mark. The opaque warm wizard, branded progress page and finish page
+were observed during a genuine offline UEFI/GPT installation. Native bootloader
+completion and unmounted target partitions were checked before normal shutdown.
+The disk subsequently booted without the source ISO and reached Home through an
+ordinary password login.
+
+[The scoped record](VALIDATION_STANDARD_IMAGE6.json) identifies the exact image
+and captures. Independent installed package/defaults, account/sudo and live
+payload removal checks passed, followed by normal shutdown. The same unchanged
+image also completed an offline BIOS/MBR installation and disk-only login. Its
+installed baseline passed, followed by a normal reboot, a different boot identity,
+ordinary Home/terminal login and successful ACPI shutdown. Complete final-cohort
+Workstation/update matrices and physical display checks remain separate. Earlier
+records retain their original versions and narrower observations.

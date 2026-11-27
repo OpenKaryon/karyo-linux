@@ -50,6 +50,10 @@ Home and terminal, pass their native postboot checks and shut down through ACPI
 with exit zero. The original checks and their corrected read-only observers are
 retained separately; an observer failure is not relabelled as a successful unit.
 
-This records an installed Standard-base update path. The complete Workstation
-update with populated Work/Lab, final fresh image acceptance, installation
-alongside another OS and physical/Secure Boot cases remain separate gates.
+This records an installed Standard-base update path. The separate
+Workstation observation in VALIDATION_WORKSTATION_UPGRADE.md extends preservation
+and postboot checks to real Home/Work accounts, ordinary application launch and
+DNS in distinct namespaces. It does not establish Lab protection or
+active VPN lifecycle on a final clean Workstation image. Final image acceptance,
+the explicitly limited manual-alongside case and physical/Secure Boot checks
+retain their own reports and open gates.

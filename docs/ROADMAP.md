@@ -13,36 +13,47 @@
 
 Current observed state:
 
-- P0: licensed foundation and sanitized ownership inventory exist; full external
-  edition input versions and redistribution decisions remain unresolved.
-- P1: Builder's native archive/signing mechanism passed genuine signed APT
-  install, conffile-preserving upgrade and purge. Final edition dependency
-  closure, release key and publication are still separate work.
-- P2: genuine hybrid preview ISOs were built and their package, signature and
-  firmware-menu evidence recorded. The installer preview reached Home on clean
-  BIOS/no-NIC and UEFI boots.
-- P3: the unchanged desktop preview containing installer v4 completed fresh
-  offline erase-disk installation on BIOS/MBR and UEFI/GPT, with normal unmount
-  and native GRUB. Both disks booted without ISO or NIC through password login
-  to Home and terminal. Initial-account, sudo, keyboard, resolver, native APT
-  planning and absence of live overrides passed. This closes those preview
-  gates, not manual partition/alongside/encryption or final-edition acceptance.
-- P4: normal Chromium close/relaunch restored tabs. Native GRUB renderers,
-  Plymouth parsing/palette/follower lifecycle and installed BIOS and UEFI package
-  upgrades/handoffs have scoped evidence. The v5 installer appearance was observed
-  separately from the source image. Full transitions, selected owner palette,
-  final-image hygiene/defaults and physical display gates remain open.
-- P6: saved genuine Standard-base BIOS/MBR and UEFI/GPT installations completed
-  signed current-cohort APT upgrade, normal reboot to Home/terminal, independent
-  account/desktop/data/conffile preservation checks and normal shutdown. See
-  INSTALLED_UPDATES.md. The complete Workstation update remains separate.
-- P5/P7: complete editions and the release matrix are not accepted. A draft
-  input or source test does not close these gates.
+- P0/P1: the licensed public foundation, explicit original external inputs and
+  signed APT stages exist. Exact-input install/upgrade/purge and both edition
+  dependency plans have native evidence. Public release-key/channel publication
+  is separate from the temporary QA signing identity.
+- P2/P3: Standard image6 built, passed package/signature/source inspection and
+  reached Home on actual no-NIC BIOS and UEFI live boots. Installer8 completed
+  genuine offline BIOS/MBR and UEFI/GPT erase-disk installations. Both installed
+  disks reached ordinary password login, Home and terminal without ISO or NIC;
+  installed account/defaults/live-payload checks passed. BIOS normal reboot and
+  shutdown have separate evidence. See VALIDATION_STANDARD_IMAGE6.json.
+- P3 manual case: installation into free space beside an existing Debian root
+  completed with a new ESP/root and retained all original partition identities
+  and selected critical file hashes. Both OS kernels booted from their own roots;
+  original Debian login and shutdown passed. Karyo's first graphical login
+  failed, and automatic neighboring GRUB detection was absent. This is a bounded
+  preservation/manual-layout observation, not accepted graphical dual boot.
+  See VALIDATION_MANUAL_ALONGSIDE_IMAGE6.json.
+- P4: opaque installer8 identity/appearance and real progress/finish were
+  observed in Standard6. Browser restoration, finite boot palettes and the
+  installed palette follower/handoff have scoped component evidence. Final
+  image transitions and physical display behavior remain separate.
+- P5: Workstation image6 built and passed contents/source inspection, but its
+  actual offline cold UEFI live entry failed during runtime activation. The DE
+  separates bounded systemd startup waiting from short network commands; a
+  corrected whole-image cold graphical run is still required. Forge remains
+  explicitly deferred pending its separately maintained Linux package.
+- P6: signed Standard-base updates preserved account/profile/data/conffile state
+  across normal reboot on both firmware modes. A separate actual Workstation
+  installation also completed signed APT upgrade and normal reboot, retained
+  both accounts and data, and showed Home/Work menus and terminal operation.
+  Both real sessions resolved a public hostname from distinct namespaces.
+  Active VPN/authentication/carrier-transition behavior on the final installed
+  Workstation is not established by that baseline.
+- P7: final corrected editions, complete firmware/install/update matrix and
+  source/notices/checksum/signature publication remain open. Both intermediate
+  installed-set source maps are complete and their exact original Debian source
+  archives are cached and hash-checked; preparation is not release publication.
 
-See LIVE_PREVIEW.md, INSTALLER_PREVIEW.md and
-VALIDATION_FRESH_DESKTOP_INSTALL.json for exact inputs and observed boundaries.
-No boot-menu, container or fixture result substitutes for installing and booting
-the resulting ISO.
+See the exact validation receipts and INSTALLATION.md for observed boundaries.
+No boot-menu, container, source test or older successful installation substitutes
+for testing the newly selected ISO.
 
 Real Windows-host clipboard/DnD/display events, Secure Boot and physical laptop
 devices are explicit gates. Do not infer them from headless or ordinary OVMF

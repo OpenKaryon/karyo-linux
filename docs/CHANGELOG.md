@@ -4,6 +4,19 @@ These notes describe the current implementation, not an accepted release. The
 final Standard/Workstation image matrix remains open. Consult the eventual QA
 report and resolved-input manifests for the exact delivered versions and scope.
 
+## Latest scoped source-image checks
+
+- Standard image6 is below 2GiB, with 1167 installed package/architecture
+  identities and complete mapping to 666 exact Debian source identities. Its
+  signed offline archive, empty ordinary APT caches/indexes and selected boot
+  assets passed independent inspection.
+- Observe unchanged BIOS/UEFI no-NIC cold boots and genuine offline installs
+  with revision 8 installer branding, native bootloader and ordinary disk login.
+  The BIOS disk also passes its installed baseline, normal reboot, postboot Home
+  login and ACPI shutdown without source ISO or network.
+- Advance the next profile cohort for the cold-switch client lifetime fix;
+  image6 itself retains its recorded input versions.
+
 ## Debian distribution foundation
 
 - Add separate Standard and Workstation image recipes on Debian 13/trixie amd64,
@@ -14,7 +27,9 @@ report and resolved-input manifests for the exact delivered versions and scope.
   record resolved image inputs and package/architecture identities.
 - Preserve administrator and owner choices during observed package updates.
   Genuine Standard-base BIOS/UEFI upgrade, reboot and data-preservation checks
-  have scoped evidence; final Workstation upgrade acceptance remains separate.
+  have scoped evidence. A separate installed Workstation upgrade also preserves
+  Home/Work state across reboot; final clean-image and active VPN lifecycle
+  acceptance remain separate.
 
 ## Desktop and applications
 
@@ -38,8 +53,9 @@ report and resolved-input manifests for the exact delivered versions and scope.
   keyboard defaults, installed resolver setup and initramfs integration.
 - Restore opaque warm installer surfaces, product artwork and the Karyo Qt
   style. Revision8 binds the branded desktop entry to the upstream application
-  identity through a reversible package-owned dpkg diversion. Full visual
-  confirmation, including progress and completion, remains open.
+  identity through a reversible package-owned dpkg diversion. Standard image6
+  shows the actual menu/window/taskbar mark and opaque welcome, progress and
+  completion pages; later image and physical-display checks remain separate.
 - Add Karyo GRUB/Plymouth artwork, finite palette resources and an installed
   owner-theme follower. Native component tests do not substitute for observing
   complete final-image startup and shutdown transitions.
@@ -51,7 +67,9 @@ report and resolved-input manifests for the exact delivered versions and scope.
 Earlier previews and individual package/native fixtures have actual evidence.
 Their results do not establish acceptance of a newly assembled whole image.
 Both final editions still require their own BIOS/UEFI live, offline install,
-disk-only boot and normal update/reboot/shutdown matrix. Manual/alongside
-partitioning, Workstation populated upgrade and remaining visual checks stay
-open. Physical hardware, real Windows-host integration and Secure Boot have
+disk-only boot and normal update/reboot/shutdown matrix. Manual free-space
+alongside preservation and original Debian boot have scoped evidence, but the
+first Karyo graphical entry failed and automatic neighbor GRUB detection was
+absent. The installed Workstation Home/Work upgrade baseline is separate from
+final-image application and active VPN acceptance. Physical hardware, real Windows-host integration and Secure Boot have
 separate gates; ordinary headless VM results do not qualify them.

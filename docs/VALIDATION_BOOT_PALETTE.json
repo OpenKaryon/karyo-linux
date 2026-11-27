@@ -54,5 +54,46 @@
     "file": "karyo-linux-boot-palette_0.1.0-1_amd64.deb",
     "sha256": "5045263c3fb6d8785eab5620a10aa94dd71941776b5b8edadfc05897616c294a",
     "bytes": 17776
+  },
+  "installed_owner_follow_up": {
+    "scope": "Actual unchanged Standard image8 BIOS installation, ordinary Home Settings UI and naturally scheduled timer invocations; no manual synchronization or package changes",
+    "source_iso_sha256": "5d06dfbf3034f87cf08b596b9dfc37ed1c58833535ee9bca542bffd690cb940e",
+    "ordinary_gui_theme": "dark",
+    "ordinary_gui_accent": "moss",
+    "automatic_invocations": [
+      {
+        "selection": "karyo-dark-terracotta",
+        "reason": "intermediate choice before accent change",
+        "result": "success",
+        "memory_peak_mib": 512
+      },
+      {
+        "selection": "karyo-dark-moss",
+        "reason": "final owner choice",
+        "result": "success",
+        "memory_peak_mib": 501.9
+      }
+    ],
+    "final_state": {
+      "phase": "complete",
+      "desired": "karyo-dark-moss",
+      "attempts": 0,
+      "initramfs": "confirmed"
+    },
+    "independent_native_verification": {
+      "chooser": "karyo-dark-moss",
+      "kernel": "6.12.118+deb13-amd64",
+      "initrd_sha256": "cbed1c8c7d3dfd44e50fd7ed233050506d1c3ab6856c44d2729de7825078082f",
+      "lsinitramfs_contained": [
+        "karyo-dark-moss.plymouth",
+        "karyo.script",
+        "mark.png",
+        "progress_fill.png",
+        "progress_track.png",
+        "wordmark.png"
+      ]
+    },
+    "selected_reboot_acceptance": false,
+    "limit": "A single subsequent ordinary reboot could not be qualified: the QEMU observer timed out, then the emulator stopped responding and required a forced QA stop. The guest boot outcome and shutdown appearance remain unproven; this does not establish an OS or theme failure."
   }
 }

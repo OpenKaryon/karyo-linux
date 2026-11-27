@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "scope": "Local QA artifact preparation and source correspondence; no production channel publication",
+  "version": "0.1.0-dev.20261127.3",
+  "images": [
+    {
+      "edition": "standard",
+      "file": "karyo-linux-0.1.0-dev.20261127.3-amd64.iso",
+      "bytes": 2096326656,
+      "sha256": "5d06dfbf3034f87cf08b596b9dfc37ed1c58833535ee9bca542bffd690cb940e",
+      "installed_binaries": 1167,
+      "source_mapping_sha256": "08bce6ec1fe5993912c1d276331119cc8409c44c71f33a91204c9501a0999233"
+    },
+    {
+      "edition": "workstation",
+      "file": "karyo-linux-workstation-0.1.0-dev.20261127.3-amd64.iso",
+      "bytes": 2627606528,
+      "sha256": "c3a7491052b9c489f2c1b65ee51153445fa55e31421041f8cfdb6ec785bd21e2",
+      "installed_binaries": 1207,
+      "source_mapping_sha256": "28768e56d33b73491a7347f321809d6ef631e83c47610aed97e59006420cd54e"
+    }
+  ],
+  "source_archive": {
+    "file": "karyo-linux-0.1.0-dev.20261127.3-sources.tar.zst",
+    "bytes": 5327030202,
+    "sha256": "a1c2f16a3b9863d64f7e41504c735157706bde363ea94a3a57f7738de444371f",
+    "source_files": 3751,
+    "source_bytes": 5488659788,
+    "archive_entries": 3754
+  },
+  "verification": {
+    "all_source_input_hashes_checked_while_packing": true,
+    "decompressed_file_hashes_checked": 3753,
+    "unsafe_archive_entries": 0,
+    "source_built_using_static_built_using_bindings": "included",
+    "original_signed_debian_source_metadata_and_keyring": "included",
+    "original_licenses_and_notices": "included without replacing their upstream terms"
+  },
+  "qa_signing": {
+    "fingerprint": "46501CCF60FE4A99DD5080A68BB95B601EB19146",
+    "checksum_sha256": "fe5f385838a72238ba88a1298b139042c84daa1bd57d2fd557b81d1951c4ae24",
+    "detached_signature_verified": true,
+    "private_key_exported": false
+  },
+  "limits": [
+    "QA key, not production release trust.",
+    "Original external binary source-view/reproducibility limits remain.",
+    "No private repository inputs, credentials, raw VPN reports or account state are included.",
+    "Archive availability does not close firmware/install/hardware acceptance gates."
+  ]
+}

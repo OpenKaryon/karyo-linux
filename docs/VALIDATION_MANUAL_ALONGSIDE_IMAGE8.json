@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "scope": "Current Standard image8 manual replacement of prior QA Karyo root beside preserved Debian on a separate full QA disk copy; not a resize, Windows or SecureBoot test",
+  "source_iso_sha256": "5d06dfbf3034f87cf08b596b9dfc37ed1c58833535ee9bca542bffd690cb940e",
+  "firmware": "uefi",
+  "fresh_disposable_firmware_used": true,
+  "old_firmware_order_preservation_claimed": false,
+  "offline_manual_install": true,
+  "only_prior_Karyo_root_formatted": true,
+  "prior_Karyo_ESP_reused_without_format": true,
+  "original_partition_geometry_types_and_guids_preserved": 3,
+  "original_critical_and_EFI_file_hashes_preserved": 8,
+  "native_bootloader_and_unmount": true,
+  "Karyo_ISO_free_no_NIC_first_password_Home_and_terminal": true,
+  "Karyo_installed_baseline_identities": 1167,
+  "preserved_Debian_actual_boot": true,
+  "preserved_Debian_original_root_ESP_SSH_identity_and_account": true,
+  "no_Karyo_packages_added_to_Debian": true,
+  "explicit_one_time_original_EFI_selection": true,
+  "automatic_neighbor_GRUB_detection": "not accepted; no neighboring entry observed",
+  "normal_original_OS_shutdown_requested": true,
+  "capture_sha256": {
+    "manual_summary": "76557b5a20861b695c270ef3103f46d2037c45a9f400e99964fac3aee4794a17",
+    "finish": "05092eba1cf175861c79b802ed99cca56059763822cbc466acc3d84830efe91e",
+    "Karyo_Home": "48e8aab719c7cb37e3d9e9d4f9c7438871204378be814ed2dc24feeaa3b11823",
+    "Karyo_terminal": "a81ba523347cb4b358cb8ee1fa4d444335cd987146d75e6592b89a18ce6bc0e1"
+  },
+  "remaining": [
+    "Manual resizing and existing-root preservation beyond the selected unchanged files",
+    "Windows dual boot and physical disk firmware behavior",
+    "Secure Boot and firmware boot-menu UX"
+  ]
+}

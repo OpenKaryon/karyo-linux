@@ -4,6 +4,22 @@ These notes describe the current implementation, not an accepted release. The
 final Standard/Workstation image matrix remains open. Consult the eventual QA
 report and resolved-input manifests for the exact delivered versions and scope.
 
+## Current image8 QA checkpoint
+
+- Build Standard and Workstation0.1.0-dev.20261127.3 from captured public inputs;
+  inspect1167/1207 package identities and complete666/683 Debian source mappings.
+- Pass Standard BIOS/UEFI offline install, normal installed login/reboot/shutdown
+  and retained data; pass current manual replacement beside preserved Debian,
+  including graphical Home and the separately booted original system.
+- Pass Workstation initial BIOS/UEFI install, Home/Work and stock rootless
+  container payload. Keep BIOS post-reboot PAM network preparation failure and
+  incomplete post-reboot Work application recovery explicit; do not label this
+  image a fully accepted release.
+- Observe browser SSO/PKCE, virtual carrier recovery and actual rootless container
+  traffic through Work VPN on a separately upgraded installed cohort.
+- Supply an image-matched source/notices archive, independently verify3753 file
+  hashes by sequential readback and sign the local QA artifact checksums.
+
 ## Latest scoped source-image checks
 
 - Standard image6 is below 2GiB, with 1167 installed package/architecture

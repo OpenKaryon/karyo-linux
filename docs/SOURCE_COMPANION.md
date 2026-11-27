@@ -82,3 +82,19 @@ companion; the final ISO maps still select their exact required files and must
 detect any changed Debian versions. Final source/notices/checksum/signature
 publication remains open. Capturing an external publisher's exact public source
 does not claim a bit-for-bit reproduction of its vendor binary.
+
+## Image8 local QA artifact set
+
+Both exact image8 maps now select a complete companion: authenticated Debian
+sources, public platform source archives, original upstream notices and frozen
+compatibility inputs. All 3,751 source/metadata inputs were checked while
+packing; a separate sequential readback checked all 3,753 non-inventory files
+against the archive's internal SHA256SUMS. The two ISO hashes and source archive
+hash are covered by a detached signature from the existing QA signing identity.
+The private signing key stayed on its native owner.
+
+See VALIDATION_IMAGE8_SOURCE_PUBLICATION.json for the exact artifact hashes,
+sizes, source-map bindings and public QA fingerprint. This is local preparation,
+not publication to a production release channel. Original source-view and vendor
+reproducibility limitations still apply; source correspondence does not close
+unavailable hardware or unfinished installation acceptance gates.

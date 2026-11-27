@@ -101,3 +101,28 @@ entry pointing to its verified old EFI loader; Karyo remained first in the
 normal firmware order. Automatic neighbor detection, resizing, Windows dual
 boot and Secure Boot therefore remain separate gates. See
 `VALIDATION_MANUAL_ALONGSIDE_IMAGE6.json` for the precise boundaries.
+
+
+## Current image8 qualification
+
+Standard 0.1.0-dev.20261127.3 passed fresh offline BIOS/MBR and UEFI/GPT erase
+installations, source-ISO-free password login, Home/terminal, installed baseline,
+normal menu reboot with retained data and normal shutdown on both firmware modes.
+A separate current manual replacement beside preserved Debian reached graphical
+Home and passed its baseline; the original Debian also booted with unchanged
+selected hashes and SSH identity. Use firmware selection for the original OS:
+automatic neighboring GRUB detection was not accepted. The separate copied QA
+firmware and selected unchanged files do not qualify arbitrary existing disks.
+
+Workstation image8 passed both initial offline installs, Home/Work and real
+rootless container payload. Its BIOS post-reboot graphical login failed at main
+network preparation even though ordinary TTY login worked. The unchanged UEFI
+installation subsequently passed a complete ordinary menu Restart, password
+Home/Work entry, retained files, automatic rootless container payload and menu
+Shut down exit0. Shared password-manager entries were visible in both menus.
+Keep this edition experimental while the BIOS path remains unresolved; UEFI
+success does not qualify BIOS or the initial pinned Terminal click.
+
+Both images and their matched source/notices archive have local QA checksums
+and detached signatures. This is not a published production APT/release channel.
+Consult QA_REPORT.md and the exact validation receipts before installing.

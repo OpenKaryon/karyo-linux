@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "scope": "Actual unchanged Standard image8 contents, no-NIC BIOS/UEFI live boot, offline Calamares installation, ordinary installed login, baseline, UI reboot, retained user file and normal shutdown; manual/alongside, hardware and Workstation remain separate",
+  "version": "0.1.0-dev.20261127.3",
+  "artifact": {
+    "file": "karyo-linux-0.1.0-dev.20261127.3-amd64.iso",
+    "bytes": 2096326656,
+    "sha256": "5d06dfbf3034f87cf08b596b9dfc37ed1c58833535ee9bca542bffd690cb940e"
+  },
+  "frozen_distro_input": "5191dae39f79d831eaefc75d4342eaef729566fb",
+  "builder_input": "78ae209880522ae0abf5ed80decebe4a46b7e9e0",
+  "de_input": "94784cf54891ba3abe7dfa320fadfb7e6b68b892",
+  "contents": {
+    "installed_packages": 1167,
+    "debian_source_identities": 666,
+    "unresolved": [],
+    "signed_installation_archive": "verified",
+    "private_signing_state": "absent",
+    "ordinary_apt_indexes_and_caches": "empty"
+  },
+  "cold_boots": {
+    "bios": {
+      "actual_Home_observed": true,
+      "source_image_unchanged": true,
+      "network": "no NIC",
+      "pre_password_frames_retained": 2609,
+      "desktop_capture_sha256": "1679b1007960cdbe4595460c4bafd837ad052986b8272d2a981ab14e1ed8c2e6",
+      "ordinary_terminal_and_installer_opened": true,
+      "installer_window": "opaque themed live installer; no package update before launch",
+      "offline_installation": "completed without networking or live package repair",
+      "secure_boot": "not tested"
+    },
+    "uefi": {
+      "actual_Home_observed": true,
+      "source_image_unchanged": true,
+      "network": "no NIC",
+      "pre_password_frames_retained": 2586,
+      "desktop_capture_sha256": "1679b1007960cdbe4595460c4bafd837ad052986b8272d2a981ab14e1ed8c2e6",
+      "ordinary_terminal_and_installer_opened": true,
+      "installer_window": "opaque themed live installer; no package update before launch",
+      "offline_installation": "completed without networking or live package repair",
+      "secure_boot": "not tested"
+    }
+  },
+  "offline_installs": {
+    "bios": {
+      "mandatory_bootloader_job_succeeded": true,
+      "all_target_mounts_released": true,
+      "all_done_observed": true,
+      "installer_version": "0.1.0-8",
+      "finish_capture_sha256": "eee27ad57dd0e5a742943bec5ffecba5af5ae590d30a0852bfcc195718e3aab3",
+      "target": "Own fresh empty24GiB qcow2; MSDOS/MBR plus ext4",
+      "live_normal_shutdown_exit": 0,
+      "source_ISO_removed_for_next_boot": true,
+      "installed_graphical_login": "passed ordinary first and post-reboot login, Home and terminal"
+    },
+    "uefi": {
+      "mandatory_bootloader_job_succeeded": true,
+      "all_target_mounts_released": true,
+      "all_done_observed": true,
+      "installer_version": "0.1.0-8",
+      "finish_capture_sha256": "17a020c90d4046faba48f632a2096dabd0f1e97520453dd7e6352b4a536cd34c",
+      "target": "Own fresh empty24GiB qcow2; GPT with512MiB FAT32 ESP plus ext4",
+      "live_normal_shutdown_exit": 0,
+      "source_ISO_removed_for_next_boot": true,
+      "installed_graphical_login": "passed ordinary first and post-reboot login, Home and terminal"
+    }
+  },
+  "installed_baselines": {
+    "bios": {
+      "kernel": "6.12.118+deb13-amd64",
+      "installed_package_architecture_identities": 1167,
+      "requested_packages_and_exact_versions_present": true,
+      "ordinary_account_and_sudo": true,
+      "ordinary_account_count": 1,
+      "no_live_user_or_live_overrides": true,
+      "root_password_locked": true,
+      "release_id_karyo_like_debian": true,
+      "installed_resolver_stub": true,
+      "keyboard_us_ru_alt_shift": true,
+      "profile_host_active": true,
+      "python3_alias": "Python 3.13.5",
+      "plymouth_theme": "karyo-light-terracotta",
+      "memory": {
+        "MemTotal_kib": 2981724,
+        "MemAvailable_kib": 2461900,
+        "SwapTotal_kib": 0,
+        "SwapFree_kib": 0
+      },
+      "boot_time": "Startup finished in 11.482s (kernel) + 51.998s (userspace) = 1min 3.480s \ngraphical.target reached after 48.665s in userspace.",
+      "installed_root_disk": [
+        "  1B-blocks       Used       Avail",
+        "25183993856 5340307456 18538471424"
+      ],
+      "ordinary_first_password_login_to_Home_and_terminal": true,
+      "source_ISO_absent_and_no_NIC": true,
+      "reboot_method": "Ordinary Start menu Restart; same VM, no QEMU reset",
+      "ordinary_second_password_login_to_Home_and_terminal": true,
+      "boot_id_changed": true,
+      "ordinary_user_file_retained": true,
+      "reboot_assertion_capture_sha256": "eda0e07c4ad10d84c47aa1502f405e49b8de3f8cfdd8d149b8bdd74041e8c943",
+      "shutdown_method": "Ordinary Start menu Shut down",
+      "shutdown_exit": 0,
+      "performance_scope": "Own software-emulated3GiB guest with Home/terminal; not physical hardware performance"
+    },
+    "uefi": {
+      "kernel": "6.12.118+deb13-amd64",
+      "installed_package_architecture_identities": 1167,
+      "requested_packages_and_exact_versions_present": true,
+      "ordinary_account_and_sudo": true,
+      "ordinary_account_count": 1,
+      "no_live_user_or_live_overrides": true,
+      "root_password_locked": true,
+      "release_id_karyo_like_debian": true,
+      "installed_resolver_stub": true,
+      "keyboard_us_ru_alt_shift": true,
+      "profile_host_active": true,
+      "python3_alias": "Python 3.13.5",
+      "plymouth_theme": "karyo-light-terracotta",
+      "memory": {
+        "MemTotal_kib": 2975748,
+        "MemAvailable_kib": 2472228,
+        "SwapTotal_kib": 0,
+        "SwapFree_kib": 0
+      },
+      "boot_time": "Startup finished in 11.881s (kernel) + 52.723s (userspace) = 1min 4.604s \ngraphical.target reached after 50.970s in userspace.",
+      "installed_root_disk": [
+        "  1B-blocks       Used       Avail",
+        "24654458880 5341327360 18034814976"
+      ],
+      "ordinary_first_password_login_to_Home_and_terminal": true,
+      "source_ISO_absent_and_no_NIC": true,
+      "reboot_method": "Ordinary Start menu Restart; same VM, no QEMU reset",
+      "ordinary_second_password_login_to_Home_and_terminal": true,
+      "boot_id_changed": true,
+      "ordinary_user_file_retained": true,
+      "reboot_assertion_capture_sha256": "bd21df121cc8e6ff8716910fc7824a871b4f89a10acd90d0b0e907a020d6308b",
+      "shutdown_method": "Ordinary Start menu Shut down",
+      "shutdown_exit": 0,
+      "performance_scope": "Own software-emulated3GiB guest with Home/terminal; not physical hardware performance"
+    }
+  }
+}

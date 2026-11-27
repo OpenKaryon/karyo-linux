@@ -46,3 +46,14 @@ unit verification passed; default installation enabled the timer, an explicit
 disable survived upgrade, and purge removed unit links. The fixture supplied an
 explicit native text-theme choice, and exact original boot configuration was
 restored afterward. No selected reboot/handoff claim follows from these checks.
+
+
+A later unchanged Standard image8 installation exercised the actual Home
+Settings UI and installed timer. Dark and then Moss were selected normally.
+Two naturally scheduled runs handled the intermediate and final choices and
+completed native initramfs generation. Independent native chooser and
+lsinitramfs reads confirmed the final descriptor, script and image assets.
+The subsequent selected reboot could not be accepted because QEMU became
+unresponsive during observation and required a forced QA stop. This leaves
+the real selected startup/shutdown appearance gate open; synchronization
+success alone does not close it. See the installed_owner_follow_up receipt.

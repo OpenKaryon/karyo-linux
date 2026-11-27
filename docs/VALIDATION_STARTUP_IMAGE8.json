@@ -1,0 +1,531 @@
+{
+  "schema": 1,
+  "scope": "Existing image8 no-NIC QEMU startup recordings: two editions, live and installed, BIOS and UEFI. No reboot or guest modification during this analysis.",
+  "method": [
+    "Every recorded PNG matched its capture-index SHA256 in chronological order.",
+    "Exact pixel signatures in top-left, left-edge and bottom regions selected changes for visual inspection.",
+    "All selected boundary contact sheets were visually reviewed; this is not OCR or a guarantee about unsampled intervals."
+  ],
+  "result": "observed themed GRUB, Plymouth logo/progress bar and Home or greeter; no OS console log visible in reviewed post-GRUB boundary frames",
+  "limits": [
+    "Firmware and early bootloader text before themed GRUB is visible.",
+    "Installed GRUB displays its kernel/initramfs loading panel; live loading can show an empty panel.",
+    "Short black transitions remain visible and are permitted.",
+    "This does not accept subsequent password login, Work recovery, shutdown splash, palette changes, physical hardware or Secure Boot.",
+    "Only recorded samples and selected boundaries were inspected; not every possible pixel change is detected by region grouping."
+  ],
+  "cases": [
+    {
+      "edition": "Standard",
+      "mode": "live",
+      "firmware": "bios",
+      "source_iso_sha256": "5d06dfbf3034f87cf08b596b9dfc37ed1c58833535ee9bca542bffd690cb940e",
+      "capture_index_sha256": "ec2e17e7dc61b5ef001d44e5d9b0744ca869c63826ed5233443eb52e15734575",
+      "sampled_frames": 2609,
+      "maximum_interval_seconds": 0.1055,
+      "maximum_capture_seconds": 0.0393,
+      "observed_stages": [
+        {
+          "stage": "firmware-and-early-loader",
+          "first_seconds": 0.0532,
+          "last_seconds": 1.1657,
+          "sampled_frames": 12,
+          "first_frame_sha256": "e731b89950c6ae82ba15e475d2ca6863ae3dae1df505aba32ea6bebe5b413022",
+          "last_frame_sha256": "441da7236f6ffdd8fb4cdfa2d9ce7b8d8df8cf2f7a8e82c530714d92266ce613"
+        },
+        {
+          "stage": "themed-grub",
+          "first_seconds": 1.2675,
+          "last_seconds": 11.1753,
+          "sampled_frames": 99,
+          "first_frame_sha256": "7e49eed802f2ceb01d7f4d03024ea8e7a78d782c6b0a52be2bc7503a7a1f31de",
+          "last_frame_sha256": "e655c72007f37f68e285d8963823d35cfee13fa6bf044e7686821957f17cb66f"
+        },
+        {
+          "stage": "loader-panel-and-black-transition",
+          "first_seconds": 11.2775,
+          "last_seconds": 27.5178,
+          "sampled_frames": 162,
+          "first_frame_sha256": "9896f1f6ecf0d70939b48b4ae731ada8dd7115c4e2e3bd91410193701240de15",
+          "last_frame_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53"
+        },
+        {
+          "stage": "plymouth",
+          "first_seconds": 27.6194,
+          "last_seconds": 123.1553,
+          "sampled_frames": 949,
+          "first_frame_sha256": "5cae08ad878b5ad0d858dab8d736d2e3b7402c5922c735b30b6e56929263d83b",
+          "last_frame_sha256": "81200817f27349ec6ca4432c728442af532409df23ecfa07de0e477f5736d69b"
+        },
+        {
+          "stage": "black-transition",
+          "first_seconds": 123.2575,
+          "last_seconds": 193.8674,
+          "sampled_frames": 703,
+          "first_frame_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53",
+          "last_frame_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53"
+        },
+        {
+          "stage": "Home",
+          "first_seconds": 193.9679,
+          "last_seconds": 262.6205,
+          "sampled_frames": 684,
+          "first_frame_sha256": "1679b1007960cdbe4595460c4bafd837ad052986b8272d2a981ab14e1ed8c2e6",
+          "last_frame_sha256": "cc7b510fd910a53d0d6afa0ed712e2749e06ec462b2029a33c47649d75f45162"
+        }
+      ]
+    },
+    {
+      "edition": "Standard",
+      "mode": "live",
+      "firmware": "uefi",
+      "source_iso_sha256": "5d06dfbf3034f87cf08b596b9dfc37ed1c58833535ee9bca542bffd690cb940e",
+      "capture_index_sha256": "6c3fcecacec130f634a0c93ce9b2b4efbf5308c54b7244fbde296ef7dc9d2e51",
+      "sampled_frames": 2586,
+      "maximum_interval_seconds": 0.1052,
+      "maximum_capture_seconds": 0.0617,
+      "observed_stages": [
+        {
+          "stage": "firmware-and-early-loader",
+          "first_seconds": 0.0528,
+          "last_seconds": 3.5944,
+          "sampled_frames": 36,
+          "first_frame_sha256": "3392b61102d466ed7c1afd6a20a33ae1ab10c4bc27b94b8bc654d47991422d37",
+          "last_frame_sha256": "9268aa686a09fe7bb0d14c8af77b3e556baea7b9da477a73c2a9c1ab6b2c3bdc"
+        },
+        {
+          "stage": "themed-grub",
+          "first_seconds": 3.6961,
+          "last_seconds": 13.7282,
+          "sampled_frames": 100,
+          "first_frame_sha256": "23b25f7634032a1d5f37d1d02506d5041209b44f527c687e64fb2d79c636b77e",
+          "last_frame_sha256": "1953aa41f788a0110ededd1a26f2079156a38870bb51963afa0b744753bc3fd2"
+        },
+        {
+          "stage": "loader-panel-and-black-transition",
+          "first_seconds": 13.8299,
+          "last_seconds": 26.9437,
+          "sampled_frames": 131,
+          "first_frame_sha256": "af7b98c900e1a753e667f8b8a27882ad88977f34305107c8ea311fc3d78ff922",
+          "last_frame_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53"
+        },
+        {
+          "stage": "plymouth",
+          "first_seconds": 27.0446,
+          "last_seconds": 124.313,
+          "sampled_frames": 966,
+          "first_frame_sha256": "5cae08ad878b5ad0d858dab8d736d2e3b7402c5922c735b30b6e56929263d83b",
+          "last_frame_sha256": "af8fd6e44ab74a8531ebccfc0b73211f678c1dee745531c10e1fb64e635b9219"
+        },
+        {
+          "stage": "black-transition",
+          "first_seconds": 124.4136,
+          "last_seconds": 196.0121,
+          "sampled_frames": 713,
+          "first_frame_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53",
+          "last_frame_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53"
+        },
+        {
+          "stage": "Home",
+          "first_seconds": 196.1127,
+          "last_seconds": 260.3453,
+          "sampled_frames": 640,
+          "first_frame_sha256": "1679b1007960cdbe4595460c4bafd837ad052986b8272d2a981ab14e1ed8c2e6",
+          "last_frame_sha256": "1679b1007960cdbe4595460c4bafd837ad052986b8272d2a981ab14e1ed8c2e6"
+        }
+      ]
+    },
+    {
+      "edition": "Workstation",
+      "mode": "live",
+      "firmware": "bios",
+      "source_iso_sha256": "c3a7491052b9c489f2c1b65ee51153445fa55e31421041f8cfdb6ec785bd21e2",
+      "capture_index_sha256": "e968ce77ef31eb31b40adc7d37cb712b50125dfa9e42c4cf028052b9a0d9a17d",
+      "sampled_frames": 2340,
+      "maximum_interval_seconds": 0.104,
+      "maximum_capture_seconds": 0.034,
+      "observed_stages": [
+        {
+          "stage": "firmware-and-early-loader",
+          "first_seconds": 0.0543,
+          "last_seconds": 1.0626,
+          "sampled_frames": 11,
+          "first_frame_sha256": "e731b89950c6ae82ba15e475d2ca6863ae3dae1df505aba32ea6bebe5b413022",
+          "last_frame_sha256": "441da7236f6ffdd8fb4cdfa2d9ce7b8d8df8cf2f7a8e82c530714d92266ce613"
+        },
+        {
+          "stage": "themed-grub",
+          "first_seconds": 1.1633,
+          "last_seconds": 11.133,
+          "sampled_frames": 100,
+          "first_frame_sha256": "7e49eed802f2ceb01d7f4d03024ea8e7a78d782c6b0a52be2bc7503a7a1f31de",
+          "last_frame_sha256": "e655c72007f37f68e285d8963823d35cfee13fa6bf044e7686821957f17cb66f"
+        },
+        {
+          "stage": "loader-panel-and-black-transition",
+          "first_seconds": 11.2335,
+          "last_seconds": 24.9298,
+          "sampled_frames": 137,
+          "first_frame_sha256": "9896f1f6ecf0d70939b48b4ae731ada8dd7115c4e2e3bd91410193701240de15",
+          "last_frame_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53"
+        },
+        {
+          "stage": "plymouth",
+          "first_seconds": 25.0303,
+          "last_seconds": 119.087,
+          "sampled_frames": 936,
+          "first_frame_sha256": "5cae08ad878b5ad0d858dab8d736d2e3b7402c5922c735b30b6e56929263d83b",
+          "last_frame_sha256": "5d9065f13bd61689d163f3b9c272b12dbdd09a66158d36e8d2675fbabe6e4cdf"
+        },
+        {
+          "stage": "black-transition",
+          "first_seconds": 119.1876,
+          "last_seconds": 182.5911,
+          "sampled_frames": 631,
+          "first_frame_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53",
+          "last_frame_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53"
+        },
+        {
+          "stage": "Home",
+          "first_seconds": 182.6917,
+          "last_seconds": 235.4627,
+          "sampled_frames": 525,
+          "first_frame_sha256": "862e9f24e37198ed369328a9fde8fe3105b3099714f7abb5a80b743a41304e84",
+          "last_frame_sha256": "f97dc49f17737d911b1c719f7fa47e2264c23e3b7d520937412fb4cc696544ee"
+        }
+      ]
+    },
+    {
+      "edition": "Workstation",
+      "mode": "live",
+      "firmware": "uefi",
+      "source_iso_sha256": "c3a7491052b9c489f2c1b65ee51153445fa55e31421041f8cfdb6ec785bd21e2",
+      "capture_index_sha256": "1bcdc688cbb98abee7bd6ba79c32994ef236817430d072ad908390479fd25b80",
+      "sampled_frames": 2314,
+      "maximum_interval_seconds": 0.104,
+      "maximum_capture_seconds": 0.0384,
+      "observed_stages": [
+        {
+          "stage": "firmware-and-early-loader",
+          "first_seconds": 0.056,
+          "last_seconds": 3.0741,
+          "sampled_frames": 31,
+          "first_frame_sha256": "3392b61102d466ed7c1afd6a20a33ae1ab10c4bc27b94b8bc654d47991422d37",
+          "last_frame_sha256": "9268aa686a09fe7bb0d14c8af77b3e556baea7b9da477a73c2a9c1ab6b2c3bdc"
+        },
+        {
+          "stage": "themed-grub",
+          "first_seconds": 3.1748,
+          "last_seconds": 13.1446,
+          "sampled_frames": 100,
+          "first_frame_sha256": "23b25f7634032a1d5f37d1d02506d5041209b44f527c687e64fb2d79c636b77e",
+          "last_frame_sha256": "1953aa41f788a0110ededd1a26f2079156a38870bb51963afa0b744753bc3fd2"
+        },
+        {
+          "stage": "loader-panel-and-black-transition",
+          "first_seconds": 13.2451,
+          "last_seconds": 25.0262,
+          "sampled_frames": 118,
+          "first_frame_sha256": "af7b98c900e1a753e667f8b8a27882ad88977f34305107c8ea311fc3d78ff922",
+          "last_frame_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53"
+        },
+        {
+          "stage": "plymouth",
+          "first_seconds": 25.1269,
+          "last_seconds": 122.7186,
+          "sampled_frames": 971,
+          "first_frame_sha256": "5cae08ad878b5ad0d858dab8d736d2e3b7402c5922c735b30b6e56929263d83b",
+          "last_frame_sha256": "af8fd6e44ab74a8531ebccfc0b73211f678c1dee745531c10e1fb64e635b9219"
+        },
+        {
+          "stage": "black-transition",
+          "first_seconds": 122.8191,
+          "last_seconds": 184.9234,
+          "sampled_frames": 618,
+          "first_frame_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53",
+          "last_frame_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53"
+        },
+        {
+          "stage": "Home",
+          "first_seconds": 185.0241,
+          "last_seconds": 232.8609,
+          "sampled_frames": 476,
+          "first_frame_sha256": "862e9f24e37198ed369328a9fde8fe3105b3099714f7abb5a80b743a41304e84",
+          "last_frame_sha256": "f97dc49f17737d911b1c719f7fa47e2264c23e3b7d520937412fb4cc696544ee"
+        }
+      ]
+    },
+    {
+      "edition": "Standard",
+      "mode": "installed",
+      "firmware": "bios",
+      "source_iso_sha256": "5d06dfbf3034f87cf08b596b9dfc37ed1c58833535ee9bca542bffd690cb940e",
+      "capture_index_sha256": "1f4368c3a7fb147e0f47d8719e24b9dfe2153941f0f1aab94ceb802acbc6481c",
+      "sampled_frames": 2277,
+      "maximum_interval_seconds": 0.1191,
+      "maximum_capture_seconds": 0.0443,
+      "observed_stages": [
+        {
+          "stage": "firmware-and-early-loader",
+          "first_seconds": 0.058,
+          "last_seconds": 2.373,
+          "sampled_frames": 24,
+          "first_frame_sha256": "3392b61102d466ed7c1afd6a20a33ae1ab10c4bc27b94b8bc654d47991422d37",
+          "last_frame_sha256": "441da7236f6ffdd8fb4cdfa2d9ce7b8d8df8cf2f7a8e82c530714d92266ce613"
+        },
+        {
+          "stage": "themed-grub",
+          "first_seconds": 2.4735,
+          "last_seconds": 7.3986,
+          "sampled_frames": 50,
+          "first_frame_sha256": "3e2a0621bf9148d19304c165fbe835d8bc4b952c15a5c7c8fa7bb40333f0176e",
+          "last_frame_sha256": "63c45994b09ef70f286a3bb5a9841e6f35bc93dc168834fd36119fe892b1e1ec"
+        },
+        {
+          "stage": "kernel-initramfs-loader-panel",
+          "first_seconds": 7.4992,
+          "last_seconds": 18.3623,
+          "sampled_frames": 109,
+          "first_frame_sha256": "220dfa1de07fc8b5dd9e8803efb50b142aa81fff56df7501d6d3bbe252168313",
+          "last_frame_sha256": "2d6008d04e04d643e70c259c0600970227beebdb8f1b11534ba45b2fac66af16"
+        },
+        {
+          "stage": "black-transition",
+          "first_seconds": 18.463,
+          "last_seconds": 23.8946,
+          "sampled_frames": 55,
+          "first_frame_sha256": "441da7236f6ffdd8fb4cdfa2d9ce7b8d8df8cf2f7a8e82c530714d92266ce613",
+          "last_frame_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53"
+        },
+        {
+          "stage": "plymouth",
+          "first_seconds": 23.9951,
+          "last_seconds": 73.3974,
+          "sampled_frames": 492,
+          "first_frame_sha256": "5cae08ad878b5ad0d858dab8d736d2e3b7402c5922c735b30b6e56929263d83b",
+          "last_frame_sha256": "fa3ac5754c93be7ea287d46b7021d31339620428d2f76bbe9c3db14fcb67f3a1"
+        },
+        {
+          "stage": "black-transition",
+          "first_seconds": 73.5002,
+          "last_seconds": 82.2625,
+          "sampled_frames": 88,
+          "first_frame_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53",
+          "last_frame_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53"
+        },
+        {
+          "stage": "greeter",
+          "first_seconds": 82.363,
+          "last_seconds": 229.0276,
+          "sampled_frames": 1459,
+          "first_frame_sha256": "ecc5c7c0270f1407239e9729f3933de8194635b15bb04c0495face6d33513678",
+          "last_frame_sha256": "79de4a116805fc7ca735dff5fc5c25e1904c18e346ab716482d4d9d744e86d87"
+        }
+      ]
+    },
+    {
+      "edition": "Standard",
+      "mode": "installed",
+      "firmware": "uefi",
+      "source_iso_sha256": "5d06dfbf3034f87cf08b596b9dfc37ed1c58833535ee9bca542bffd690cb940e",
+      "capture_index_sha256": "7045fb7880be9fd4ea086dd2534f22669088e87fdf83d2026cc4824a1f93775d",
+      "sampled_frames": 2966,
+      "maximum_interval_seconds": 0.1264,
+      "maximum_capture_seconds": 0.048,
+      "observed_stages": [
+        {
+          "stage": "firmware-and-early-loader",
+          "first_seconds": 0.0613,
+          "last_seconds": 2.9757,
+          "sampled_frames": 30,
+          "first_frame_sha256": "3392b61102d466ed7c1afd6a20a33ae1ab10c4bc27b94b8bc654d47991422d37",
+          "last_frame_sha256": "acbddaed2a1bc8973496afb46dc93ec2a581769652a714c7846594a0d4f64843"
+        },
+        {
+          "stage": "themed-grub",
+          "first_seconds": 3.0761,
+          "last_seconds": 8.0018,
+          "sampled_frames": 50,
+          "first_frame_sha256": "a46fe40cccaf1462db50925c969470dd05a0f104433d8690831967f65323ac6f",
+          "last_frame_sha256": "355c481cb90985039d61f07d9525a16bcb38318b4bad1aa4aa76959a35aedf38"
+        },
+        {
+          "stage": "kernel-initramfs-loader-panel",
+          "first_seconds": 8.1023,
+          "last_seconds": 15.0479,
+          "sampled_frames": 70,
+          "first_frame_sha256": "6058fd39979e3a69ee14c590d364343676168239c3c5c42eb1fe5e7027a248aa",
+          "last_frame_sha256": "e03b177ec808149deca21c78ffad1a42fb8e5b802ba61e518ddcc9c2cdccaec8"
+        },
+        {
+          "stage": "black-transition",
+          "first_seconds": 15.1484,
+          "last_seconds": 20.9831,
+          "sampled_frames": 59,
+          "first_frame_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53",
+          "last_frame_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53"
+        },
+        {
+          "stage": "plymouth",
+          "first_seconds": 21.0836,
+          "last_seconds": 72.5873,
+          "sampled_frames": 513,
+          "first_frame_sha256": "5cae08ad878b5ad0d858dab8d736d2e3b7402c5922c735b30b6e56929263d83b",
+          "last_frame_sha256": "c9c858cabd7e7998e40b4f3bffa57978fe5c9d23b787e23808f4abaa358b7144"
+        },
+        {
+          "stage": "black-transition",
+          "first_seconds": 72.6878,
+          "last_seconds": 81.4405,
+          "sampled_frames": 88,
+          "first_frame_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53",
+          "last_frame_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53"
+        },
+        {
+          "stage": "greeter",
+          "first_seconds": 81.5409,
+          "last_seconds": 298.5164,
+          "sampled_frames": 2156,
+          "first_frame_sha256": "b4a108aaa95243731d2426f396037b0d5e2e5550e0d2baa85bd676a7800dd196",
+          "last_frame_sha256": "bd2aee6eedd2f19730f0fab9e11ad5635e141837a8323a01af8424ca368e78ef"
+        }
+      ]
+    },
+    {
+      "edition": "Workstation",
+      "mode": "installed",
+      "firmware": "bios",
+      "source_iso_sha256": "c3a7491052b9c489f2c1b65ee51153445fa55e31421041f8cfdb6ec785bd21e2",
+      "capture_index_sha256": "3897c77ed8719a9839c59a7cf9cf9ffb91e936c59c4042d170737d4743a9d58d",
+      "sampled_frames": 2376,
+      "maximum_interval_seconds": 0.1041,
+      "maximum_capture_seconds": 0.0324,
+      "observed_stages": [
+        {
+          "stage": "firmware-and-early-loader",
+          "first_seconds": 0.0518,
+          "last_seconds": 1.5646,
+          "sampled_frames": 16,
+          "first_frame_sha256": "e731b89950c6ae82ba15e475d2ca6863ae3dae1df505aba32ea6bebe5b413022",
+          "last_frame_sha256": "441da7236f6ffdd8fb4cdfa2d9ce7b8d8df8cf2f7a8e82c530714d92266ce613"
+        },
+        {
+          "stage": "themed-grub",
+          "first_seconds": 1.6652,
+          "last_seconds": 6.6055,
+          "sampled_frames": 50,
+          "first_frame_sha256": "3e2a0621bf9148d19304c165fbe835d8bc4b952c15a5c7c8fa7bb40333f0176e",
+          "last_frame_sha256": "63c45994b09ef70f286a3bb5a9841e6f35bc93dc168834fd36119fe892b1e1ec"
+        },
+        {
+          "stage": "kernel-initramfs-loader-panel",
+          "first_seconds": 6.706,
+          "last_seconds": 15.0897,
+          "sampled_frames": 84,
+          "first_frame_sha256": "220dfa1de07fc8b5dd9e8803efb50b142aa81fff56df7501d6d3bbe252168313",
+          "last_frame_sha256": "177d16ff8dc1175979c14653933c68cedf71cd2e3026f2c6da53bf0e8a0e62bd"
+        },
+        {
+          "stage": "black-transition",
+          "first_seconds": 15.1914,
+          "last_seconds": 19.8327,
+          "sampled_frames": 47,
+          "first_frame_sha256": "441da7236f6ffdd8fb4cdfa2d9ce7b8d8df8cf2f7a8e82c530714d92266ce613",
+          "last_frame_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53"
+        },
+        {
+          "stage": "plymouth",
+          "first_seconds": 19.9333,
+          "last_seconds": 63.993,
+          "sampled_frames": 438,
+          "first_frame_sha256": "5cae08ad878b5ad0d858dab8d736d2e3b7402c5922c735b30b6e56929263d83b",
+          "last_frame_sha256": "a5e4a3fa58dc742d2dc1ff205283be1ca316e7ab8d5b51fc8c716b183b52de19"
+        },
+        {
+          "stage": "black-transition",
+          "first_seconds": 64.0935,
+          "last_seconds": 69.8414,
+          "sampled_frames": 58,
+          "first_frame_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53",
+          "last_frame_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53"
+        },
+        {
+          "stage": "greeter",
+          "first_seconds": 69.9431,
+          "last_seconds": 239.8537,
+          "sampled_frames": 1683,
+          "first_frame_sha256": "62dfc35a4d40950e53f275dc8f7a111606a88768fd29c6747db91d0e552598b7",
+          "last_frame_sha256": "ad4de278dbd62d20032334b0e046f28dc6605c2e8eb4fc93eaa75d9dc1954325"
+        }
+      ]
+    },
+    {
+      "edition": "Workstation",
+      "mode": "installed",
+      "firmware": "uefi",
+      "source_iso_sha256": "c3a7491052b9c489f2c1b65ee51153445fa55e31421041f8cfdb6ec785bd21e2",
+      "capture_index_sha256": "338c659d883a759e0e24d6fd6a1b25a74b8862f2cbf01def18dcdfa9bad4a5fc",
+      "sampled_frames": 2350,
+      "maximum_interval_seconds": 0.1042,
+      "maximum_capture_seconds": 0.0546,
+      "observed_stages": [
+        {
+          "stage": "firmware-and-early-loader",
+          "first_seconds": 0.0551,
+          "last_seconds": 2.5863,
+          "sampled_frames": 26,
+          "first_frame_sha256": "3392b61102d466ed7c1afd6a20a33ae1ab10c4bc27b94b8bc654d47991422d37",
+          "last_frame_sha256": "5d06906fde0be481f9b15dab3e0b4546ecf9a0c5d33a22e9d10b1b5004c43a4f"
+        },
+        {
+          "stage": "themed-grub",
+          "first_seconds": 2.6869,
+          "last_seconds": 7.63,
+          "sampled_frames": 50,
+          "first_frame_sha256": "a46fe40cccaf1462db50925c969470dd05a0f104433d8690831967f65323ac6f",
+          "last_frame_sha256": "355c481cb90985039d61f07d9525a16bcb38318b4bad1aa4aa76959a35aedf38"
+        },
+        {
+          "stage": "kernel-initramfs-loader-panel",
+          "first_seconds": 7.7305,
+          "last_seconds": 13.2048,
+          "sampled_frames": 55,
+          "first_frame_sha256": "6058fd39979e3a69ee14c590d364343676168239c3c5c42eb1fe5e7027a248aa",
+          "last_frame_sha256": "e03b177ec808149deca21c78ffad1a42fb8e5b802ba61e518ddcc9c2cdccaec8"
+        },
+        {
+          "stage": "black-transition",
+          "first_seconds": 13.3061,
+          "last_seconds": 18.446,
+          "sampled_frames": 52,
+          "first_frame_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53",
+          "last_frame_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53"
+        },
+        {
+          "stage": "plymouth",
+          "first_seconds": 18.5465,
+          "last_seconds": 64.417,
+          "sampled_frames": 456,
+          "first_frame_sha256": "5cae08ad878b5ad0d858dab8d736d2e3b7402c5922c735b30b6e56929263d83b",
+          "last_frame_sha256": "81200817f27349ec6ca4432c728442af532409df23ecfa07de0e477f5736d69b"
+        },
+        {
+          "stage": "black-transition",
+          "first_seconds": 64.5184,
+          "last_seconds": 69.7673,
+          "sampled_frames": 53,
+          "first_frame_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53",
+          "last_frame_sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53"
+        },
+        {
+          "stage": "greeter",
+          "first_seconds": 69.868,
+          "last_seconds": 237.2776,
+          "sampled_frames": 1658,
+          "first_frame_sha256": "5f93d47bf3c9af4b856b3c98230636874ac18394ab291cefa97f910d609153f0",
+          "last_frame_sha256": "b759ed568a3330b1ff2c0250484a3d253688c300d4af65b062325ae89184727f"
+        }
+      ]
+    }
+  ]
+}

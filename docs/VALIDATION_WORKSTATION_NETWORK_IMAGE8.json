@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "scope": "Actual separately installed and signed-APT-upgraded Workstation using the image8 package cohort; not a substitute for fresh image8 installed reboot acceptance",
+  "de_revision": "94784cf54891ba3abe7dfa320fadfb7e6b68b892",
+  "stock_VPN_client_version": "0.82.1",
+  "ordinary_browser_SSO_and_localhost_PKCE_callback": true,
+  "post_SSO_Work_private_DNS_TCP_UDP_and_public_HTTPS": true,
+  "Home_separate_DNS_and_public_HTTPS_preserved": true,
+  "single_virtual_carrier_down_up": {
+    "down_seconds": 3,
+    "Work_and_Home_recovered": true,
+    "namespace_and_resolver_lifetimes_preserved": true,
+    "manual_provider_restart": false,
+    "physical_transition_claimed": false
+  },
+  "actual_rootless_Docker_HTTP_nonce": {
+    "stock_container_image_pinned": true,
+    "numeric_and_private_DNS_destinations": true,
+    "payload_and_Work_VPN_source_confirmed_by_independent_peer": true,
+    "root_or_host_network_fallback": false,
+    "fixture_expected_source_typo_corrected": true,
+    "product_network_changes_for_correction": false
+  },
+  "earlier_simultaneous_stock_WireGuard_and_external_provider": {
+    "Home_successes": 172,
+    "Home_errors": 0,
+    "observed_seconds": 180.61,
+    "Work_reconnect_during_Home_traffic": true,
+    "selected_Work_exit_node_TCP_UDP_forwarding_with_Home_direct": true,
+    "QA_route_and_group_removed_and_forwarding_baseline_restored": true
+  },
+  "raw_endpoint_realm_account_and_network_records": "Retained privately; intentionally absent here",
+  "physical_hardware_and_geographical_public_IP_claims": false
+}

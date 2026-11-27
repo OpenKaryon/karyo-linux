@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "scope": "Exact Workstation image8 cold live entry, actual offline installs and initial installed Home/Work/rootless payload; BIOS post-reboot login remains failed",
+  "version": "0.1.0-dev.20261127.3",
+  "artifact": {
+    "file": "karyo-linux-workstation-0.1.0-dev.20261127.3-amd64.iso",
+    "bytes": 2627606528,
+    "sha256": "c3a7491052b9c489f2c1b65ee51153445fa55e31421041f8cfdb6ec785bd21e2"
+  },
+  "frozen_distro_input": "5191dae39f79d831eaefc75d4342eaef729566fb",
+  "builder_input": "78ae209880522ae0abf5ed80decebe4a46b7e9e0",
+  "de_input": "94784cf54891ba3abe7dfa320fadfb7e6b68b892",
+  "contents": {
+    "installed_packages": 1207,
+    "debian_source_identities": 683,
+    "unresolved": []
+  },
+  "cold_boots": {
+    "bios": {
+      "source_image_unchanged": true,
+      "network": "no NIC",
+      "ordinary_Home_and_terminal": true,
+      "ordinary_cli_listed_Home_and_Work": true,
+      "opaque_themed_installer_without_live_package_repair": true,
+      "pre_password_frames_retained": 2340,
+      "capture_sha256": {
+        "home-work-list": "bae1a62330356b64c86f3aade6be2e2806f632e5358cb448b52708550fc2f1e4",
+        "installer-ready": "f0bd0231b4165b151ae5a344ccbcdeb089c25919db6d73813991c7918c7061bc",
+        "install-summary": "9057e1102e9198efd95df1f64d14f81da0be01ef46ea49692b5329d5569d1908"
+      },
+      "secure_boot": "not tested"
+    },
+    "uefi": {
+      "source_image_unchanged": true,
+      "network": "no NIC",
+      "ordinary_Home_and_terminal": true,
+      "ordinary_cli_listed_Home_and_Work": true,
+      "opaque_themed_installer_without_live_package_repair": true,
+      "pre_password_frames_retained": 2314,
+      "capture_sha256": {
+        "home-work-list": "5dc8544a02ea58ba986d2528f9a119189807fc2eec4e0c40d1607b7d62e94a74",
+        "installer-ready": "f0bd0231b4165b151ae5a344ccbcdeb089c25919db6d73813991c7918c7061bc",
+        "install-summary": "5d081f6734f6d927f59bfed748351b844854f3efef6bb737a9266d6c671e7cbe"
+      },
+      "secure_boot": "not tested"
+    }
+  },
+  "remaining": [
+    "BIOS post-reboot main network preparation/login; no clean reboot acceptance for this path.",
+    "Unchanged BIOS post-reboot Work recovery and complete lifecycle remain unaccepted.",
+    "Real Windows-host channels, Secure Boot, physical carrier and hardware.",
+    "IDE artifact explicitly deferred pending its independent package."
+  ],
+  "fresh_installed": {
+    "bios": {
+      "offline_calamares_completed": true,
+      "native_bootloader_and_unmount": true,
+      "source_iso_removed": true,
+      "network": "no NIC",
+      "ordinary_initial_password_Home_login": true,
+      "ordinary_Work_switch_and_menu_terminal": true,
+      "installed_package_architecture_identities": 1207,
+      "exact_versions_and_live_removal": true,
+      "stock_rootless_docker_version": "29.10.1",
+      "actual_container_payload": true,
+      "manual_docker_setup_or_extra_privileges": false,
+      "ordinary_virtual_usb_mount": true,
+      "capture_sha256": {
+        "first-home-result": "610a236144d41e5a197d8453036750546edb76de4df9db533bc4151ba0168137",
+        "work-terminal-from-menu": "43539cbcfbf3b1caf1d9adfd17c1c238a80e994fbf08dbd93575a70551b82d61",
+        "rootless-payload-result": "9bf964415a1b2cc370c82521d991d8655e21d3ce95da09b9853cc7a3d33531aa"
+      }
+    },
+    "uefi": {
+      "offline_calamares_completed": true,
+      "native_bootloader_and_unmount": true,
+      "source_iso_removed": true,
+      "network": "no NIC",
+      "ordinary_initial_password_Home_login": true,
+      "ordinary_Work_switch_and_menu_terminal": true,
+      "installed_package_architecture_identities": 1207,
+      "exact_versions_and_live_removal": true,
+      "stock_rootless_docker_version": "29.10.1",
+      "actual_container_payload": true,
+      "manual_docker_setup_or_extra_privileges": false,
+      "ordinary_virtual_usb_mount": true,
+      "capture_sha256": {
+        "first-home-result": "610a236144d41e5a197d8453036750546edb76de4df9db533bc4151ba0168137",
+        "work-terminal-from-menu": "97139076dd84a3f19380a844d3aac520db453542efb178a23601bd5f965bc5de",
+        "rootless-payload-result": "5848a4774c0d6ec826ff17336bc0d8842257ffcb485cd9ae4a02478a00b38294"
+      }
+    }
+  },
+  "normal_menu_restart": {
+    "bios": {
+      "returned_to_greeter": true,
+      "post_reboot_graphical_login": "failed on two observed attempts",
+      "ordinary_tty_login": true,
+      "failure_boundary": "PAM main network preparation failed; original exception not yet isolated",
+      "accepted": false
+    },
+    "uefi": {
+      "ordinary_Home_login": true,
+      "new_boot_id_and_retained_Home_file": true,
+      "Work_graphical_entry": true,
+      "retained_Work_data_and_container_recovery": "passed in a subsequent complete ordinary menu-restart chain on the same unchanged installed disk",
+      "follow_up": {
+        "scope": "Single ordinary Work menu Restart, password Home login, ordinary Work switch and menu-search terminal, retained data/rootless payload, ordinary Work menu Shut down",
+        "source_image_unchanged": true,
+        "diagnostic_packages_or_live_repairs": false,
+        "source_iso_removed": true,
+        "network": "no NIC",
+        "boot_id_changed": true,
+        "ordinary_Home_password_login": true,
+        "retained_Home_file": true,
+        "ordinary_Work_graphical_entry_and_terminal": true,
+        "retained_Work_file": true,
+        "rootless_docker_automatically_active": true,
+        "rootless_context_and_security_option": true,
+        "cached_container_without_pull_or_network": true,
+        "container_exit_code": 0,
+        "password_manager_visible_Home_and_Work": true,
+        "password_vault_or_account_opened": false,
+        "normal_menu_shutdown_exit_code": 0,
+        "forced_stop": false,
+        "capture_sha256": {
+          "recovery-restart-menu": "8a6b6d675ffe4b19216586c10c5f98b4b2051be63ae55852ff9c14c43ea610c3",
+          "recovery-after-menu-restart": "88f5ca61d247972d105bb532d7b0f350e18dfd7ef3859bc4661917cbdc9a78f3",
+          "recovery-after-Restart-Home-data": "b11cc4489985605e62cb17f184e49cec69012825ae78aa36509d02903c8f424e",
+          "recovery-after-Restart-Home-Bitwarden": "0a7ad07ec31baa2a807f84c58bdb8da95c45f547bd3c4e77c869d78743e6b2a2",
+          "recovery-after-Restart-Work-Bitwarden": "dc060b432f2e099f8afad1a244c2ed911d0f9b6dcedcba1ee96900803e723517",
+          "recovery-after-Restart-Work-payload": "befeb45d57e0f3ae2f80c6dd5a98dba771395e7ecbef9489034b50e9b4cdfc57"
+        }
+      }
+    }
+  },
+  "known_limits": [
+    "Initial pinned Terminal clicks did not open a window; this remains open. Later UEFI menu-search launches and the complete ordinary restart/data/rootless/shutdown chain passed. BIOS post-restart entry remains unaccepted.",
+    "No raw account, service identity or diagnostic network data is included in this receipt."
+  ]
+}

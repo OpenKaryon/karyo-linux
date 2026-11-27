@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "scope": "Separate next-source signed-install policy checks and unchanged image8 live-kernel observation; not a full Secure Boot release qualification",
+  "next_source_policy": {
+    "distro_revision": "1a7fb9ff4fd0ffd009eb2bb9232da707a241256c",
+    "builder_revision": "90cb7adc5f1954bf8c747d256e0613ce3aaf11f4",
+    "installer_version": "0.1.0-9",
+    "image_version": "0.1.0-dev.20261128.1",
+    "package_smoke": {
+      "status": "passed",
+      "package_sha256": "fcdc575f919fe34f5f035956f340a8fc362bc7deb02f896399846ccd6e7d7061",
+      "helper_sha256": "d1f3315b539f1ed56102eec829a3f8fce8baec2b13426c43f9cef40200866ecc",
+      "helper_mode": "0755",
+      "signed_dependencies_present": true,
+      "calamares_adapter_and_fallback_policy_present": true,
+      "native_version_dispatch": "/usr/sbin/grub-install (GRUB) 2.12-9+deb13u4",
+      "disk_operation_performed": false,
+      "scope": "package extraction, syntax and native tool dispatch only; no installed target boot acceptance"
+    },
+    "builder_configuration": {
+      "status": "passed",
+      "image_unit_cases": 12,
+      "native_live_build_config": "passed",
+      "uefi_secure_boot": "enable",
+      "image_module_sha256": "c860edee6ba65a29311e7727e395a52416a6a7489055218e6503ce135a2ead9a",
+      "scope": "native unit/configuration only; no new ISO or installed Secure Boot acceptance"
+    },
+    "distribution_ctest_cases": 5,
+    "distribution_ctest_result": "passed"
+  },
+  "unchanged_standard_image8_live_kernel": {
+    "boot_payload_sha256": {
+      "EFI/boot/bootx64.efi": "e103c5d02657879f141b086ed703584d28bb9e2721b423333be085ee1b4d397b",
+      "EFI/boot/grubx64.efi": "2e779e683969feb7bc2c37ac1f6b0dd3472bad0106798f291383b59ffd5a6f63",
+      "live/vmlinuz-6.12.118+deb13-amd64": "f080f76ab2012d27d408635dab803f4cda43f706639c8f98515702762df60b2d"
+    },
+    "edition": "standard",
+    "installed_boot_acceptance": false,
+    "kernel": "6.12.118+deb13-amd64",
+    "kernel_lockdown": "none [integrity] confidentiality",
+    "kernel_markers": [
+      "[    0.000000] Kernel is locked down from EFI Secure Boot; see man kernel_lockdown.7",
+      "[    0.000000] secureboot: Secure boot enabled",
+      "[    3.480749] integrity: Loaded X.509 cert 'Debian Secure Boot CA: 6ccece7e4c6c0d1f6149f3dd27dfcc5cbb419ea1'"
+    ],
+    "physical_firmware_acceptance": false,
+    "scope": "ordinary unchanged live image boot with enrolled Microsoft OVMF keys",
+    "secure_boot": 1,
+    "setup_mode": 0,
+    "status": "passed",
+    "source_iso_sha256": "5d06dfbf3034f87cf08b596b9dfc37ed1c58833535ee9bca542bffd690cb940e",
+    "firmware_input": {
+      "code": "/usr/share/OVMF/OVMF_CODE_4M.secboot.fd",
+      "code_sha256": "1a46295574430cfb7f825ee3e4dc64b052acbef08e310377ed7c64cb757a9dc1",
+      "initial_vars_sha256": "0d12f9839018a68f4b13c9819cbf607b8b62d566f9c9dd7966550d93335f06b2",
+      "ovmf": "2025.02-8+deb13u1"
+    },
+    "graphical_home": "not observed; black graphics and successful ordinary TTY entry",
+    "ordinary_pam_main_handoff": "session opened in journal; no main preparation failure recorded",
+    "compositor_failure_cause": "not established",
+    "shutdown": "ACPI request; emulator exit0; not a menu-flow qualification"
+  },
+  "open_gates": [
+    "Actual revision9 BIOS and EFI target installation",
+    "Enabled-Secure-Boot installed target boot from its ESP and fallback",
+    "Ordinary GRUB/shim/kernel update preserves signed boot",
+    "Complete Secure Boot graphical session; current black-graphics observation unresolved",
+    "Workstation enabled-Secure-Boot live/installed matrix",
+    "New exact ISO/source inventories after changed inputs",
+    "Physical firmware and device acceptance"
+  ]
+}

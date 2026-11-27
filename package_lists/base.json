@@ -44,7 +44,9 @@
     "dosfstools",
     "squashfs-tools",
     "plymouth",
-    "plymouth-label"
+    "plymouth-label",
+    "grub-efi-amd64-signed",
+    "shim-signed"
   ],
   "karyo_inputs": [
     "desktop-runtime",

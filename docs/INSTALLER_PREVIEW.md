@@ -202,3 +202,31 @@ installed baseline passed, followed by a normal reboot, a different boot identit
 ordinary Home/terminal login and successful ACPI shutdown. Complete final-cohort
 Workstation/update matrices and physical display checks remain separate. Earlier
 records retain their original versions and narrower observations.
+
+
+## Revision9 signed EFI installation policy
+
+The installer now depends on Debian's `shim-signed` and
+`grub-efi-amd64-signed`. Its small `grubInstall` adapter passes EFI installation
+to the unchanged Debian `grub-install --uefi-secure-boot --force-extra-removable`.
+Both signed payloads must exist before the adapter invokes the native tool;
+missing inputs are an installation error, not an unsigned fallback. BIOS calls
+retain their ordinary upstream arguments.
+
+Debian installs the vendor shim/GRUB chain, its configuration and the matching
+removable fallback chain. Calamares' separate fallback copy is disabled because
+it would replace the first-stage shim with the GRUB second stage. This uses the
+distribution's existing signed-install and removable-shim implementation rather
+than maintaining a bootloader fork or introducing a signing key.
+
+Current image8 artifacts retain revision8 and their original package inventories.
+A new package build, ordinary BIOS and EFI installations, actual enabled-Secure
+Boot target entry, and ordinary package updates remain required before revision9
+can be qualified. A successful live kernel Secure Boot check alone does not
+close those installed-system gates.
+
+The [signed-EFI checkpoint](VALIDATION_SIGNED_EFI_POLICY.json) separates the
+revision9 package/configuration checks from an older unchanged Standard live
+kernel boot. EFI SecureBoot=1, SetupMode=0 and kernel integrity lockdown were
+observed there; graphical Home was not observed. Neither observation qualifies
+an installed revision9 target or replaces its required BIOS/EFI install matrix.

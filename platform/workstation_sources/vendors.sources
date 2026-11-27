@@ -1,0 +1,20 @@
+# Original upstream repositories; each key is scoped to its own source.
+Types: deb
+URIs: https://download.docker.com/linux/debian
+Suites: trixie
+Components: stable
+Architectures: amd64
+Signed-By: /usr/share/keyrings/karyo-upstream-docker.asc
+
+Types: deb
+URIs: https://deb.packages.example_client.com
+Suites: stable
+Components: main
+Architectures: amd64
+Signed-By: /usr/share/keyrings/karyo-upstream-example_client.asc
+
+Types: deb
+URIs: https://pkgs.k8s.io/core:/stable:/v1.37/deb/
+Suites: /
+Architectures: amd64
+Signed-By: /usr/share/keyrings/karyo-upstream-kubernetes.asc

@@ -15,3 +15,14 @@ done
 test ! -e /etc/external_provider/config.json
 test ! -S /run/external_provider.sock
 test ! -S /var/run/external_provider.sock
+
+# Only fresh image assembly disables vendor host activation links. Installed
+# package upgrades use the packaged rootless-policy conditions instead.
+for unit in docker.service docker.socket containerd.service; do
+    systemctl disable "$unit"
+    for link in /etc/systemd/system/*.wants/"$unit"; do
+        test ! -L "$link"
+    done
+done
+test ! -S /run/docker.sock
+test ! -S /run/containerd/containerd.sock

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Work container setup
+Exec=/usr/bin/karyo-workstation-containers
+TryExec=/usr/bin/dockerd-rootless-setuptool.sh
+NoDisplay=true

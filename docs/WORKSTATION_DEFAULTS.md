@@ -13,8 +13,8 @@ drop-in retains a usable Home rather than making the entire login unavailable.
 Installing/removing this data component does not create/delete accounts, restart
 the display manager, enroll a VPN or migrate an existing host daemon.
 
-The editable application-role conffile currently limits the exact inspected
-upstream external_provider desktop identity to Work. Shared applications remain installed
+The editable application-role conffile limits the exact inspected
+upstream external_provider and example_client desktop identities to Work. Shared applications remain installed
 once and visible in both roles with separate user data. Additional workstation
 inputs must supply their actual desktop identities before extending that file.
 The separately maintained IDE is deferred until its Linux package is available;
@@ -28,3 +28,34 @@ step is not an authorized migration of populated installed systems.
 Component layout alone does not prove actual first login, switching, application
 visibility or network isolation on a Workstation image. Those remain separate
 native and final-image acceptance observations.
+
+## Container tools and upstream updates
+
+The second defaults revision includes the original Docker engine/CLI/rootless
+extras, Compose/Buildx, example_client and kubectl inputs. Public upstream keys are
+installed with separate Signed-By sources, so updates use native APT without
+reinstalling an ISO. There is no organization URL, kubeconfig or login seed.
+
+Work's ordinary XDG first-login entry calls the unmodified upstream
+`dockerd-rootless-setuptool.sh install` as that Work user. The DE's existing role
+metadata selects Work, and its native scoped user manager supplies the network
+and service lifetime. The helper does not create namespaces, invoke sudo,
+enable lingering or grant membership in the host docker group. It uses neither
+`--force` nor `--skip-iptables`. The vendor unit and rootless CLI context are
+created once; later user context choices are retained. Existing Docker state,
+explicit Docker environment overrides or an incomplete first setup are left
+for ordinary manual configuration rather than silently replaced or retried.
+The user's local state directory records the decision and setup log.
+
+The editable `/etc/karyo/workstation-rootless` marker gates the native host
+docker.service, docker.socket and containerd.service through Unit conditions.
+Package installation restarts none of them and migrates no running host daemon.
+Fresh image assembly separately disables their vendor activation links before
+the first boot. Removing the marker is an explicit administrator decision to
+allow rootful host operation, which can affect desktop network independence.
+The package never deletes container data on removal.
+
+Policy tests cover preserving existing contexts, first successful setup and
+retained partial failure. Actual rootless payload/socket/network, profile
+lifetime and logout/reboot observations on the final Workstation image remain
+open. Static package selection or a passing policy fixture does not close them.

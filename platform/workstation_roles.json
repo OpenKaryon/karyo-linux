@@ -3,7 +3,14 @@
   "applications": {
     "org.wails.external_provider.desktop": [
       "work"
+    ],
+    "com.example_client.Desktop.desktop": [
+      "work"
     ]
   },
-  "autostart": {}
+  "autostart": {
+    "karyo-workstation-containers.desktop": [
+      "work"
+    ]
+  }
 }

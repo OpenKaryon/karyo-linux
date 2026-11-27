@@ -1,0 +1,356 @@
+{
+  "schema": 1,
+  "kind": "external-deb-set-lock-record",
+  "role": "workstation-tools",
+  "status": "Original upstream artifacts and static identities verified; ordinary profile lifecycle and final image acceptance remain open",
+  "verification": "Native signed APT metadata with per-source public keys, exact-version downloads, native dpkg-deb identity and repeated local SHA256 check; no vendor script or application was executed",
+  "repositories": [
+    {
+      "name": "docker",
+      "key_url": "https://download.docker.com/linux/debian/gpg",
+      "key_sha256": "1500c1f56fa9e26b9b8f42452a553675796ade0807cdce11975eb98170b3a570",
+      "fingerprints": [
+        "9DC858229FC7DD38854AE2D88D81803C0EBFCD88",
+        "D3306A018370199E527AE7997EA0A9C3F273FCD8"
+      ],
+      "uri": "https://download.docker.com/linux/debian",
+      "suite": "trixie stable"
+    },
+    {
+      "name": "example_client",
+      "key_url": "https://deb.packages.example_client.com/pubkey.gpg",
+      "key_sha256": "daf2d4058881e6155785d68cd304ecc7ef86c5ec7b0b832626f0fba265bf7ad0",
+      "fingerprints": [
+        "A1B31D46F0F3A10B02CF2D44F8F2C31744774B28"
+      ],
+      "uri": "https://deb.packages.example_client.com",
+      "suite": "stable main"
+    },
+    {
+      "name": "kubernetes",
+      "key_url": "https://pkgs.k8s.io/core:/stable:/v1.37/deb/Release.key",
+      "key_sha256": "7627818cf7bae52f9008c93e8b1f961f53dea11d40891778de216fb1b43be54d",
+      "fingerprints": [
+        "DE15B14486CD377B9E876E1A234654DA9A296436"
+      ],
+      "uri": "https://pkgs.k8s.io/core:/stable:/v1.37/deb/",
+      "suite": "/"
+    }
+  ],
+  "artifacts": [
+    {
+      "package": "docker-ce",
+      "version": "5:29.10.1-1~debian.13~trixie",
+      "file": "docker-ce_5%3a29.10.1-1~debian.13~trixie_amd64.deb",
+      "bytes": 24963056,
+      "sha256": "af77252e0f414f3fdb957592d3f39ce94a60307ca37fb728ce2318f9d52d68a5",
+      "repository_filename": "dists/trixie/pool/stable/amd64/docker-ce_29.10.1-1~debian.13~trixie_amd64.deb",
+      "package_metadata": {
+        "Package": "docker-ce",
+        "Version": "5:29.10.1-1~debian.13~trixie",
+        "Architecture": "amd64",
+        "Depends": "containerd.io (>= 2.1.5), docker-ce-cli, iptables, nftables, libc6 (>= 2.34), libsystemd0",
+        "Recommends": "apparmor, ca-certificates, docker-ce-rootless-extras, git, pigz, procps, xz-utils",
+        "Installed-Size": "112763",
+        "Homepage": "https://www.docker.com",
+        "License": null
+      },
+      "provider": "docker",
+      "url": "https://download.docker.com/linux/debian/dists/trixie/pool/stable/amd64/docker-ce_29.10.1-1~debian.13~trixie_amd64.deb",
+      "desktop_identities": [],
+      "systemd_units": [
+        "usr/lib/systemd/system/docker.service",
+        "usr/lib/systemd/system/docker.socket"
+      ],
+      "notice_files": [],
+      "maintainer_scripts": {
+        "preinst": {
+          "sha256": "73b5088314c462d70aef1a20fd23a525791d491a34e2ae6f402635b3ef386083",
+          "bytes": 389
+        },
+        "postinst": {
+          "sha256": "c3e4ce9311d0b8a6b3f166341807056754e269f5858ad440982ef0bbb6b4efd2",
+          "bytes": 3651
+        },
+        "prerm": {
+          "sha256": "d6a8320f5df70e65f6afafdc7a3d6d22ce8fc09da4ea5018e185b6e9110ef7ff",
+          "bytes": 647
+        },
+        "postrm": {
+          "sha256": "787ae9b6face2a9f36f3e3a660f60f2ae7de8dfdd1d31405e1e22ec83c28879c",
+          "bytes": 1443
+        }
+      }
+    },
+    {
+      "package": "docker-ce-cli",
+      "version": "5:29.10.1-1~debian.13~trixie",
+      "file": "docker-ce-cli_5%3a29.10.1-1~debian.13~trixie_amd64.deb",
+      "bytes": 8614400,
+      "sha256": "fd3f4bfe55bdfc1fc87e51c464590c3186573151decd8311acb83b5dbdfbe47e",
+      "repository_filename": "dists/trixie/pool/stable/amd64/docker-ce-cli_29.10.1-1~debian.13~trixie_amd64.deb",
+      "package_metadata": {
+        "Package": "docker-ce-cli",
+        "Version": "5:29.10.1-1~debian.13~trixie",
+        "Architecture": "amd64",
+        "Depends": "libc6 (>= 2.34)",
+        "Recommends": "docker-buildx-plugin, docker-compose-plugin",
+        "Installed-Size": "37344",
+        "Homepage": "https://www.docker.com",
+        "License": null
+      },
+      "provider": "docker",
+      "url": "https://download.docker.com/linux/debian/dists/trixie/pool/stable/amd64/docker-ce-cli_29.10.1-1~debian.13~trixie_amd64.deb",
+      "desktop_identities": [],
+      "systemd_units": [],
+      "notice_files": [],
+      "maintainer_scripts": {}
+    },
+    {
+      "package": "containerd.io",
+      "version": "2.4.2-4~debian.13~trixie",
+      "file": "containerd.io_2.4.2-4~debian.13~trixie_amd64.deb",
+      "bytes": 23263268,
+      "sha256": "a23e96d1dda8900cc46b96d4f41c73222c3a706a6a593e98f6095a916662bf02",
+      "repository_filename": "dists/trixie/pool/stable/amd64/containerd.io_2.4.2-4~debian.13~trixie_amd64.deb",
+      "package_metadata": {
+        "Package": "containerd.io",
+        "Version": "2.4.2-4~debian.13~trixie",
+        "Architecture": "amd64",
+        "Depends": "libc6 (>= 2.38), libseccomp2 (>= 2.6.0)",
+        "Recommends": null,
+        "Installed-Size": "86938",
+        "Homepage": "https://containerd.io",
+        "License": null
+      },
+      "provider": "docker",
+      "url": "https://download.docker.com/linux/debian/dists/trixie/pool/stable/amd64/containerd.io_2.4.2-4~debian.13~trixie_amd64.deb",
+      "desktop_identities": [],
+      "systemd_units": [
+        "lib/systemd/system/containerd.service"
+      ],
+      "notice_files": [
+        {
+          "path": "usr/share/doc/containerd.io/copyright",
+          "bytes": 1055,
+          "sha256": "75117cb25ae194921521e457ddd0575f29a2e1ba14de1b075f3b92dcc5b98671"
+        }
+      ],
+      "maintainer_scripts": {
+        "postinst": {
+          "sha256": "b067b9ca987d932009fa2cf47ca2832b3e6063d3ae4efbaaa864834f5265a4d4",
+          "bytes": 1342
+        },
+        "prerm": {
+          "sha256": "d994a6d302d6f0c763df2d895f2fc8434fbce785c8f574dceeb4f3c1c96bacb9",
+          "bytes": 251
+        },
+        "postrm": {
+          "sha256": "2afd20ffb250f7f17bc24772ed6031683bdc81ae373b1dc1c5bb66c32406b9cd",
+          "bytes": 450
+        }
+      }
+    },
+    {
+      "package": "docker-buildx-plugin",
+      "version": "0.39.1-1~debian.13~trixie",
+      "file": "docker-buildx-plugin_0.39.1-1~debian.13~trixie_amd64.deb",
+      "bytes": 18003924,
+      "sha256": "23ce9f5e567db2c482c4d62d9e3816d6adc27776b1459905ecfef89bbee52008",
+      "repository_filename": "dists/trixie/pool/stable/amd64/docker-buildx-plugin_0.39.1-1~debian.13~trixie_amd64.deb",
+      "package_metadata": {
+        "Package": "docker-buildx-plugin",
+        "Version": "0.39.1-1~debian.13~trixie",
+        "Architecture": "amd64",
+        "Depends": null,
+        "Recommends": null,
+        "Installed-Size": "73505",
+        "Homepage": "https://github.com/docker/buildx",
+        "License": null
+      },
+      "provider": "docker",
+      "url": "https://download.docker.com/linux/debian/dists/trixie/pool/stable/amd64/docker-buildx-plugin_0.39.1-1~debian.13~trixie_amd64.deb",
+      "desktop_identities": [],
+      "systemd_units": [],
+      "notice_files": [],
+      "maintainer_scripts": {}
+    },
+    {
+      "package": "docker-compose-plugin",
+      "version": "5.8.0-1~debian.13~trixie",
+      "file": "docker-compose-plugin_5.8.0-1~debian.13~trixie_amd64.deb",
+      "bytes": 8572204,
+      "sha256": "6c8608b64841dc00d0da20788ebdfbfe9bbc8fbad744a921781fbdf46af822f2",
+      "repository_filename": "dists/trixie/pool/stable/amd64/docker-compose-plugin_5.8.0-1~debian.13~trixie_amd64.deb",
+      "package_metadata": {
+        "Package": "docker-compose-plugin",
+        "Version": "5.8.0-1~debian.13~trixie",
+        "Architecture": "amd64",
+        "Depends": null,
+        "Recommends": "docker-buildx-plugin (>= 0.17.0)",
+        "Installed-Size": "33649",
+        "Homepage": "https://github.com/docker/compose",
+        "License": null
+      },
+      "provider": "docker",
+      "url": "https://download.docker.com/linux/debian/dists/trixie/pool/stable/amd64/docker-compose-plugin_5.8.0-1~debian.13~trixie_amd64.deb",
+      "desktop_identities": [],
+      "systemd_units": [],
+      "notice_files": [],
+      "maintainer_scripts": {}
+    },
+    {
+      "package": "docker-ce-rootless-extras",
+      "version": "5:29.10.1-1~debian.13~trixie",
+      "file": "docker-ce-rootless-extras_5%3a29.10.1-1~debian.13~trixie_amd64.deb",
+      "bytes": 10653944,
+      "sha256": "c743f85b9734fb039fda20ea804bae6020d443a2937ccaf57055bee7bf30d00f",
+      "repository_filename": "dists/trixie/pool/stable/amd64/docker-ce-rootless-extras_29.10.1-1~debian.13~trixie_amd64.deb",
+      "package_metadata": {
+        "Package": "docker-ce-rootless-extras",
+        "Version": "5:29.10.1-1~debian.13~trixie",
+        "Architecture": "amd64",
+        "Depends": "dbus-user-session, libc6 (>= 2.34)",
+        "Recommends": null,
+        "Installed-Size": "26048",
+        "Homepage": "https://docs.docker.com/go/rootless/",
+        "License": null
+      },
+      "provider": "docker",
+      "url": "https://download.docker.com/linux/debian/dists/trixie/pool/stable/amd64/docker-ce-rootless-extras_29.10.1-1~debian.13~trixie_amd64.deb",
+      "desktop_identities": [],
+      "systemd_units": [],
+      "notice_files": [],
+      "maintainer_scripts": {}
+    },
+    {
+      "package": "example_client-desktop",
+      "version": "6.4.0",
+      "file": "example_client-desktop_6.4.0_amd64.deb",
+      "bytes": 106454256,
+      "sha256": "41a3b081deb5756a18b7b8083ddf735219bd4434573f2573a932fc2ce58500e2",
+      "repository_filename": "pool/main/m/example_client-desktop/example_client-desktop_6.4.0-1_amd64.deb",
+      "package_metadata": {
+        "Package": "example_client-desktop",
+        "Version": "6.4.0",
+        "Architecture": "amd64",
+        "Depends": "libnotify4, libxtst6, libnss3",
+        "Recommends": "libappindicator3-1",
+        "Installed-Size": "294605",
+        "Homepage": "https://example_client.com",
+        "License": "Apache-2.0"
+      },
+      "provider": "example_client",
+      "url": "https://deb.packages.example_client.com/pool/main/m/example_client-desktop/example_client-desktop_6.4.0-1_amd64.deb",
+      "desktop_identities": [
+        "usr/share/applications/com.example_client.Desktop.desktop"
+      ],
+      "systemd_units": [],
+      "notice_files": [
+        {
+          "path": "opt/example_client/LICENSES.chromium.html",
+          "bytes": 5598206,
+          "sha256": "214152f78cc0b611f63ff8faefcc6670c4605ffbff05f092bb671e6df80ce741"
+        },
+        {
+          "path": "opt/example_client/LICENSE.txt",
+          "bytes": 11459,
+          "sha256": "4d93ac3d52a176c37a82bd8366410c42e4af3e8ebd3f7386fb08c1cfbd926cb1"
+        },
+        {
+          "path": "opt/example_client/resources/app.asar.unpacked/node_modules/cf-prefs/LICENSE",
+          "bytes": 1070,
+          "sha256": "9bd4c33ca6ddc6430aa20b4f6307ab1358b7879e88710730f008152a3f21c4a8"
+        },
+        {
+          "path": "opt/example_client/resources/app.asar.unpacked/node_modules/macos-notification-state/LICENSE",
+          "bytes": 1081,
+          "sha256": "c371ad5f6bed0faf04eda3b45bf3ddb569adef1569c2f0d42b33844ad161a716"
+        },
+        {
+          "path": "opt/example_client/resources/app.asar.unpacked/node_modules/registry-js/LICENSE",
+          "bytes": 1092,
+          "sha256": "371fcc6c09ada2d6103115f65cbe5e892893086c3abe837859753150fcfb808e"
+        },
+        {
+          "path": "opt/example_client/resources/app.asar.unpacked/node_modules/windows-focus-assist/LICENSE",
+          "bytes": 1091,
+          "sha256": "4737f1ceb451b2ccf438941ed02bd9333a4ba3794033023d185837d239555f64"
+        }
+      ],
+      "maintainer_scripts": {
+        "postinst": {
+          "sha256": "afcd7780db83f106cfda740de75edcd8a2b719c9cc2603b77380890f672d7480",
+          "bytes": 3106
+        },
+        "postrm": {
+          "sha256": "1f97b57ad620d6553bca36fba1917e1b1a079a66bfcdfeb6a0e44818070813f7",
+          "bytes": 407
+        }
+      }
+    },
+    {
+      "package": "kubectl",
+      "version": "1.37.3-1.1",
+      "file": "kubectl_1.37.3-1.1_amd64.deb",
+      "bytes": 12077604,
+      "sha256": "1d97113356bf6e19381ada7657bd588ad27d193a3f3084d1e7b77675063656ae",
+      "repository_filename": "amd64/kubectl_1.37.3-1.1_amd64.deb",
+      "package_metadata": {
+        "Package": "kubectl",
+        "Version": "1.37.3-1.1",
+        "Architecture": "amd64",
+        "Depends": null,
+        "Recommends": null,
+        "Installed-Size": "60483",
+        "Homepage": "https://kubernetes.io",
+        "License": null
+      },
+      "provider": "kubernetes",
+      "url": "https://pkgs.k8s.io/core:/stable:/v1.37/deb/amd64/kubectl_1.37.3-1.1_amd64.deb",
+      "desktop_identities": [],
+      "systemd_units": [],
+      "notice_files": [
+        {
+          "path": "usr/share/doc/kubectl/LICENSE",
+          "bytes": 11596,
+          "sha256": "0a01c61fe0ccc3f477daf3666d75088bf86c5b651f4f5c8ad0a47e36611a6dc1"
+        }
+      ],
+      "maintainer_scripts": {}
+    }
+  ],
+  "signed_metadata_files": [
+    {
+      "file": "deb.packages.example_client.com_dists_stable_InRelease",
+      "sha256": "4ba9230286d85dad6295104c52c11dbc259023d681cf923bf7761956e92b1a63",
+      "bytes": 10401
+    },
+    {
+      "file": "deb.packages.example_client.com_dists_stable_main_binary-amd64_Packages",
+      "sha256": "68118ee88694011f981a0f0dbf1a9dd5f9d5f08ce8eff62953ba598d6f9df303",
+      "bytes": 42336
+    },
+    {
+      "file": "download.docker.com_linux_debian_dists_trixie_InRelease",
+      "sha256": "120e43a6b31e6a98f29ecea7813b96e94b3b76ca041772f603269efbd6450cb3",
+      "bytes": 32480
+    },
+    {
+      "file": "download.docker.com_linux_debian_dists_trixie_stable_binary-amd64_Packages",
+      "sha256": "b3306de32c137381f637b92980d333420744dc6863b0ab5473c50ef14413c5ed",
+      "bytes": 352096
+    },
+    {
+      "file": "pkgs.k8s.io_core:_stable:_v1.37_deb_InRelease",
+      "sha256": "5fef5dca6d2d061e9fd7a8bff33d2a0c18d0941d1e9b4852a40b2b5a613ab4e8",
+      "bytes": 1227
+    },
+    {
+      "file": "pkgs.k8s.io_core:_stable:_v1.37_deb_Packages",
+      "sha256": "c9569fb10302ad54cf395a7eaf6d54fbe9ffca85c8fb24d577f892e177fcd2be",
+      "bytes": 34059
+    }
+  ],
+  "source_and_notice_publication": "Not accepted by binary download or static notice hashes alone; corresponding-source and full notice obligations remain release gates"
+}

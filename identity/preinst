@@ -1,0 +1,30 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+set -eu
+case "$1" in
+    install|upgrade)
+        owner=$(dpkg-divert --listpackage /etc/os-release)
+        case "$owner" in
+            karyo-linux-release) ;;
+            '')
+                if [ -e /etc/os-release ] || [ -L /etc/os-release ]; then
+                    if [ ! -L /etc/os-release ]; then
+                        echo 'Existing administrator OS identity needs manual review.' >&2
+                        exit 1
+                    fi
+                    case "$(readlink /etc/os-release)" in
+                        ../usr/lib/os-release|/usr/lib/os-release) ;;
+                        *) echo 'Nonstandard OS identity link needs manual review.' >&2; exit 1 ;;
+                    esac
+                fi
+                if [ -e /etc/os-release.debian-karyo ] || [ -L /etc/os-release.debian-karyo ]; then
+                    echo 'Existing OS identity backup needs administrator review.' >&2
+                    exit 1
+                fi
+                dpkg-divert --package karyo-linux-release --divert /etc/os-release.debian-karyo \
+                    --rename --add /etc/os-release
+                ;;
+            *) echo 'Another package owns the OS identity diversion.' >&2; exit 1 ;;
+        esac
+        ;;
+esac

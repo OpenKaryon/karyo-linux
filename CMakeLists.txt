@@ -103,3 +103,10 @@ install(PROGRAMS boot/plymouth_handoff_hook DESTINATION ${CMAKE_INSTALL_DATADIR}
     RENAME karyo-plymouth-handoff COMPONENT boot-policy)
 install(FILES boot/plymouth_start.conf DESTINATION lib/systemd/system/plymouth-start.service.d
     RENAME 50-karyo-handoff.conf COMPONENT boot-policy)
+
+# Debian keeps its vendor identity and package ownership. A native diversion
+# gives the distro its own editable /etc override without rebuilding base-files.
+install(FILES identity/os_release DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}
+    RENAME os-release COMPONENT release-identity)
+install(FILES LICENSE docs/RELEASE_IDENTITY.md
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-release COMPONENT release-identity)

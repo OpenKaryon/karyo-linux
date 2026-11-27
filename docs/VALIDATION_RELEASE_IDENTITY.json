@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "component": "karyo-linux-release",
+  "source_revision": "30e3363efe426cf1554df9fb43b6ecfd19264bd2",
+  "package": {
+    "file": "karyo-linux-release_0.1.0-1_amd64.deb",
+    "sha256": "cac62df2d70497766c7be04bb570181b19d4d2925d9e84707c6f4e584f1dfc5b",
+    "bytes": 13684
+  },
+  "build_validation": {
+    "ctest": "passed",
+    "ctest_scope": "all",
+    "ctest_regex": null,
+    "dpkg_deb": "passed"
+  },
+  "base_files": {
+    "package": "base-files",
+    "version": "13.8+deb13u8",
+    "file": "base-files_13.8+deb13u8_amd64.deb",
+    "bytes": 88324,
+    "sha256": "f5a0546098f38bad5843380521781fe7214e5a283d3bed63f79c505545f262af",
+    "source": "Native Debian signed APT metadata; exact original package; not installed on builder",
+    "host_status_unchanged": true
+  },
+  "ordinary_native_lifecycle": {
+    "package_sha256": "cac62df2d70497766c7be04bb570181b19d4d2925d9e84707c6f4e584f1dfc5b",
+    "base_files_sha256": "f5a0546098f38bad5843380521781fe7214e5a283d3bed63f79c505545f262af",
+    "results": [
+      {
+        "variant": "debian-symlink",
+        "install": true,
+        "conffile_upgrade": true,
+        "base_files_reinstall": true,
+        "remove_retains_configuration": true,
+        "purge_restores_original": true,
+        "clean_dpkg": true
+      },
+      {
+        "variant": "administrator-file",
+        "install_refuses_manual_override": true,
+        "original_identity_unchanged": true,
+        "no_diversion_created": true,
+        "clean_dpkg": true
+      }
+    ],
+    "network": "none",
+    "memory_limit_mib": 512,
+    "personal_machines_touched": false
+  },
+  "observations": [
+    "Two disposable native Debian containers, one CPU and 512 MiB each, without network access.",
+    "The ordinary Debian vendor symlink is diverted before unpacking the Karyo conffile; the vendor file remains Debian-owned.",
+    "A metadata-only QA version upgrade preserves an administrator comment in the Karyo conffile.",
+    "A real base-files update from 13.8+deb13u7 to the original signed 13.8+deb13u8 package preserves the active Karyo override.",
+    "Normal removal retains the Karyo conffile and diversion. Purge restores the original symlink, resolving to the updated vendor file.",
+    "An initial administrator regular identity file is refused before creating a diversion, and its exact bytes remain unchanged.",
+    "Both containers finish with a clean dpkg audit. No package was installed on the build host or personal systems."
+  ],
+  "limitations": [
+    "This is native package lifecycle acceptance, not a fresh-image boot or installer detection result.",
+    "The QA upgrade changes package metadata only; changed conffile contents retain ordinary native dpkg arbitration.",
+    "The current desktop preview predates this package; final edition image selection and install acceptance remain open."
+  ]
+}

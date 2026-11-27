@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "source": {
+    "path": ".."
+  },
+  "package": {
+    "name": "karyo-linux-release",
+    "version": "0.1.0-1",
+    "architecture": "amd64",
+    "maintainer": "Karyo Developers <developers@karyo.invalid>",
+    "description": "Karyo Linux identity with native Debian base-file ownership",
+    "section": "admin",
+    "depends": [
+      "base-files (>= 13)"
+    ],
+    "maintainer_scripts": {
+      "preinst": "identity/preinst",
+      "postrm": "identity/postrm"
+    }
+  },
+  "build": {
+    "directory": ".",
+    "component": "release-identity"
+  }
+}

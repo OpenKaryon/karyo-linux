@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+PRETTY_NAME="Karyo Linux 0.1"
+NAME="Karyo Linux"
+VERSION_ID="0.1"
+VERSION="0.1 (trixie)"
+VERSION_CODENAME=trixie
+ID=karyo
+ID_LIKE=debian
+HOME_URL="https://github.com/OpenKaryon/karyo-linux"
+SUPPORT_URL="https://github.com/OpenKaryon/karyo-linux/issues"

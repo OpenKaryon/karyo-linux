@@ -150,3 +150,15 @@ and absence of live overrides passed. Exact artifact/capture hashes and the
 remaining source-cache issue are in VALIDATION_FRESH_DESKTOP_INSTALL.json.
 These observations supersede the earlier fresh-source gate for that v4 preview;
 manual partition, alongside, encryption and final editions remain unaccepted.
+
+
+## Launcher identity
+
+Installer revision7 uses the existing square Karyo mark in its desktop entry
+and declares the standard Calamares startup window class. The branding already
+selects the same mark as productIcon; the application launcher no longer asks
+for a generic software-install glyph. This changes packaged metadata only and
+keeps upstream Calamares, authorization and target-disk behavior unchanged.
+The actual new-image title/taskbar association and progress/finish visuals still
+require native observation. Upstream documents the window-icon branding field
+in its [default descriptor](https://github.com/calamares/calamares/blob/calamares/src/branding/default/branding.desc).

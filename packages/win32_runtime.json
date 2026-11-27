@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "source": {
+    "path": ".."
+  },
+  "package": {
+    "name": "karyo-linux-win32-runtime",
+    "version": "0.1.0-1",
+    "architecture": "amd64",
+    "maintainer": "Karyo Developers <developers@karyo.invalid>",
+    "description": "Coordinated frozen 32-bit and 64-bit Windows application runtime",
+    "section": "metapackages",
+    "depends": [
+      "karyo-win32 (>= 0.1.0-2)",
+      "fonts-wine (= 10.0~repack-6+karyo4)",
+      "libwine:amd64 (= 10.0~repack-6+karyo4)",
+      "wine (= 10.0~repack-6+karyo4)",
+      "wine64 (= 10.0~repack-6+karyo4)",
+      "wine64-preloader (= 10.0~repack-6+karyo4)",
+      "libwine:i386 (= 10.0~repack-6+karyo4)",
+      "wine32:i386 (= 10.0~repack-6+karyo4)",
+      "wine32-preloader:i386 (= 10.0~repack-6+karyo4)"
+    ]
+  },
+  "build": {
+    "directory": ".",
+    "component": "win32-runtime-policy"
+  }
+}

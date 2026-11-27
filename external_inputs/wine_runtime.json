@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "kind": "frozen-compatibility-runtime",
+  "runtime": "wine",
+  "version": "10.0~repack-6+karyo4",
+  "architectures": [
+    "amd64",
+    "i386"
+  ],
+  "artifacts": [
+    {
+      "package": "fonts-wine",
+      "architecture": "all",
+      "file": "fonts-wine_10.0~repack-6+karyo4_all.deb",
+      "version": "10.0~repack-6+karyo4",
+      "sha256": "ce2977b9e35cabee7c4124c18bfd0d9a21cef03830c185ab26f78831e1534fb8",
+      "bytes": 194524,
+      "native_manifest_sha256": "82a5b55b2226b5afdcc44d53d3993aae615c2630b2f3968a8002fee736f2ff6b"
+    },
+    {
+      "package": "libwine",
+      "architecture": "amd64",
+      "file": "libwine_10.0~repack-6+karyo4_amd64.deb",
+      "version": "10.0~repack-6+karyo4",
+      "sha256": "45cfa65993cdfe588bac480f5be71b8b7a63379e044f4a3e017400a93db806f0",
+      "bytes": 111360772,
+      "native_manifest_sha256": "82a5b55b2226b5afdcc44d53d3993aae615c2630b2f3968a8002fee736f2ff6b"
+    },
+    {
+      "package": "wine",
+      "architecture": "all",
+      "file": "wine_10.0~repack-6+karyo4_all.deb",
+      "version": "10.0~repack-6+karyo4",
+      "sha256": "79e382cdd69ebc3c3cf6bd578a40c0c29273648b67e1f877b612762e23144b37",
+      "bytes": 71336,
+      "native_manifest_sha256": "82a5b55b2226b5afdcc44d53d3993aae615c2630b2f3968a8002fee736f2ff6b"
+    },
+    {
+      "package": "wine64",
+      "architecture": "amd64",
+      "file": "wine64_10.0~repack-6+karyo4_amd64.deb",
+      "version": "10.0~repack-6+karyo4",
+      "sha256": "5ae2543f4403e81f154a667ba4c0e902c080f515c21eb3bcfa12805df9055cff",
+      "bytes": 273324,
+      "native_manifest_sha256": "82a5b55b2226b5afdcc44d53d3993aae615c2630b2f3968a8002fee736f2ff6b"
+    },
+    {
+      "package": "wine64-preloader",
+      "architecture": "amd64",
+      "file": "wine64-preloader_10.0~repack-6+karyo4_amd64.deb",
+      "version": "10.0~repack-6+karyo4",
+      "sha256": "fcb0fe17cb75216b726c5f03e28c0581864216b1296af5033304f46cfc88546b",
+      "bytes": 29272,
+      "native_manifest_sha256": "82a5b55b2226b5afdcc44d53d3993aae615c2630b2f3968a8002fee736f2ff6b"
+    },
+    {
+      "package": "libwine",
+      "architecture": "i386",
+      "file": "libwine_10.0~repack-6+karyo4_i386.deb",
+      "version": "10.0~repack-6+karyo4",
+      "sha256": "1dce82dc51eebcb050f5928951a98035e3e2efc43e5d1cbe0c57ce0b995cc0ab",
+      "bytes": 104187340,
+      "native_manifest_sha256": "032c70953408c0d6114a4a040f8770504e4ebfb78ee77547aa8331195c82111a"
+    },
+    {
+      "package": "wine32",
+      "architecture": "i386",
+      "file": "wine32_10.0~repack-6+karyo4_i386.deb",
+      "version": "10.0~repack-6+karyo4",
+      "sha256": "b93d4bf8dad78cce4750fc698b0d5044d7ef44b76a42df35e59fb8fbd6a53b10",
+      "bytes": 291496,
+      "native_manifest_sha256": "032c70953408c0d6114a4a040f8770504e4ebfb78ee77547aa8331195c82111a"
+    },
+    {
+      "package": "wine32-preloader",
+      "architecture": "i386",
+      "file": "wine32-preloader_10.0~repack-6+karyo4_i386.deb",
+      "version": "10.0~repack-6+karyo4",
+      "sha256": "7bfb6b08065bac1b263d1d32a58e113361c99a2187e919698db8a1b661ffc36d",
+      "bytes": 28908,
+      "native_manifest_sha256": "032c70953408c0d6114a4a040f8770504e4ebfb78ee77547aa8331195c82111a"
+    }
+  ],
+  "source_project": "https://github.com/OpenKaryon/karyo-de.git",
+  "source_recipes": [
+    {
+      "architecture": "amd64",
+      "recipe_file": "integrations/win32/wine-recipes/debian.json",
+      "recipe_sha256": "0662757b989e66f9a508dd1249c0d23904d492124fc2e0cb51e46628584a762a",
+      "native_manifest_sha256": "82a5b55b2226b5afdcc44d53d3993aae615c2630b2f3968a8002fee736f2ff6b",
+      "source": {
+        "name": "wine",
+        "version": "10.0~repack-6",
+        "dsc": {
+          "file": "wine_10.0~repack-6.dsc",
+          "sha256": "473ba1ffd6f51ed3025d1d041edc94296e7bfbc6a82baafd660c841fbd7a5453",
+          "bytes": 3860
+        },
+        "archives": [
+          {
+            "file": "wine_10.0~repack-6.debian.tar.xz",
+            "sha256": "2a8343e7da627528a348e591fcf4531a9935512d771f896226b5f375d4898679",
+            "bytes": 6215160
+          },
+          {
+            "file": "wine_10.0~repack.orig.tar.xz",
+            "sha256": "e87ff2971c9b2e79fc63341f044d7513e66f3c3782b49609746428caa87c6ee6",
+            "bytes": 28513816
+          }
+        ]
+      },
+      "ordered_patches": [
+        {
+          "file": "x11-popup-menu-type.patch",
+          "sha256": "54207a770bba208440a00ac434a12e7a57db78643f4c24094cc16dfe250e1be6",
+          "bytes": 2202
+        },
+        {
+          "file": "owned-close-button.patch",
+          "sha256": "863af83b9d0ffa5488ea328b70e0af673d0ef684fc668ef9bed7492956b303e0",
+          "bytes": 2176
+        },
+        {
+          "file": "default-child-region.patch",
+          "sha256": "d7da3afe7a88f72f9ea79283eca750c34023b104bc4e526bba1da160b4b344cb",
+          "bytes": 10451
+        }
+      ],
+      "build": {
+        "revision": "karyo4",
+        "distribution": "trixie",
+        "maintainer": "Karyo Developers <developers@openkaryon.invalid>",
+        "message": "Preserve menus and apply shared default child caption appearance and shape.",
+        "binaries": [
+          "libwine",
+          "wine",
+          "wine64",
+          "wine64-preloader",
+          "fonts-wine"
+        ],
+        "source_date_epoch": 1795215210
+      }
+    },
+    {
+      "architecture": "i386",
+      "recipe_file": "integrations/win32/wine-recipes/debian-i386.json",
+      "recipe_sha256": "f33caa8f2ca6e1115479e2c86bf28051e0ee3d983eeb5f344c0325b24a205db5",
+      "native_manifest_sha256": "032c70953408c0d6114a4a040f8770504e4ebfb78ee77547aa8331195c82111a",
+      "source": {
+        "name": "wine",
+        "version": "10.0~repack-6",
+        "dsc": {
+          "file": "wine_10.0~repack-6.dsc",
+          "sha256": "473ba1ffd6f51ed3025d1d041edc94296e7bfbc6a82baafd660c841fbd7a5453",
+          "bytes": 3860
+        },
+        "archives": [
+          {
+            "file": "wine_10.0~repack-6.debian.tar.xz",
+            "sha256": "2a8343e7da627528a348e591fcf4531a9935512d771f896226b5f375d4898679",
+            "bytes": 6215160
+          },
+          {
+            "file": "wine_10.0~repack.orig.tar.xz",
+            "sha256": "e87ff2971c9b2e79fc63341f044d7513e66f3c3782b49609746428caa87c6ee6",
+            "bytes": 28513816
+          }
+        ]
+      },
+      "ordered_patches": [
+        {
+          "file": "x11-popup-menu-type.patch",
+          "sha256": "54207a770bba208440a00ac434a12e7a57db78643f4c24094cc16dfe250e1be6",
+          "bytes": 2202
+        },
+        {
+          "file": "owned-close-button.patch",
+          "sha256": "863af83b9d0ffa5488ea328b70e0af673d0ef684fc668ef9bed7492956b303e0",
+          "bytes": 2176
+        },
+        {
+          "file": "default-child-region.patch",
+          "sha256": "d7da3afe7a88f72f9ea79283eca750c34023b104bc4e526bba1da160b4b344cb",
+          "bytes": 10451
+        }
+      ],
+      "build": {
+        "revision": "karyo4",
+        "distribution": "trixie",
+        "maintainer": "Karyo Developers <developers@openkaryon.invalid>",
+        "message": "Preserve menus and apply shared default child caption appearance and shape.",
+        "binaries": [
+          "libwine",
+          "wine",
+          "wine32",
+          "wine32-preloader",
+          "fonts-wine"
+        ],
+        "source_date_epoch": 1795215210,
+        "architecture": "i386"
+      }
+    }
+  ],
+  "qualification": {
+    "existing": "Both exact native architectures and shared files passed the frozen ordinary DE runtime/menu cases",
+    "new_distribution_images": "not-yet-built-or-tested"
+  },
+  "engines_changed": false,
+  "update_policy": "An exact-version metapackage keeps both architectures together; select a new tested cohort and upgrade the metapackage rather than mixing engine builds"
+}

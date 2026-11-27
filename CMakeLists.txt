@@ -138,3 +138,8 @@ foreach(preset everyday development science_data ml_ai bioinformatics)
   install(FILES LICENSE docs/PRESETS.md DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-preset-${preset_binary}
       COMPONENT preset-${preset})
 endforeach()
+
+
+# Keep exact engine architectures together through ordinary APT dependency rules.
+install(FILES LICENSE docs/FROZEN_COMPATIBILITY.md
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-win32-runtime COMPONENT win32-runtime-policy)

@@ -45,3 +45,20 @@ native application/desktop acceptance and do not change their known limits.
 The final image-matched companion, checksums/signature, QA report and install
 instructions remain release artifacts; no private repository, credentials,
 account provisioning or private signing material is a source input.
+
+
+## Exact Debian source metadata
+
+The preliminary [native mapping](VALIDATION_DEBIAN_SOURCE_MAPPING.json) reads
+Source, Built-Using and Static-Built-Using from each hash-checked original binary
+in the intermediate Standard image. Exact Debian source identities are matched
+to authenticated APT Sources records, preserving their archive filenames, sizes,
+SHA256 and original configured mirror references. Binary filenames are not a
+basis for inventing source versions or download locations.
+
+All 636 Debian source identities for that intermediate installed set matched.
+The one unresolved older installer version is retained explicitly: the current
+companion selects installer version 0.1.0-7 and does not pretend its source is the
+same as the intermediate 0.1.0-6 input. This metadata check neither mirrors every
+Debian source archive nor accepts the final edition image or vendor runtime.
+Both final installed sets still require their own source and notice matching.

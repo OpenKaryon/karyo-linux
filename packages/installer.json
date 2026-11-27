@@ -5,7 +5,7 @@
   },
   "package": {
     "name": "karyo-linux-installer",
-    "version": "0.1.0-6",
+    "version": "0.1.0-7",
     "architecture": "amd64",
     "maintainer": "Karyo Developers <developers@karyo.invalid>",
     "description": "Offline Karyo Linux Calamares configuration and target handoff",

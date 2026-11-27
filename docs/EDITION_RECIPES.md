@@ -45,3 +45,15 @@ The first new-cohort attempt using identity revision1 stopped on live-build's
 temporary LOCAL identity diversion. It produced no accepted image. Current
 recipes select vendor-identity revision2 and installer6; their new native replay
 and complete-image observations supersede neither old manifests nor failed logs.
+
+
+## Current compatibility cohort
+
+Version 0.1.0-dev.20261127.1 explicitly enables i386 packages while retaining the
+amd64 boot target. [Frozen compatibility inputs](FROZEN_COMPATIBILITY.md) add
+the unchanged accepted Wine32/64 binaries, their exact-version coordinating
+metapackage and current launchers. The original 59/69 archive receipts above
+describe the earlier native-only cohorts; they do not prove the new inputs,
+multiarch image or application runtime. A new captured signed repository and
+fresh-image acceptance are required. The Darling engine remains unselected;
+its optional frontend reports missing/incompatible runtime explicitly.

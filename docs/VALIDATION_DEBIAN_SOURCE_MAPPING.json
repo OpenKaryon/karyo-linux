@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "scope": "Read-only source metadata mapping for the intermediate Standard image; final edition matching and publication remain separate",
+  "image_sha256": "98a4636c841aafa94232813b333b8b11e683517a00e28cc78b863b3726ed1993",
+  "installed_binary_identities": 944,
+  "binding_counts": {
+    "authenticated-debian-source": 896,
+    "external-source-companion": 3,
+    "own-public-source": 44,
+    "unresolved-exact-source": 1
+  },
+  "debian_source_identities": 636,
+  "source_index_sha256": "a45fdcea0d1218eec7430aaac74f1e2630183a0eed72b27eb1180ab1c9aecead",
+  "authenticated_source_records": 38600,
+  "source_indexes": 6,
+  "signed_releases": 3,
+  "source_metadata_fields": [
+    "Source",
+    "Built-Using",
+    "Static-Built-Using"
+  ],
+  "unresolved_exact_identities": [
+    {
+      "binary": "karyo-linux-installer",
+      "source": "karyo-linux-installer",
+      "version": "0.1.0-6",
+      "role": "binary-source"
+    }
+  ],
+  "observations": [
+    "Every shipped binary control was read from its exact hash-checked retained binary input",
+    "Every Debian source identity and version matched an actual authenticated APT Sources record with archive filenames, sizes, SHA256 and declared mirror references",
+    "The only unmatched input is the older installer version 0.1.0-6, intentionally outside the current companion selected for installer version 0.1.0-7",
+    "The mapping does not reconstruct source versions or URLs from a binary filename",
+    "APT metadata capture used separate temporary source/list/cache state without changing the build host package database or foreign architectures"
+  ],
+  "open": [
+    "Repeat exact mapping against both final edition manifests",
+    "Match the selected source and notice companion to the final binaries",
+    "Export and sign final inventories and referenced metadata",
+    "Source archive references are not a claim that all Debian archives are mirrored or that external vendor binaries are reproduced"
+  ]
+}

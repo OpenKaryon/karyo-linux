@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "scope": "Fresh Standard11 offline UEFI installation and ISO-free stock Secure Boot fallback, actual installed baseline, ordinary reboot and retained file on an own disposable QA disk; not Workstation or hardware acceptance",
+  "version": "0.1.0-dev.20261128.3",
+  "source_iso_sha256": "ece87efd9f630aa6918fb442d2309318ed6a9e12c885470522ec32d57e7e1496",
+  "distro_recipe_source": "11b6d9d046cee6b53b0fe0369645de7ca81faa7d",
+  "profiles_source": "54edad9436a5355913a7bc7b4b955bd35ab24a38",
+  "installation": {
+    "installer_version": "0.1.0-10",
+    "native_completion_succeeded": true,
+    "native_target_mounts_empty": true,
+    "network": "Virtio NIC disconnected before installer launch, verified down again at completion; no carrier reenable sent",
+    "partition_table": "GPT",
+    "partition_header_sha256": "2b3ac62f6325c8d5682695709eb9f55e3604cdab982314166442a256e095c41b",
+    "partition_headers_read_only_after_shutdown": true
+  },
+  "installed_boot": {
+    "source_ISO_present": false,
+    "NIC_present": false,
+    "fresh_stock_Microsoft_OVMF_variables": true,
+    "SMM_and_secure_pflash": true,
+    "firmware_input": {
+      "code_sha256": "1a46295574430cfb7f825ee3e4dc64b052acbef08e310377ed7c64cb757a9dc1",
+      "initial_vars_sha256": "0d12f9839018a68f4b13c9819cbf607b8b62d566f9c9dd7966550d93335f06b2"
+    },
+    "custom_keys_enrolled": false,
+    "target_package_repair": false,
+    "actual_SecureBoot": 1,
+    "actual_SetupMode": 0,
+    "actual_kernel_lockdown": "none [integrity] confidentiality",
+    "kernel": "6.12.118+deb13-amd64",
+    "stock_signed_shim_sha256": "e103c5d02657879f141b086ed703584d28bb9e2721b423333be085ee1b4d397b",
+    "stock_signed_GRUB_sha256": "970bccf30d50a10b6f8559474a8de0f61218431c0f969a22231f8c8542573565",
+    "fallback_matches_stock_signed_payloads": true
+  },
+  "installed_baseline": {
+    "installed_package_architecture_identities": 1175,
+    "requested_packages_and_exact_versions_present": true,
+    "ordinary_account_and_sudo": true,
+    "ordinary_account_count": 1,
+    "no_live_user_or_live_overrides": true,
+    "root_password_locked": true,
+    "installed_resolver_stub": true,
+    "keyboard_us_ru_alt_shift": true,
+    "profile_host_active": true,
+    "python3_alias": "Python 3.13.5",
+    "cold_dns_fixed_module_sha256": {
+      "cold_network.py": "53e863001ec8f3eb3042fe38ae43622945722eb2d8f4c1327f2283c5b41e8785",
+      "network_watch.py": "0af1209e07cf2821b018e743b07ede04034e2a83f314145932ff15b92820dd0c",
+      "network_uplink.py": "7c4a45897bea3aa1a251679e3e94d8cefa155e921a6eeac61b9617fe0b54e190"
+    },
+    "bootloader_maintenance": {
+      "platform": "grub-efi-amd64",
+      "version": "2.12-9+deb13u4",
+      "opposite_platform_absent": true,
+      "exact_source_root_plus_selected_platform": true,
+      "firmware": "efi",
+      "persistent_removable_fallback_policy": true,
+      "vendor_and_fallback_match_stock_signed_payloads": true
+    }
+  },
+  "ordinary_UI": {
+    "first_password_Home_and_Start_Terminal": true,
+    "post_reboot_password_Home_and_Start_Terminal": true,
+    "password_recorders_stopped_before_input": true,
+    "screenshot_sha256": {
+      "installer_finish": "18c684332e6aedb76ae71f146da1a212526f96c33303f0cf34545e63215e8935",
+      "first_Home": "5f28d17589ada43c95ca13a66c146c05a6ad7db98cf4e999c624289c04178bb5",
+      "first_Terminal": "c18651185a0b56a1953f85d740de1979fe643461248ff8ff958324e3dec83945",
+      "post_reboot_Home": "bb95d5a470d5d12eb3055d2de6964be6c25b19edf5bc04e51f863c3d82b06371",
+      "post_reboot_Terminal": "cb3add1edb7744c6106b59de532adac46f5886fba3937236ae0cd4c227c6c7c5"
+    }
+  },
+  "ordinary_reboot": {
+    "boot_id_changed": true,
+    "ordinary_note_read_again_unchanged_without_rewrite": true,
+    "note_sha256": "fcc265dd79e7467fdf1c5a092763afbaefe2d165acf976efab8b89f5f724b60d",
+    "normal_quiet_splash_log_policy_present": true,
+    "post_reboot_secure_boot": {
+      "SecureBoot": 1,
+      "SetupMode": 0,
+      "kernel_lockdown": "none [integrity] confidentiality"
+    }
+  },
+  "normal_ACPI_shutdown": {
+    "exit_code": 0,
+    "OOM_killed": false
+  },
+  "limits": [
+    "This is the unchanged image11 ISO, not the next version4 boot/menu follow-up.",
+    "Installed networking, VPN teardown, Workstation roles and physical firmware remain separate gates.",
+    "Initial live automatic DHCP was observed separately before disconnecting its carrier for the installer.",
+    "Sampled virtual-display evidence does not establish unsampled or physical display behavior."
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "scope": "Fresh Standard11 BIOS offline installation, actual ISO-free login, ordinary reboot, original file readback and unprovisioned Bitwarden startup on an own disposable QA disk; not full network or hardware acceptance",
+  "version": "0.1.0-dev.20261128.3",
+  "source_iso_sha256": "ece87efd9f630aa6918fb442d2309318ed6a9e12c885470522ec32d57e7e1496",
+  "distro_build_source": "11b6d9d046cee6b53b0fe0369645de7ca81faa7d",
+  "profile_source": "54edad9436a5355913a7bc7b4b955bd35ab24a38",
+  "installation": {
+    "installer_version": "0.1.0-10",
+    "native_completion_succeeded": true,
+    "native_target_mounts_empty": true,
+    "initial_disk": "fresh empty own 24GiB qcow2",
+    "NIC_present": false,
+    "source_ISO_absent_at_installed_boot": true,
+    "target_package_repair_performed": false
+  },
+  "installed_baseline": {
+    "kernel": "6.12.118+deb13-amd64",
+    "installed_package_architecture_identities": 1175,
+    "requested_packages_and_exact_versions_present": true,
+    "ordinary_account_and_sudo": true,
+    "ordinary_account_count": 1,
+    "no_live_user_or_live_overrides": true,
+    "root_password_locked": true,
+    "release_id_karyo_like_debian": true,
+    "installed_resolver_stub": true,
+    "keyboard_us_ru_alt_shift": true,
+    "profile_host_active": true,
+    "python3_alias": "Python 3.13.5",
+    "cold_dns_fixed_module_sha256": {
+      "cold_network.py": "53e863001ec8f3eb3042fe38ae43622945722eb2d8f4c1327f2283c5b41e8785",
+      "network_watch.py": "0af1209e07cf2821b018e743b07ede04034e2a83f314145932ff15b92820dd0c",
+      "network_uplink.py": "7c4a45897bea3aa1a251679e3e94d8cefa155e921a6eeac61b9617fe0b54e190"
+    },
+    "bootloader_maintenance": {
+      "platform": "grub-pc",
+      "version": "2.12-9+deb13u4",
+      "opposite_platform_absent": true,
+      "exact_source_root_plus_selected_platform": true,
+      "firmware": "bios",
+      "native_selected_BIOS_device_retained": true
+    }
+  },
+  "ordinary_UI": {
+    "first_Home_password_login": true,
+    "first_Terminal_via_Start_search_Open": true,
+    "post_reboot_Home_password_login": true,
+    "post_reboot_Terminal_via_Start_pinned_tile": true,
+    "Bitwarden_visible_in_Start": true,
+    "Bitwarden_blank_login_window_opened": true,
+    "Bitwarden_account_imported_or_used": false,
+    "password_recording_active": false,
+    "screenshot_sha256": {
+      "installer_finish": "626f74325e6e96dd00363ec4afdeeb1379ff4efc0e17791c33f5f1241193ca4a",
+      "first_Home": "ac1e94f28f02e727158c8dae24bd3c5924d5637bf27739abf033d53f1f1b8407",
+      "first_Terminal": "5a97f8f353e19e1fedb31c5becab6606d349d2f2a77c261dfdda7ae8083089d9",
+      "post_reboot_Home": "cefb917f993d8dd6885dbe2531d2b05ec5c568a7771c9e4925f1b9b02c7199de",
+      "post_reboot_Terminal": "96aef855bec8430014ee119733e547d5a5158019e22e393c6ce53552fbb0bbd9",
+      "Bitwarden_Start_result": "2be3e9aa3744cb402620f97572e9e04b9a8b504f7318582c1cbe85b13fa2b73e",
+      "Bitwarden_unprovisioned_window": "28ac28c02ef4339a0bb4ae1d590764519cdc40cd6544e796039afa015c0cb426"
+    }
+  },
+  "ordinary_reboot": {
+    "boot_id_changed": true,
+    "ordinary_note_read_again_unchanged_without_rewrite": true,
+    "note_sha256": "fcc265dd79e7467fdf1c5a092763afbaefe2d165acf976efab8b89f5f724b60d",
+    "platform": "grub-pc",
+    "platform_version": "2.12-9+deb13u4",
+    "ucf_version": "3.0052",
+    "profile_host_active": true,
+    "normal_quiet_splash_log_policy_present": true,
+    "selected_plymouth": "karyo-light-terracotta"
+  },
+  "partition_header": {
+    "partition_table": "MSDOS/MBR",
+    "logical_prefix_sha256": "482aaa02fc1325fac49ea0879173a9716097091780afa40da32ed86a9e442318",
+    "read_only_volume": true,
+    "VM_was_shutdown": true,
+    "scope": "Native qemu-img read of first two logical sectors; no image mount, guest boot, target write or filesystem-content claim"
+  },
+  "shutdown": {
+    "method": "ordinary ACPI request",
+    "container_exit": 0,
+    "OOM_killed": false
+  },
+  "limits": [
+    "Standard11 UEFI install and Workstation11 are separate gates; neither is accepted by this BIOS receipt.",
+    "No NIC was present, so this installed case does not establish DNS recovery, VPN lifecycle or public connectivity.",
+    "The separate next-recipe font and live-label follow-ups are not in this captured ISO.",
+    "Bitwarden was launched without an account; vault login, synchronization and Work visibility remain separate observations.",
+    "Virtual BIOS and sampled frames do not qualify physical firmware, graphics, Wi-Fi or Windows-host integration."
+  ]
+}

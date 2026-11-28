@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "scope": "Exact offline image11 development artifacts and image-matched source/signature checkpoint; not a production release or Workstation runtime acceptance",
+  "version": "0.1.0-dev.20261128.3",
+  "builder_source": "b3a125d6e10070f8e6ea98891c8110a149eb63e6",
+  "distro_recipe_source": "11b6d9d046cee6b53b0fe0369645de7ca81faa7d",
+  "profiles_source": "54edad9436a5355913a7bc7b4b955bd35ab24a38",
+  "original_UI_source_retained": "94784cf54891ba3abe7dfa320fadfb7e6b68b892",
+  "images": [
+    {
+      "edition": "standard",
+      "file": "karyo-linux-0.1.0-dev.20261128.3-amd64.iso",
+      "bytes": 2103261184,
+      "sha256": "ece87efd9f630aa6918fb442d2309318ed6a9e12c885470522ec32d57e7e1496",
+      "installed_binary_controls": 1174,
+      "archive_only_binary_controls": 13,
+      "debian_source_identities": 672,
+      "unresolved": []
+    },
+    {
+      "edition": "workstation",
+      "file": "karyo-linux-workstation-0.1.0-dev.20261128.3-amd64.iso",
+      "bytes": 2634524672,
+      "sha256": "5c9d5b2feed23538c800eb8f17a83b3e727894b22d67c4ad547b4b484fccc352",
+      "installed_binary_controls": 1214,
+      "archive_only_binary_controls": 11,
+      "debian_source_identities": 689,
+      "unresolved": []
+    }
+  ],
+  "source_companion": {
+    "file": "karyo-linux-0.1.0-dev.20261128.3-sources.tar.zst",
+    "bytes": 5364948061,
+    "sha256": "663e2426cdc6398c16a5aab127ddb99bc5be1c063979a06e40b5d9a18d81f30d",
+    "source_files": 3772,
+    "source_bytes": 5587471070,
+    "archive_entries": 3775,
+    "all_input_hashes_verified_while_packing": true
+  },
+  "independent_source_readback": {
+    "entries": 3775,
+    "independent_decompressed_file_hashes": 3774
+  },
+  "detached_QA_signature": {
+    "fingerprint": "46501CCF60FE4A99DD5080A68BB95B601EB19146",
+    "checksum_sha256": "3a1404d815c22c357eb470e687f1633195eebb8e5ad21ee55d99243866b21255",
+    "native_verify_passed": true,
+    "independent_exported_verify_passed": true,
+    "private_key_exported": false,
+    "production_publisher_trust": false
+  },
+  "runtime_boundaries": [
+    "Standard live BIOS, enforced live Secure Boot and automatic virtio DHCP have separate scoped receipts.",
+    "Standard BIOS installation, reboot and retained file are recorded separately in VALIDATION_STANDARD11_BIOS_INSTALL.json.",
+    "Current Standard UEFI installed acceptance is a separate active case; Workstation11 has no runtime acceptance from this artifact checkpoint.",
+    "Recipe version4 has source-only boot/menu and live-label follow-ups; its final ISO tests remain required.",
+    "Original upstream licenses, notices and source-view limitations remain in the companion; no private overlay, user state or test credentials are included."
+  ]
+}

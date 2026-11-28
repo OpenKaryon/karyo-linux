@@ -43,6 +43,21 @@ survived normal reboot, and ordinary Home/Work retained-file reads used distinct
 network/resolver objects. That no-NIC update is not connectivity or fresh-ISO
 acceptance. No older passing observation is reassigned to image11.
 
+[VALIDATION_LIVE_BOOT11.json](VALIDATION_LIVE_BOOT11.json) adds exact Standard11
+live BIOS and enforced Secure Boot observations. Its ordinary virtio NIC obtained
+DHCP automatically, with public DNS and HTTPS from the live main desktop; this
+does not qualify physical Wi-Fi or hotplug. A separate diagnostic exposed the
+signed EFI loader's font restriction and a visible BIOS fallback warning.
+The next recipe selects the font by platform and names the live desktop Home.
+These source follow-ups target version 0.1.0-dev.20261128.4; their final image
+boot and installation remain pending. Original image11 artifacts are unchanged.
+
+[VALIDATION_STANDARD11_BIOS_INSTALL.json](VALIDATION_STANDARD11_BIOS_INSTALL.json)
+records the fresh Standard11 no-NIC BIOS installation, ISO-free Home/Terminal,
+ordinary reboot, retained file, independent MBR readback and unprovisioned
+Bitwarden startup. Its normal shutdown passed. UEFI, Workstation, network
+lifecycle and the next-recipe changes remain separate gates.
+
 ## Other scoped evidence
 
 - MIGRATION_INVENTORY.md identifies ownership and the launcher matrix. Shared

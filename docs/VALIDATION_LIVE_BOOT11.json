@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "scope": "Exact Standard image11 live observations plus a separately scoped boot-branding source follow-up; no new installation or final follow-up image claim",
+  "standard_image11": {
+    "version": "0.1.0-dev.20261128.3",
+    "iso_sha256": "ece87efd9f630aa6918fb442d2309318ed6a9e12c885470522ec32d57e7e1496",
+    "bytes": 2103261184,
+    "distro_build_source": "11b6d9d046cee6b53b0fe0369645de7ca81faa7d",
+    "profiles_source": "54edad9436a5355913a7bc7b4b955bd35ab24a38",
+    "offline_contents": {
+      "installed_packages": 1174,
+      "archive_only_controls": 13,
+      "debian_source_identities": 672,
+      "unresolved": []
+    },
+    "BIOS_live": {
+      "ordinary_terminal": true,
+      "ordinary_desktop_list": true,
+      "NIC_present": false
+    },
+    "UEFI_live": {
+      "ordinary_terminal": true,
+      "ordinary_desktop_list": true,
+      "stock_Microsoft_OVMF_keys": true,
+      "custom_keys_enrolled": false,
+      "SecureBoot": 1,
+      "SetupMode": 0,
+      "kernel_lockdown": "integrity",
+      "kernel": "6.12.118+deb13-amd64",
+      "automatic_virtio_DHCP": true,
+      "manual_connection_changes": false,
+      "ordinary_main_desktop_public_DNS": true,
+      "ordinary_main_desktop_HTTPS": 200
+    },
+    "original_UEFI_GRUB_theme": "text mode; follow-up required",
+    "original_live_display_name": "Debian Live user"
+  },
+  "font_diagnostic": {
+    "derivative_sha256": "15e0edd8ac5b9040aacbda712acdd141fbe225878d7dcd6dd62c73537dacb8e8",
+    "parent_ISO_unchanged": true,
+    "single_changed_ISO_file": "/boot/grub/config.cfg",
+    "signed_EFI_payloads_unchanged": true,
+    "observed_theme_in_stock_SecureBoot_UEFI": true,
+    "observed_theme_in_BIOS": true,
+    "BIOS_fallback_warning_observed": true,
+    "diagnostic_is_release_artifact": false,
+    "final_source_config_sha256": "058b8e99914693fe5dc9a3efba66fd586efa1a764d567f347ca51377edb5c47a",
+    "final_source_grub_script_check": "passed",
+    "final_source_behavior": "Select bundled unicode font for EFI and the media font directly for BIOS, avoiding the failed preliminary BIOS lookup",
+    "exact_final_source_image_boot": "pending"
+  },
+  "next_recipe": {
+    "version": "0.1.0-dev.20261128.4",
+    "live_display_name": "Home",
+    "mechanism": "stock live-config user-fullname boot argument",
+    "installed_owner_account_settings_changed": false,
+    "package_selections_changed": false,
+    "new_image_build_and_live_account_observation": "pending"
+  },
+  "limits": [
+    "Fresh image11 installed boot and VPN teardown are separate gates, not established by live DHCP.",
+    "Workstation image11 is a separate build and has no acceptance from this Standard receipt.",
+    "The platform-specific final font configuration and Home label are source follow-ups, not changes to the captured image11 ISO.",
+    "Frame sampling and virtual NIC observations do not qualify physical firmware, Wi-Fi, graphics hardware or unsampled transitions."
+  ]
+}

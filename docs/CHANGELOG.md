@@ -4,16 +4,43 @@ These notes describe the current implementation, not an accepted release. The
 final Standard/Workstation image matrix remains open. Consult the eventual QA
 report and resolved-input manifests for the exact delivered versions and scope.
 
-## Next candidate inputs
+## Final recipe candidate: 0.1.0-dev.20261128.4
+
+- Keep the signed image11 binary inputs unchanged. Select the GRUB font by
+  firmware: the signed EFI loader's bundled font for EFI, the medium's font
+  directly for BIOS. Avoid the earlier preliminary failed BIOS font lookup.
+- Name the live desktop Home through the ordinary live-config full-name input.
+  The live username remains user; this is not a preprovisioned installed account.
+- Capture recipe source separately from the unchanged binary/repository
+  producer revisions. Preserve the original UI and profile source bindings in
+  the source companion; a new image recipe does not rebuild every binary.
+- Build and inspect both editions through the same Builder. Exact final-image
+  boot, install and network-lifecycle qualification is still pending. Source
+  changes and a running image job are not an accepted artifact.
+
+## Image11 intermediate checkpoint: 0.1.0-dev.20261128.3
 
 - Advance the exact profile package cohort for cold NetworkManager DNS
-  persistence and select `0.1.0-dev.20261128.3` for both candidate recipes.
+  persistence and select `0.1.0-dev.20261128.3` for both image11 recipes.
 - Verify nine Debian DEBs, seven selected functional CTest targets and the
   actual packaged Python modules. Native source recovery passed on Debian and
   Ubuntu separately. These input checks do not establish a new ISO or upgrade;
   the original image10 teardown failure remains recorded.
-- Retain installer revision10 and all external engine inputs. The candidate
-  needs a new signed repository/source companion and its own runtime evidence.
+- Retain installer revision10 and all external engine inputs. Complete exact
+  contents/source inspection of both built ISOs, an image-matched source
+  companion, independent archive readback and detached QA-signature verification.
+  See VALIDATION_IMAGE11_ARTIFACTS.json for the hashes and original source roles.
+- Observe actual Standard BIOS and enforced live Secure Boot entry, automatic
+  virtio DHCP and Home DNS/HTTPS. Preserve the original font/menu and live-label
+  follow-ups rather than treating the source fix above as a passing image test.
+- Complete fresh offline Standard BIOS/MBR and UEFI/GPT installations. Both
+  installed disks pass password Home/Terminal entry, exact package/module checks,
+  ordinary reboot, unchanged user data and normal shutdown. Actual installed
+  UEFI SecureBoot1/SetupMode0/integrity persists after reboot with stock signed
+  fallback payloads and no target repair or custom keys.
+- Keep Workstation11 runtime unqualified. Its offline artifact checks do not
+  replace the required final Workstation Home/Work and VPN/DNS lifecycle tests.
+  These intermediate results do not qualify recipe version4.
 
 ## Image10 QA checkpoint
 
@@ -35,8 +62,9 @@ report and resolved-input manifests for the exact delivered versions and scope.
 - Pass current Workstation no-NIC live Home/Terminal/listing and opaque installer
   startup, complete both genuine offline installs and initial ISO-free
   Home/Work/rootless payload. Pass one ordinary reboot, Home/Work reentry,
-  retained files and cached rootless payload on both firmware modes; keep
-  shutdown and final network lifecycle acceptance pending. See QA_REPORT.md for the current matrix and limits.
+  retained files, cached rootless payload, normal shutdown and independent
+  partition-header readback on both firmware modes. Keep the recorded DNS
+  teardown defect and final lifecycle gate open. See QA_REPORT.md for exact scope.
 
 ## Current image8 QA checkpoint
 

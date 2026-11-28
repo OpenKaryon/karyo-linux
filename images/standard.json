@@ -3,7 +3,7 @@
   "distribution": "trixie",
   "architecture": "amd64",
   "edition": "standard",
-  "version": "0.1.0-dev.20261128.1",
+  "version": "0.1.0-dev.20261128.2",
   "configuration_directory": "live/branded",
   "archive_areas": [
     "main",
@@ -54,7 +54,7 @@
     "karyo-linux-boot-palette=0.1.0-1",
     "karyo-linux-boot-policy=0.1.0-3",
     "karyo-linux-browser-defaults=0.1.0-1",
-    "karyo-linux-installer=0.1.0-9",
+    "karyo-linux-installer=0.1.0-10",
     "karyo-linux-release=0.1.0-2",
     "karyo-linux-session-policy=0.1.0-2",
     "karyo-linux-system-defaults=0.1.0-1",

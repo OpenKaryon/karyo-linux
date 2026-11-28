@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "status": "passed within installed Standard update scope",
+  "scope": "Two earlier accepted Standard image9 disks, including their prior explicit stock-GRUB maintenance component, updated through ordinary signed APT without a new disk installation",
+  "signed_snapshot_manifest_sha256": "3fdefc4596b0480a39578625f80d3916307916511e3bff8ca81f212abf785ebe",
+  "selected_recipe_sha256": "9173c587e6463410a904789fd5031be03a41e3a7b8e153a24886900a95e1f28d",
+  "read_only_update_medium_sha256": "82fa6c971254ac69ca33369377ff81896f11d724fe2c589ff1ac2f1a260beb2e",
+  "cases": [
+    {
+      "firmware": "bios",
+      "original_iso_sha256": "43d0c52b04a8db42a4da36faad42a91f4a5bff48470ee1b4e7ff0655f9442d24",
+      "installer_before": "0.1.0-9",
+      "installer_after": "0.1.0-10",
+      "native_APT_signature_checks_enabled": true,
+      "network": "No NIC; selected signed local snapshot only",
+      "no_removals": true,
+      "installed_package_architecture_identities": 1175,
+      "exact_recipe_pins_present": true,
+      "ordinary_account_rows_and_captured_configurations_preserved": true,
+      "boot_identity_changed": true,
+      "normal_password_Home_and_Terminal_observed": true,
+      "Home_observation_sha256": "3f9b93f199fc2956d8b6add2eb1a4cb7a26dcb04f004c43310d6f2623d1efdf4",
+      "ordinary_Home_note_sha256_before_and_after": "3b16a760359ac4c2ffcfd402d39b1ce926a418444102ce946eecda088a7d78e5",
+      "normal_shutdown_exit": 0
+    },
+    {
+      "firmware": "uefi",
+      "original_iso_sha256": "43d0c52b04a8db42a4da36faad42a91f4a5bff48470ee1b4e7ff0655f9442d24",
+      "installer_before": "0.1.0-9",
+      "installer_after": "0.1.0-10",
+      "native_APT_signature_checks_enabled": true,
+      "network": "No NIC; selected signed local snapshot only",
+      "no_removals": true,
+      "installed_package_architecture_identities": 1175,
+      "exact_recipe_pins_present": true,
+      "ordinary_account_rows_and_captured_configurations_preserved": true,
+      "boot_identity_changed": true,
+      "normal_password_Home_and_Terminal_observed": true,
+      "Home_observation_sha256": "ba0795c0b6cd6c3a4e6c2c38dab5e70e5d3f7f3f580d347df8951688cb156bfb",
+      "ordinary_Home_note_sha256_before_and_after": "3b16a760359ac4c2ffcfd402d39b1ce926a418444102ce946eecda088a7d78e5",
+      "normal_shutdown_exit": 0
+    }
+  ],
+  "limits": [
+    "This changes installer 0.1.0-9 to 0.1.0-10; unchanged desktop binaries are not presented as a new DE version upgrade",
+    "The existing stock GRUB component is retained; this is not a new GRUB-version upgrade or a fresh installer10 target-job test",
+    "Fresh image10 BIOS/UEFI installation and the Workstation update/runtime matrix remain separate",
+    "Physical devices, real Windows-host integration and Secure Boot require their own observations"
+  ]
+}

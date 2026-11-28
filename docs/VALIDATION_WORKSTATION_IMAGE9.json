@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "status": "passed exact offline contents and source mapping only",
+  "edition": "workstation",
+  "artifact": {
+    "file": "karyo-linux-workstation-0.1.0-dev.20261128.1-amd64.iso",
+    "bytes": 2634240000,
+    "sha256": "42a9459aa3bb679d7a668356a5afd6a75f161760c4ae34c1318b60505c0d6aab"
+  },
+  "producer": {
+    "builder": "90cb7adc5f1954bf8c747d256e0613ce3aaf11f4",
+    "distribution_recipe": "7a218c846f9e0da1b0d7bf36fb319ebd6fc2702a",
+    "installer": "1a7fb9ff4fd0ffd009eb2bb9232da707a241256c",
+    "reused_desktop_binary_sources": "94784cf54891ba3abe7dfa320fadfb7e6b68b892"
+  },
+  "installed_packages": 1213,
+  "kernel": [
+    "linux-image-6.12.118+deb13-amd64"
+  ],
+  "contents_checks": {
+    "requested_packages_present": true,
+    "pinned_versions_match": true,
+    "excluded_browser_and_desktop_packages_absent": true,
+    "build_account_absent": true,
+    "root_password_locked": true,
+    "private_signing_state_absent": true,
+    "ordinary_apt_caches_and_indexes_empty": true,
+    "build_logs_empty": true,
+    "machine_id_uninitialized": true,
+    "complete_signed_media_archive_preserved": true,
+    "included_archive_signature": "verified"
+  },
+  "source_mapping": {
+    "status": "complete mapping",
+    "installed_binaries": 1213,
+    "debian_source_identities": 688,
+    "unresolved": [],
+    "image_manifest_sha256": "bfb218a4833f85c69fdf52c9c494d51255fafa4d99b20052a37a77d62a90ecaa",
+    "source_index_sha256": "d83b40c4588db31848baffe76c1875f26e6b57cd36a9853d6e5b1b379035d74c",
+    "companion_manifest_sha256": "692247c6d824da44ac05879d9ce9cd89fe87a0ad88d19b7df70bbb0533676abd"
+  },
+  "scope_limits": [
+    "No cold Workstation image9 boot, installation, first-entry or upgrade/reboot acceptance is asserted by this offline receipt",
+    "Native BIOS/UEFI install and installed Secure Boot observations of Standard image9 are separate",
+    "The later installer10 platform-maintenance job is not included in this immutable image9",
+    "Physical hardware and real Windows-host integration remain separate gates",
+    "Deferred IDE input and any separately maintained private overlay are not included"
+  ]
+}

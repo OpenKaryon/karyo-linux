@@ -1,0 +1,60 @@
+#!/usr/bin/python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Select Debian's maintenance package in the mounted installation target."""
+import argparse
+import os
+from pathlib import Path
+import stat
+import subprocess
+import tempfile
+
+
+def configure(firmware, device=None):
+    if os.geteuid() != 0:
+        raise ValueError('Run in the installation target as root')
+    if firmware not in ('bios', 'efi') or (firmware == 'efi' and device is not None):
+        raise ValueError('Unsupported bootloader selection')
+    if firmware == 'bios':
+        if not device or not device.startswith('/dev/') or any(c.isspace() or c == ',' for c in device):
+            raise ValueError('Use the BIOS installation device selected in Calamares')
+        if not stat.S_ISBLK(os.stat(device).st_mode):
+            raise ValueError('The selected BIOS installation device is unavailable')
+    source = Path('/etc/apt/sources.list.d/karyo-media.sources')
+    if not source.is_file() or not Path('/opt/karyo/archive/dists/trixie/InRelease').is_file():
+        raise ValueError('The signed offline installation archive is unavailable')
+    # This job uses only the image's signed local archive. User/vendor sources
+    # remain in place and are not contacted during an offline installation.
+    fields = source.read_text().splitlines()
+    if 'URIs: file:/opt/karyo/archive' not in fields or sum(x.startswith('URIs:') for x in fields) != 1:
+        raise ValueError('Unexpected offline installation archive source')
+    platform = 'grub-pc' if firmware == 'bios' else 'grub-efi-amd64'
+    payload = 'grub-pc-bin' if firmware == 'bios' else 'grub-efi-amd64-bin'
+    version = subprocess.check_output(['dpkg-query', '-W', '-f=${Version}', payload], text=True).strip()
+    if not version or any(c.isspace() for c in version):
+        raise ValueError('The installed GRUB payload version is unavailable')
+    selections = (
+        'grub-efi-amd64 grub2/update_nvram boolean true\n'
+        'grub-efi-amd64 grub2/force_efi_extra_removable boolean true\n'
+    ) if firmware == 'efi' else (
+        'grub-pc grub-pc/install_devices multiselect ' + device + '\n'
+        'grub-pc grub-pc/install_devices_empty boolean false\n'
+    )
+    env = dict(os.environ, DEBIAN_FRONTEND='noninteractive', UCF_FORCE_CONFFOLD='1')
+    subprocess.run(['debconf-set-selections'], input=selections, text=True, env=env, check=True)
+    with tempfile.TemporaryDirectory(prefix='karyo-grub-sources-', dir='/run') as empty:
+        options = ['-o', 'Dir::Etc::sourcelist=' + str(source),
+                   '-o', 'Dir::Etc::sourceparts=' + empty]
+        subprocess.run(['apt-get', *options, 'update'], env=env, check=True)
+        subprocess.run(['apt-get', *options, '--yes', '--no-remove', '--no-install-recommends',
+                        'install', platform + '=' + version], env=env, check=True)
+    installed = subprocess.check_output(['dpkg-query', '-W', '-f=${Status}\n${Version}', platform], text=True)
+    if installed != 'install ok installed\n' + version:
+        raise RuntimeError('Debian did not configure the selected GRUB maintenance package')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('firmware', choices=('bios', 'efi'))
+    parser.add_argument('device', nargs='?')
+    args = parser.parse_args()
+    configure(args.firmware, args.device)

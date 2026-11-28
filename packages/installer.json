@@ -5,7 +5,7 @@
   },
   "package": {
     "name": "karyo-linux-installer",
-    "version": "0.1.0-9",
+    "version": "0.1.0-10",
     "architecture": "amd64",
     "maintainer": "Karyo Developers <developers@karyo.invalid>",
     "description": "Offline Karyo Linux Calamares configuration and target handoff",
@@ -34,7 +34,8 @@
       "karyo-fonts",
       "karyo-linux-release (>= 0.1.0-2)",
       "grub-efi-amd64-signed",
-      "shim-signed"
+      "shim-signed",
+      "ucf"
     ],
     "maintainer_scripts": {
       "preinst": "installer/preinst",

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "status": "passed within installed Workstation update scope",
+  "base": "Existing genuine offline-installed Workstation QA disk after earlier signed cohort7/8 updates",
+  "firmware": "UEFI; ordinary OVMF, no Secure Boot claim",
+  "installer_before": "0.1.0-8",
+  "installer_after": "0.1.0-10",
+  "signed_repository_manifest_sha256": "fa8ed731761d0b36ae824672f393dbd665f260c337501337f2dbf13402234c19",
+  "native_APT": {
+    "source": "Exact selected signed local archive and normal authenticated Debian base/security repositories",
+    "signature_verification_bypassed": false,
+    "removals": false,
+    "requested_recipe_pins_present": true,
+    "installed_package_architecture_identities": 1214
+  },
+  "preservation": {
+    "both_account_database_rows": true,
+    "desktop_configuration_and_administrator_conffile": true,
+    "existing_Home_Work_notes": true,
+    "notes_read_from_actual_ordinary_role_terminals_after_reboot": true,
+    "notes_rewritten_after_reboot": false
+  },
+  "lifecycle": {
+    "one_normal_reboot": true,
+    "boot_id_changed": true,
+    "ordinary_Home_password_login_and_Terminal": true,
+    "ordinary_Work_menu_switch_and_Terminal": true,
+    "different_actual_app_network_namespaces": true,
+    "profile_host_active": true,
+    "normal_ACPI_shutdown_exit": 0,
+    "oom_killed": false
+  },
+  "retained_observer_history": [
+    "First file-only APT plan stopped before package installation because this older cohort lacked Debian signed boot packages. The next check confirmed exact package state equality to baseline before using normal signed Debian sources.",
+    "Postboot reader first lacked its original read-only QA input mount. Remounting that medium corrected only the reader; APT and baseline were not repeated."
+  ],
+  "limits": [
+    "No fresh image10 Calamares acceptance is claimed by this update.",
+    "No new GRUB-version or desktop-binary upgrade is claimed where those inputs remained unchanged.",
+    "VPN, DNS payload, protected desktop, Secure Boot and physical hardware gates retain separate evidence."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "distribution": "trixie",
+  "architecture": "amd64",
+  "origin": "Original Debian packages verified against signed APT metadata",
+  "role": "Offline archive inputs; the conflicting BIOS/EFI maintenance packages must not both be installed in the live root",
+  "artifacts": [
+    {
+      "package": "grub-efi-amd64",
+      "version": "2.12-9+deb13u4",
+      "file": "grub-efi-amd64_2.12-9+deb13u4_amd64.deb",
+      "bytes": 46688,
+      "sha256": "4a605a9d10112491cc258358cd21dc93c978c96c95686df179d228d805e6d15e"
+    },
+    {
+      "package": "grub-pc",
+      "version": "2.12-9+deb13u4",
+      "file": "grub-pc_2.12-9+deb13u4_amd64.deb",
+      "bytes": 128480,
+      "sha256": "22fe1c4bae3559b9f935a4063115bcec3da176d333a72943df45f1c6a10d39b3"
+    },
+    {
+      "package": "ucf",
+      "version": "3.0052",
+      "file": "ucf_3.0052_all.deb",
+      "bytes": 43296,
+      "sha256": "ab5a6d5a621ad07034ce29d0c2587e6e267ecd2975458b2c8a7d0ada77dcb95b"
+    }
+  ]
+}

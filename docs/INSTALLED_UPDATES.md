@@ -57,3 +57,35 @@ DNS in distinct namespaces. It does not establish Lab protection or
 active VPN lifecycle on a final clean Workstation image. Final image acceptance,
 the explicitly limited manual-alongside case and physical/Secure Boot checks
 retain their own reports and open gates.
+
+
+## Installer revision update on accepted Standard systems
+
+VALIDATION_STANDARD_UPDATE10.json records a later signed local-snapshot update
+from installer 0.1.0-9 to 0.1.0-10 on accepted Standard image9 BIOS and UEFI
+disks. Both keep their earlier explicit stock-GRUB component. Native APT ran
+without a NIC or removals; exact recipe pins, ordinary account rows and captured
+configuration survived. Each machine then rebooted, reached Home/Terminal
+through its ordinary password login, retained the same user-owned note hash
+and shut down normally with exit zero.
+
+This installed update observation does not qualify the new installer job on a
+fresh disk or an untested Workstation update. It also does not claim a newer
+GRUB or desktop binary version where those inputs remained unchanged.
+
+
+## Workstation installer revision update
+
+VALIDATION_WORKSTATION_UPDATE10.json records an installed UEFI Workstation
+update from installer 0.1.0-8 to 0.1.0-10 using the selected signed local archive
+and ordinary authenticated Debian repositories. Native APT removed no packages.
+Both account rows, desktop metadata, existing user notes and the administrator
+boot conffile survived the update and one normal reboot. Ordinary Home login,
+Work menu switching and Terminal launches passed; each role read its unchanged
+note in a different actual app network namespace. ACPI shutdown finished with
+exit zero and no OOM.
+
+The first file-only simulation and a later read-only media-path observer error
+remain retained separately. Neither required another baseline, a reinstall or
+a repeat of the successful APT transaction. This does not qualify fresh
+image10 installation, active VPN/DNS payload or a new bootloader version.

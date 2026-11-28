@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "scope": "Exact Standard image9 offline contents/source references, fresh offline installations, installed entry and one enabled Secure Boot fallback boot; not a production release",
+  "version": "0.1.0-dev.20261128.1",
+  "artifact": {
+    "file": "karyo-linux-0.1.0-dev.20261128.1-amd64.iso",
+    "bytes": 2102970368,
+    "sha256": "43d0c52b04a8db42a4da36faad42a91f4a5bff48470ee1b4e7ff0655f9442d24"
+  },
+  "frozen_build_inputs": {
+    "builder": "90cb7adc5f1954bf8c747d256e0613ce3aaf11f4",
+    "distro": "7a218c846f9e0da1b0d7bf36fb319ebd6fc2702a",
+    "unchanged_DE_binary_source": "94784cf54891ba3abe7dfa320fadfb7e6b68b892",
+    "DE_binaries_not_rebuilt_for_later_diagnostic_only_source": true
+  },
+  "offline_contents": {
+    "installed_package_architecture_identities": 1173,
+    "complete_embedded_media_archive_signature_verified": true,
+    "requested_exact_versions_present": true,
+    "build_account_private_signing_state_absent": true,
+    "ordinary_apt_caches_and_indexes_empty": true
+  },
+  "sources": {
+    "installed_binaries": 1173,
+    "debian_source_identities": 671,
+    "unresolved": [],
+    "source_index_sha256": "d83b40c4588db31848baffe76c1875f26e6b57cd36a9853d6e5b1b379035d74c",
+    "two_independently_authenticated_snapshots_preserved": true,
+    "Debian_source_archives_hash_verified": 2141,
+    "Debian_source_archive_bytes": 5036080005,
+    "final_image9_companion_archive": "not yet packed; exact reference mapping and cached archives are not final publication"
+  },
+  "firmware": {
+    "bios": {
+      "live_and_installed_network": "no NIC",
+      "target": "Own initially empty24GiB virtual disk",
+      "layout": "MSDOS/MBR and ext4",
+      "installer_version": "0.1.0-9",
+      "unchanged_source_image_no_live_package_repair": true,
+      "native_bootloader_and_unmount_completed": true,
+      "all_done_capture_sha256": "4559cb331ab1ff8077135db19c3fa8b802ba8abf5d1e780f8ec71ab2f1699da4",
+      "live_normal_shutdown_exit_code": 0,
+      "ISO_free_normal_password_Home_and_terminal_observed": true,
+      "installed_baseline": {
+        "kernel": "6.12.118+deb13-amd64",
+        "installed_package_architecture_identities": 1173,
+        "requested_packages_and_exact_versions_present": true,
+        "ordinary_account_count": 1,
+        "ordinary_account_and_sudo": true,
+        "no_live_user_or_live_overrides": true,
+        "root_password_locked": true,
+        "keyboard_us_ru_alt_shift": true,
+        "installed_resolver_stub": true,
+        "profile_host_active": true,
+        "python3_alias": "Python 3.13.5",
+        "plymouth_theme": "karyo-light-terracotta"
+      },
+      "new_image9_ordinary_menu_restart_matrix": "not yet run; older image8 evidence remains separate"
+    },
+    "uefi": {
+      "live_and_installed_network": "no NIC",
+      "target": "Own initially empty24GiB virtual disk",
+      "layout": "GPT,512MiB FAT32 ESP and ext4",
+      "installer_version": "0.1.0-9",
+      "unchanged_source_image_no_live_package_repair": true,
+      "native_bootloader_and_unmount_completed": true,
+      "all_done_capture_sha256": "bc55e25962a1560b044dfe7b1d8a9b387ad8224b5e0de658acf336e9a88cd28c",
+      "live_normal_shutdown_exit_code": 0,
+      "ISO_free_normal_password_Home_and_terminal_observed": true,
+      "installed_baseline": {
+        "kernel": "6.12.118+deb13-amd64",
+        "installed_package_architecture_identities": 1173,
+        "requested_packages_and_exact_versions_present": true,
+        "ordinary_account_count": 1,
+        "ordinary_account_and_sudo": true,
+        "no_live_user_or_live_overrides": true,
+        "root_password_locked": true,
+        "keyboard_us_ru_alt_shift": true,
+        "installed_resolver_stub": true,
+        "profile_host_active": true,
+        "python3_alias": "Python 3.13.5",
+        "plymouth_theme": "karyo-light-terracotta"
+      },
+      "new_image9_ordinary_menu_restart_matrix": "not yet run; older image8 evidence remains separate"
+    }
+  },
+  "installed_secure_boot": {
+    "scope": "Actual installed Standard9 fallback boot after stock same-version shim/GRUB reinstallation, no installation ISO or NIC",
+    "stock_OVMF_inputs": {
+      "code_sha256": "1a46295574430cfb7f825ee3e4dc64b052acbef08e310377ed7c64cb757a9dc1",
+      "initial_vars_sha256": "0d12f9839018a68f4b13c9819cbf607b8b62d566f9c9dd7966550d93335f06b2"
+    },
+    "fresh_stock_MS_variables_not_normal_install_NVRAM": true,
+    "custom_keys_enrolled": false,
+    "firmware_booted_generic_disk_fallback": true,
+    "actual_kernel_variables": {
+      "SecureBoot": 1,
+      "SetupMode": 0
+    },
+    "actual_kernel_lockdown": "none [integrity] confidentiality",
+    "stock_signed_shim_sha256": "e103c5d02657879f141b086ed703584d28bb9e2721b423333be085ee1b4d397b",
+    "stock_signed_GRUB_sha256": "970bccf30d50a10b6f8559474a8de0f61218431c0f969a22231f8c8542573565",
+    "vendor_and_fallback_match_stock_signed_payloads": true,
+    "actual_normal_password_Home_and_terminal": true,
+    "boot_id_changed_from_normal_UEFI": true,
+    "ordinary_Home_file_retained": true,
+    "capture_sha256": [
+      "dc0e9b25d34fe2c328a1c59c5dc9821a03f662a8348bc57de2796d73f613d574",
+      "40948d3e89c5f350068c17ce9476bb68615f5fd2db29ea404eee1aa7fb24e4c4"
+    ]
+  },
+  "ordinary_same_version_maintainer_check": {
+    "two_exact_stock_Debian_packages": [
+      "grub-efi-amd64-signed",
+      "shim-signed"
+    ],
+    "native_APT_plan_no_removals": true,
+    "local_DEB_acquisition_external_sources_disabled": true,
+    "dpkg_audit_empty": true,
+    "vendor_chain_refreshed": true,
+    "signed_payload_hashes_preserved": true,
+    "fallback_same_version_payload_hashes_preserved": true,
+    "limits": "This is not a two-version GRUB upgrade or proof that a GRUB-only package update deploys its payload."
+  },
+  "remaining": [
+    "Per-firmware stock GRUB platform-package lifecycle and persistent removable-fallback update policy; image9 currently includes bin/signed payload packages, not grub-pc/grub-efi-amd64 maintainer packages.",
+    "Current Workstation9 contents/source/runtime matrix is separate and still building.",
+    "Current image9 live Secure Boot, Workstation Secure Boot and image9 ordinary menu restart/shutdown matrix are not qualified here.",
+    "Image9 final source archive and matched detached QA artifact signatures are not yet published.",
+    "Physical firmware/hybrid GPU/Wi-Fi/devices and actual Windows-host channels remain separate unavailable gates.",
+    "Previously documented intermittent Workstation BIOS restart, first pinned Terminal and owner-palette cases are not declared repaired.",
+    "The independently maintained IDE artifact remains explicitly deferred."
+  ]
+}

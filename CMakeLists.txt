@@ -19,7 +19,7 @@ if(BUILD_TESTING)
 endif()
 
 # Separate installer payload. Installing it performs no disk operation.
-install(DIRECTORY installer/modules/karyo_target DESTINATION lib/calamares/modules COMPONENT installer)
+install(DIRECTORY installer/modules/karyo_target installer/modules/karyo_grub_platform DESTINATION lib/calamares/modules COMPONENT installer)
 install(DIRECTORY installer/config/ DESTINATION ${CMAKE_INSTALL_DATADIR}/karyo-linux/installer COMPONENT installer)
 # --config selects the entire Calamares application data directory. Reuse its
 # packaged QML modules without copying or overriding the upstream payload.
@@ -146,3 +146,9 @@ endforeach()
 # Keep exact engine architectures together through ordinary APT dependency rules.
 install(FILES LICENSE docs/FROZEN_COMPATIBILITY.md
     DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-win32-runtime COMPONENT win32-runtime-policy)
+
+install(PROGRAMS installer/karyo-grub-platform DESTINATION libexec/karyo-linux
+    RENAME grub-platform COMPONENT installer)
+if(BUILD_TESTING)
+  add_test(NAME distro-grub-platform COMMAND ${Python3_EXECUTABLE} -B -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/tests -p test_grub_platform.py)
+endif()

@@ -230,3 +230,17 @@ revision9 package/configuration checks from an older unchanged Standard live
 kernel boot. EFI SecureBoot=1, SetupMode=0 and kernel integrity lockdown were
 observed there; graphical Home was not observed. Neither observation qualifies
 an installed revision9 target or replaces its required BIOS/EFI install matrix.
+
+
+The unchanged Standard image9 completed both offline erase-disk installations
+with installer9, native bootloader success and all target mounts released.
+Both disks reached ordinary ISO-free Home/terminal and their1173-package
+baseline. Its installed signed fallback chain also booted with stock enabled
+Secure Boot to Home/terminal. VALIDATION_STANDARD_IMAGE9.json keeps the exact
+artifact, firmware and source bindings distinct from the outstanding ordinary
+GRUB platform-package update policy and other image/hardware gates.
+
+
+Installer10 retains Debian's ordinary bootloader maintenance package after native Calamares deployment. A final target job selects grub-pc for the explicitly selected BIOS installation device, or grub-efi-amd64 for EFI, with persistent Debian fallback policy. These conflicting packages are offline signed-archive inputs rather than a pair installed in the live root. ucf is an explicit installer dependency. Native APT uses only the local media source, the existing payload version and --no-remove; Debian owns configuration merging, GRUB deployment and future updates. A deliberate BIOS no-bootloader selection remains untouched. No package operation occurs on the live/build host.
+
+The underlying stock per-firmware install/reinstall components passed on both installed QA targets; this new job still requires package extraction and an actual offline install from a newly matched image. Existing image9 receipts remain unchanged and do not claim this later integration.

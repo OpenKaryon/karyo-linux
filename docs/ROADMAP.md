@@ -114,3 +114,23 @@ console log in those reviewed post-GRUB boundaries. This scoped observation
 does not cover shutdown splash, real owner-palette changes, unsampled flashes,
 physical displays or the still-open Workstation post-restart entry. See
 VALIDATION_STARTUP_IMAGE8.json.
+
+
+Standard image9 adds an actual installed Secure Boot fallback observation.
+Its1173-package contents and exact source references passed, as did new no-NIC
+BIOS/MBR and UEFI/GPT offline Calamares9 installs and ISO-free password entry to
+Home/terminal with installed baselines. After a stock same-version shim/GRUB
+reinstall, a fresh-MS-variable OVMF boot reached Home/terminal with SecureBoot1,
+SetupMode0 and integrity lockdown; the ordinary Home note survived. These facts
+do not qualify physical firmware, current live/Workstation Secure Boot, a new
+GRUB-version upgrade, or the still-open platform-package maintenance policy.
+See VALIDATION_STANDARD_IMAGE9.json for exact inputs and remaining gates.
+
+
+Workstation image9 is also built and transferred with exact SHA256 verification.
+Its 1213 package identities, complete signed installation archive, requested pins,
+empty ordinary APT caches/indexes and absence of build accounts/signing state
+passed offline inspection. All binaries mapped to exact source inputs with no
+unresolved record (688 Debian source identities). This is not cold Workstation
+live/install/reboot acceptance. The subsequent installer10 maintenance job is
+not part of image9. See VALIDATION_WORKSTATION_IMAGE9.json.

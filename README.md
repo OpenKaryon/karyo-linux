@@ -4,13 +4,15 @@ Karyo Linux is a Debian-based operating system with the independently packaged
 Karyo desktop. Standard and Workstation are two edition plans built by the same
 [Karyo Builder](https://github.com/OpenKaryon/karyo-builder).
 
-**Status: native live-image previews and installer integration in progress.**
-Builder's repository, signing and image stages are implemented. Genuine hybrid
-preview images have been built and inspected. Home was observed on real BIOS
-and UEFI QA boots, including BIOS without a NIC. Fresh offline Calamares
-erase-disk installations completed on BIOS/MBR and UEFI/GPT. Both installed disks reached normal password login, Home and terminal
-without ISO or NIC. Current Standard/Workstation integration recipes are prepared; their new whole-image
-acceptance, broader installer modes and release checks remain in progress.
+**Status: development images and installed updates have scoped QA evidence;
+the next candidate is still under verification.** Builder's repository, signing
+and image stages are implemented. Both editions have genuine offline
+BIOS/MBR and UEFI/GPT installations, ISO-free Home/terminal entry, ordinary
+reboot and retained-data observations. Workstation also has Home/Work,
+simultaneous stock VPN traffic and rootless-container observations. A subsequent
+VPN disconnect exposed a DNS regression; its original failure is retained.
+The source correction passed native Debian/Ubuntu checks and signed installed
+updates, while its new whole-image network acceptance remains open.
 The first base is Debian 13 (trixie), amd64, with the ordinary
 Debian kernel, APT and Debian Live tooling.
 
@@ -29,8 +31,11 @@ The supported image-stage integration inputs live under images; see the
 [live preview](docs/LIVE_PREVIEW.md) and [installer preview](docs/INSTALLER_PREVIEW.md).
 The [development installation guide](docs/INSTALLATION.md) describes the live and
 installed flow without claiming that unfinished final-image gates have passed.
-The [current edition recipes](docs/EDITION_RECIPES.md) combine the newer accepted
-components and original vendor inputs; their whole-image release gates remain open.
+The [current edition recipes](docs/EDITION_RECIPES.md) select exact components
+and original vendor inputs. Read the [QA checkpoint](docs/QA_REPORT.md),
+[candidate preparation](docs/VALIDATION_IMAGE11_PREPARATION.json) and
+[installed profile update](docs/VALIDATION_PROFILE_UPDATE11.json) for their
+different inputs and verification scopes. None implies a production release.
 
 See also the [development change notes](docs/CHANGELOG.md) and the scoped
 [installer identity checks](docs/VALIDATION_INSTALLER_IDENTITY.json).

@@ -20,37 +20,43 @@ ordinary per-user data. The IDE input is explicitly deferred by the user until
 its separate maintainer supplies a Linux package; no placeholder is included.
 Optional private overlays, organization accounts and credentials are absent.
 
-The current development version is 0.1.0-dev.20261127. Native Builder output
-names start with karyo-linux- and distinguish the standard/workstation edition.
+The version is declared in each selected image recipe and copied into its
+resolved-input manifest. Native Builder output names start with karyo-linux-
+and distinguish the standard/workstation edition.
 Use a captured signed repository manifest and source revision for both image
 commands; resolve HEAD once before the package/repository/image sequence.
 
-These are buildable integration recipes, not an accepted release. The new
-cohort's complete dependency plan, hygiene, firmware/live/installed sessions,
-normal updates, Work services/network and installer progress/finish remain
-actual-image gates. The earlier desktop preview's passing BIOS/UEFI offline
-install observations are evidence for that earlier snapshot only. Secure Boot,
-physical hardware and real VMware host integration require their own evidence.
+These are buildable integration recipes, not a production release. Each
+candidate needs its own contents/source checks and scoped runtime evidence.
+Older successful installations do not qualify a new ISO. QA_REPORT.md identifies
+the last completed image checkpoint; VALIDATION_IMAGE11_PREPARATION.json records
+the newer signed inputs and native dependency plans. The independent installed
+update in VALIDATION_PROFILE_UPDATE11.json verifies package/data preservation,
+not a fresh image or VPN lifecycle. Physical hardware and real VMware host
+integration require their own evidence.
 
 
-[Native input/dependency observations](VALIDATION_EDITION_INPUTS.json) capture
-the exact 59/69 package cohorts and their signed repository manifest hashes.
-Both complete image selections and all five optional preset plans resolve from
-an empty dpkg status using native signed Debian/Karyo metadata. The builder host
+[Earlier native input/dependency observations](VALIDATION_EDITION_INPUTS.json)
+capture the original 59/69 package cohorts and their signed repository hashes.
+For that earlier cohort, both complete image selections and all five optional
+preset plans resolved from an empty dpkg status using native signed Debian/Karyo
+metadata. The builder host
 package state remains unchanged. Planned installation counts describe APT's
 empty-target simulation, not an installed rootfs inventory or runtime result.
 
 
-The first new-cohort attempt using identity revision1 stopped on live-build's
-temporary LOCAL identity diversion. It produced no accepted image. Current
-recipes select vendor-identity revision2 and installer6; their new native replay
-and complete-image observations supersede neither old manifests nor failed logs.
+The historical first cohort attempt using identity revision1 stopped on
+live-build's temporary LOCAL identity diversion. It produced no accepted image. The original
+receipts retain that failure. Later recipe changes select their own explicit
+identity/installer versions; read their resolved manifests rather than treating
+this historical installer6 preparation as the current selection.
 
 
-## Current compatibility cohort
+## Frozen compatibility input policy
 
-Version 0.1.0-dev.20261127.1 explicitly enables i386 packages while retaining the
-amd64 boot target. [Frozen compatibility inputs](FROZEN_COMPATIBILITY.md) add
+The compatibility cohort introduced in version 0.1.0-dev.20261127.1 enables
+i386 packages while retaining the amd64 boot target.
+[Frozen compatibility inputs](FROZEN_COMPATIBILITY.md) add
 the unchanged accepted Wine32/64 binaries, their exact-version coordinating
 metapackage and current launchers. The original 59/69 archive receipts above
 describe the earlier native-only cohorts; they do not prove the new inputs,

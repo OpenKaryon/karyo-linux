@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "scope": "Candidate input recipes and verified Debian binary cohort; new ISO not built or accepted",
+  "DE_source": "54edad9436a5355913a7bc7b4b955bd35ab24a38",
+  "version": "0.1.0-dev.20261128.3",
+  "profile_versions": {
+    "karyo-profile-accounts": "0.1.3-5",
+    "karyo-profile-clipboard": "0.1.3-5",
+    "karyo-profile-host": "0.1.3-5",
+    "karyo-profile-external_provider-client": "0.1.3-5",
+    "karyo-profile-password-sync": "0.1.3-5",
+    "karyo-profile-runtime": "0.1.3-6",
+    "karyo-profile-session": "0.1.3-5",
+    "karyo-profile-lightdm": "0.1.3-5",
+    "karyo-profile-networkd": "0.1.3-5"
+  },
+  "actual_fixed_account_modules_extracted_and_matched": true,
+  "Debian_package_set_functional_CTest_targets": 7,
+  "native_source_bases": [
+    "Debian 13",
+    "Ubuntu 26.04.1"
+  ],
+  "installer_revision": "unchanged 0.1.0-10",
+  "editions": {
+    "standard": {
+      "recipe_sha256": "d90686ff6bd6224c7108a2aa533c2bb824d1fc27574a35f5b36dba95b33d7a50",
+      "candidate_file": "karyo-linux-0.1.0-dev.20261128.3-amd64.iso",
+      "schema_valid": true,
+      "candidate_built": false,
+      "runtime_acceptance": false
+    },
+    "workstation": {
+      "recipe_sha256": "861324829ab41de1d1eaeffa5fc7b674377d74cb70617cc14c137653d90a2a99",
+      "candidate_file": "karyo-linux-workstation-0.1.0-dev.20261128.3-amd64.iso",
+      "schema_valid": true,
+      "candidate_built": false,
+      "runtime_acceptance": false
+    }
+  },
+  "limits": [
+    "Image10 historical failure remains unchanged",
+    "New signed repository, source companion and candidate live/install/update validation still required"
+  ]
+}

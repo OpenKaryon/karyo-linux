@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "scope": "Actual signed profile package update on disposable copies of genuine image10 installations, followed by ordinary reboot, user reads and shutdown; not image11 fresh-install or connectivity acceptance",
+  "DE_source": "54edad9436a5355913a7bc7b4b955bd35ab24a38",
+  "QA_signing_fingerprint": "46501CCF60FE4A99DD5080A68BB95B601EB19146",
+  "production_repository": false,
+  "editions": {
+    "standard": {
+      "firmware": "bios",
+      "original_installation_ISO_sha256": "93196f000bb2b0096dbdda1be521a098d3ce8bf214920fc5d511946f5b916e8d",
+      "original_disk_read_only": true,
+      "signed_manifest_sha256": "b2f7068c0d5c261808e3b9381881cf61d3e38c35ce7f0d3782d4fa8d61c3e2f7",
+      "updated_packages": {
+        "karyo-profile-accounts:amd64": "0.1.3-5",
+        "karyo-profile-clipboard:amd64": "0.1.3-5",
+        "karyo-profile-host:amd64": "0.1.3-5",
+        "karyo-profile-lightdm:amd64": "0.1.3-5",
+        "karyo-profile-networkd:amd64": "0.1.3-5",
+        "karyo-profile-password-sync:amd64": "0.1.3-5",
+        "karyo-profile-runtime:amd64": "0.1.3-6",
+        "karyo-profile-session:amd64": "0.1.3-5"
+      },
+      "no_removals_or_unrelated_package_changes": true,
+      "accounts_configurations_original_user_files_preserved": true,
+      "fixed_module_sha256": {
+        "cold_network.py": "53e863001ec8f3eb3042fe38ae43622945722eb2d8f4c1327f2283c5b41e8785",
+        "network_watch.py": "0af1209e07cf2821b018e743b07ede04034e2a83f314145932ff15b92820dd0c",
+        "network_uplink.py": "7c4a45897bea3aa1a251679e3e94d8cefa155e921a6eeac61b9617fe0b54e190"
+      },
+      "normal_reboot_new_boot_id": true,
+      "profile_host_active_after_reboot": true,
+      "ordinary_Home_entry_and_original_file_read": true,
+      "ordinary_Work_entry_and_original_file_read": "not applicable",
+      "Home_Work_distinct_network_and_resolver": "not applicable",
+      "ordinary_shutdown_exit": 0,
+      "oom_killed": false
+    },
+    "workstation": {
+      "firmware": "uefi",
+      "original_installation_ISO_sha256": "23ae5aa5b1a0213ad41471fa08eaa00ed5770a0518ba843afda034d9cd7f5b32",
+      "original_disk_read_only": true,
+      "signed_manifest_sha256": "e3caeed195eb2e0bb656e4afdc4b7a1091fddc759236282f5c9825dc5282fbfb",
+      "updated_packages": {
+        "karyo-profile-accounts:amd64": "0.1.3-5",
+        "karyo-profile-clipboard:amd64": "0.1.3-5",
+        "karyo-profile-host:amd64": "0.1.3-5",
+        "karyo-profile-lightdm:amd64": "0.1.3-5",
+        "karyo-profile-external_provider-client:amd64": "0.1.3-5",
+        "karyo-profile-networkd:amd64": "0.1.3-5",
+        "karyo-profile-password-sync:amd64": "0.1.3-5",
+        "karyo-profile-runtime:amd64": "0.1.3-6",
+        "karyo-profile-session:amd64": "0.1.3-5"
+      },
+      "no_removals_or_unrelated_package_changes": true,
+      "accounts_configurations_original_user_files_preserved": true,
+      "fixed_module_sha256": {
+        "cold_network.py": "53e863001ec8f3eb3042fe38ae43622945722eb2d8f4c1327f2283c5b41e8785",
+        "network_watch.py": "0af1209e07cf2821b018e743b07ede04034e2a83f314145932ff15b92820dd0c",
+        "network_uplink.py": "7c4a45897bea3aa1a251679e3e94d8cefa155e921a6eeac61b9617fe0b54e190"
+      },
+      "normal_reboot_new_boot_id": true,
+      "profile_host_active_after_reboot": true,
+      "ordinary_Home_entry_and_original_file_read": true,
+      "ordinary_Work_entry_and_original_file_read": true,
+      "Home_Work_distinct_network_and_resolver": true,
+      "ordinary_shutdown_exit": 0,
+      "oom_killed": false
+    }
+  },
+  "observer_correction": "First QA observer overwrote its detailed baseline with a summary and stopped before APT. Original failure was retained; a separate corrected observer directory then passed. No product change or package-install retry was used.",
+  "limits": [
+    "Standard BIOS and Workstation UEFI in this update case; other firmware paths have separate installation/update receipts",
+    "No NIC; this checks signed file-repository updates and preservation, not automatic DHCP, DNS recovery or VPN traffic",
+    "A Work panel Terminal click yielded no observed window; ordinary Start search/Open launched it. The existing panel-launch issue remains open.",
+    "New candidate images, physical hardware and Windows host integration retain their own gates"
+  ]
+}

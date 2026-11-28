@@ -4,6 +4,17 @@ These notes describe the current implementation, not an accepted release. The
 final Standard/Workstation image matrix remains open. Consult the eventual QA
 report and resolved-input manifests for the exact delivered versions and scope.
 
+## Next candidate inputs
+
+- Advance the exact profile package cohort for cold NetworkManager DNS
+  persistence and select `0.1.0-dev.20261128.3` for both candidate recipes.
+- Verify nine Debian DEBs, seven selected functional CTest targets and the
+  actual packaged Python modules. Native source recovery passed on Debian and
+  Ubuntu separately. These input checks do not establish a new ISO or upgrade;
+  the original image10 teardown failure remains recorded.
+- Retain installer revision10 and all external engine inputs. The candidate
+  needs a new signed repository/source companion and its own runtime evidence.
+
 ## Image10 QA checkpoint
 
 - Observe real browser SSO, independent stock Home WireGuard/Work external_provider,

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "scope": "Verified signed candidate inputs and isolated empty-status APT plans; image build and runtime acceptance remain separate",
+  "version": "0.1.0-dev.20261128.3",
+  "source_heads": {
+    "builder": "b3a125d6e10070f8e6ea98891c8110a149eb63e6",
+    "distro": "11b6d9d046cee6b53b0fe0369645de7ca81faa7d"
+  },
+  "profiles_DE_source": "54edad9436a5355913a7bc7b4b955bd35ab24a38",
+  "source_scope": "Nine profile packages updated; other public component binary inputs, including the earlier UI payload, reused unchanged with their original provenance",
+  "QA_signing_fingerprint": "46501CCF60FE4A99DD5080A68BB95B601EB19146",
+  "production_repository": false,
+  "editions": {
+    "standard": {
+      "signed_manifest_sha256": "b2f7068c0d5c261808e3b9381881cf61d3e38c35ce7f0d3782d4fa8d61c3e2f7",
+      "unchanged_binary_inputs_reused": 65,
+      "recipe_sha256": "d90686ff6bd6224c7108a2aa533c2bb824d1fc27574a35f5b36dba95b33d7a50",
+      "planned_installations": 1150,
+      "BIOS_and_UEFI_platform_plans_match_selected_image_payload": true,
+      "platform_plans_without_removals": true
+    },
+    "workstation": {
+      "signed_manifest_sha256": "e3caeed195eb2e0bb656e4afdc4b7a1091fddc759236282f5c9825dc5282fbfb",
+      "unchanged_binary_inputs_reused": 75,
+      "recipe_sha256": "861324829ab41de1d1eaeffa5fc7b674377d74cb70617cc14c137653d90a2a99",
+      "planned_installations": 1191,
+      "BIOS_and_UEFI_platform_plans_match_selected_image_payload": true,
+      "platform_plans_without_removals": true
+    }
+  },
+  "host_dpkg_status_and_foreign_architectures_preserved": true,
+  "build_resources": {
+    "one_image_at_a_time": true,
+    "memory_limit_mib": 3072,
+    "vcpus": 4
+  },
+  "remaining": [
+    "Complete and inspect new Standard and Workstation artifacts",
+    "New image-matched source/notices and signatures",
+    "Candidate installed/update/reboot/network lifecycle acceptance",
+    "Previously documented physical and Windows-host gates remain unavailable"
+  ]
+}

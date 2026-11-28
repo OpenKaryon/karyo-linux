@@ -1,8 +1,9 @@
 # Development change notes
 
 These notes describe the current implementation, not an accepted release. The
-final Standard/Workstation image matrix remains open. Consult the eventual QA
-report and resolved-input manifests for the exact delivered versions and scope.
+final Standard/Workstation virtual matrix has scoped observations; external
+gates and known limits remain explicit. Consult QA_REPORT.md and the resolved
+manifests for exact delivered versions and source provenance.
 
 ## Final recipe candidate: 0.1.0-dev.20261128.4
 
@@ -21,8 +22,18 @@ report and resolved-input manifests for the exact delivered versions and scope.
   installer, and, on each UEFI case, enforced live Secure Boot and automatic
   virtio DHCP/DNS/HTTPS.
   Standard also passed fresh offline BIOS and installer-entry UEFI installation,
-  password Home, ordinary reboot and retained file. Final Workstation offline
-  installs are running; its installed/network lifecycle remains pending.
+  password Home, ordinary reboot and retained file. Workstation passed both
+  offline installs, initial Home/Work/rootless and automatic late-carrier
+  DNS/HTTPS. BIOS also completed reboot/data/rootless reentry and shutdown.
+  UEFI stock WireGuard/OpenVPN and Work external_provider now passed separate DNS,
+  nonce traffic, disconnect/reconnect, automatic public DNS restoration and
+  selected-exit checks without target repair. See
+  VALIDATION_WORKSTATION_NETWORK_IMAGE12.json for sampling boundaries.
+  UEFI subsequently passed one virtual carrier cycle, ordinary reboot,
+  Home/Work retained data, cached rootless payload, saved-client recovery,
+  enforced Secure Boot through the same installed entry and normal shutdown.
+  See VALIDATION_WORKSTATION12_UEFI_REBOOT.json; initial observations retain
+  VALIDATION_WORKSTATION12_INITIAL_INSTALL.json.
 - Retain long black live splash handoffs, low-resolution menu-help clipping and
   sampled/physical boundaries explicitly. Preserve the old report unchanged in
   QA_REPORT_IMAGE10.md; the current QA_REPORT.md distinguishes actual snapshots.

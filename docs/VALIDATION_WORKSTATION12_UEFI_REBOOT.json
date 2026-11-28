@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "version": "0.1.0-dev.20261128.4",
+  "source_iso_sha256": "92956deaae43b760d52ff9f42a7ecbd14e190827d94bc99a63dc48f00967a4e3",
+  "firmware": "uefi",
+  "scope": "Same actual final installed target: one virtual cable cycle, one ordinary reboot, retained files/services and normal shutdown",
+  "ordinary_reboot_and_data_passed": true,
+  "source_installation_ISO_present": false,
+  "target_repair_or_firmware_reset": false,
+  "ordinary_UI": {
+    "password_Home_login": true,
+    "Home_first_dock_Terminal": true,
+    "Work_reentry_without_extra_password": true,
+    "Work_menu_Terminal": true,
+    "Work_dock_Terminal": "No window observed before menu launch; known panel issue retained",
+    "Work_Start_pointer": "Did not show menu in observed interval; normal Super+S showed it"
+  },
+  "preservation": {
+    "Home_and_Work_notes_read_unchanged": true,
+    "actual_new_boot_ID": true,
+    "cached_rootless_container_nonce": true,
+    "Docker_version": "29.10.1",
+    "manual_Docker_or_network_setup": false
+  },
+  "enforced_SecureBoot": {
+    "SecureBoot": 1,
+    "SetupMode": 0,
+    "kernel_lockdown": "none [integrity] confidentiality"
+  },
+  "installed_entry": {
+    "BootCurrent": "0008",
+    "same_registered_Karyo_shim_entry_selected": true,
+    "NVRAM_reset_or_mutation": false,
+    "native_output_sha256": "7e959f00741fe1dd32d9528278ca8c5de19f3b6283aaed4ed8f8f8c1358a11e3"
+  },
+  "virtual_carrier_cycle": {
+    "duration_seconds": 5.000501,
+    "one_QMP_down_and_up": true,
+    "native_NetworkManager_link_connected_and_new_DHCP_lease": true,
+    "Home_OpenVPN_private_DNS_TCP_UDP_recovered": true,
+    "Work_external_provider_DNS_HTTPS_TCP_UDP_rootless_recovered": true,
+    "both_network_and_resolver_objects_retained": true,
+    "manual_client_or_network_restart": false,
+    "scope": "Single original virtual IPv4 carrier; no physical Wi-Fi roam or changed LAN/gateway qualification"
+  },
+  "post_reboot_network": {
+    "Home_saved_WireGuard_autoactivated_and_private_payload_passed": true,
+    "Home_ordinary_WireGuard_down_restored_public_DNS_HTTPS": true,
+    "Home_saved_OpenVPN_up_without_reimport_and_private_payload": true,
+    "Work_registration_retained_without_new_login": true,
+    "Work_private_DNS_TCP_UDP_and_rootless_IP_name_payload": true,
+    "Home_OpenVPN_payload_after_Work_reentry": true,
+    "Home_Work_network_and_resolver_distinct": true
+  },
+  "retained_observer_case": {
+    "initial_no_VPN_expectation_failed": true,
+    "actual_state": "Saved WireGuard autoactivated; private-only QA fixture intentionally has no public DNS/Internet forwarding",
+    "original_failure_report_retained": true,
+    "follow_up": "Observe actual private payload, ordinary tunnel down, then successful public DNS/HTTPS; no DNS repair"
+  },
+  "kubectl": {
+    "client_version": "v1.37.3",
+    "ordinary_Work": true,
+    "cluster_credentials_or_connection": false,
+    "scope": "Actual installed kubectl --client after normal reboot"
+  },
+  "example_client": {
+    "package": "example_client-desktop",
+    "package_version": "6.4.0",
+    "ordinary_Work_menu_entry_observed": true,
+    "menu_opened_by": "normal Super+S after pointer Start did not show menu",
+    "unconfigured_UI_observed": true,
+    "Welcome_and_empty_server_form": true,
+    "account_or_server_supplied": false,
+    "server_authentication_or_messaging_tested": false,
+    "frame_sha256": {
+      "work12sb-uefi-final-work-example_client-search.png": "e7d40c45b4b4c0d7725973ccf00afe36c4c89d684d2bca1fac9dd563d8cbd02d",
+      "work12sb-uefi-final-work-example_client-startup.png": "9aaabd4e1c1fc0bfba292f734a34c31166c94596feda0e48c3a971c9ecc673b7",
+      "work12sb-uefi-final-work-example_client-unconfigured.png": "44f43419b50ba87a139220111d60fdbc6b7260d49c2a00daac557276a11f9f44"
+    }
+  },
+  "normal_shutdown": {
+    "source_iso_sha256": "92956deaae43b760d52ff9f42a7ecbd14e190827d94bc99a63dc48f00967a4e3",
+    "exit_code": 0,
+    "OOM_killed": false,
+    "forced_stop": false,
+    "method": "one ordinary ACPI request",
+    "finished_at": "2026-11-28T19:11:51.706258155Z"
+  },
+  "partition_header": {
+    "status": "passed",
+    "firmware": "uefi",
+    "partition_table": "GPT",
+    "logical_prefix_sha256": "24d411783bbf71b944850db09cb1e41071f42bfc4f20f28534f10f945c16a053",
+    "read_only_volume": true,
+    "VM_was_shutdown": true,
+    "scope": "Native qemu-img read of first two logical sectors; no image mount, guest boot, target write or filesystem-content claim",
+    "source_iso_sha256": "92956deaae43b760d52ff9f42a7ecbd14e190827d94bc99a63dc48f00967a4e3"
+  },
+  "private_final_network_bundle_sha256": "4fc7f7b8964afb5b1005ed31b97578686d3890e87c709d39e0bc506ba869ac69",
+  "limits": [
+    "Known intermittent panel activation and long shared-TCG handoffs remain open",
+    "Current installed IPv4 QA only; no physical or Windows-host acceptance",
+    "Unconfigured application startup is not an account/server authentication test",
+    "Temporary QA signing is not production publisher trust; separate IDE input deferred"
+  ]
+}

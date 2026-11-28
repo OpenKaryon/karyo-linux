@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "version": "0.1.0-dev.20261128.4",
+  "source_iso_sha256": "92956deaae43b760d52ff9f42a7ecbd14e190827d94bc99a63dc48f00967a4e3",
+  "scope": "Actual final Workstation offline installs, initial ISO-free Home/Work/rootless, ordinary late physical carrier attachment and BIOS reboot/data/shutdown; UEFI reboot, VPN lifecycle and hardware remain separate",
+  "recipe_source": "14784383955e172f9113811aa880ecd4e627a1e3",
+  "binary_repository_producer": "11b6d9d046cee6b53b0fe0369645de7ca81faa7d",
+  "profiles_source": "54edad9436a5355913a7bc7b4b955bd35ab24a38",
+  "cases": [
+    {
+      "firmware": "bios",
+      "installation": {
+        "completed_offline": true,
+        "native_unmounted": true,
+        "bootloader_success": true,
+        "completion_frame_sha256": "7252b80b1a4ef75c90df0c681d51caab98176bdb9768be1e950bd6ebe0200d89",
+        "NIC_absent": true,
+        "physical_carrier_down": false
+      },
+      "installed_boot": {
+        "source_ISO_present": false,
+        "target_package_repair": false,
+        "ordinary_password_Home": true,
+        "first_Home_dock_Terminal": true,
+        "first_ordinary_Work_switch_and_dock_Terminal": true,
+        "ordinary_return_to_Home": true
+      },
+      "installed_baseline": {
+        "kernel": "6.12.118+deb13-amd64",
+        "installed_package_architecture_identities": 1215,
+        "requested_packages_and_exact_versions_present": true,
+        "ordinary_account_and_sudo": true,
+        "ordinary_account_count": 2,
+        "no_live_user_or_live_overrides": true,
+        "root_password_locked": true,
+        "release_id_karyo_like_debian": true,
+        "installed_resolver_stub": true,
+        "keyboard_us_ru_alt_shift": true,
+        "profile_host_active": true,
+        "python3_alias": "Python 3.13.5",
+        "cold_dns_fixed_module_sha256": {
+          "cold_network.py": "53e863001ec8f3eb3042fe38ae43622945722eb2d8f4c1327f2283c5b41e8785",
+          "network_watch.py": "0af1209e07cf2821b018e743b07ede04034e2a83f314145932ff15b92820dd0c",
+          "network_uplink.py": "7c4a45897bea3aa1a251679e3e94d8cefa155e921a6eeac61b9617fe0b54e190"
+        },
+        "bootloader_maintenance": {
+          "platform": "grub-pc",
+          "version": "2.12-9+deb13u4",
+          "opposite_platform_absent": true,
+          "exact_source_root_plus_selected_platform": true,
+          "firmware": "bios",
+          "native_selected_BIOS_device_retained": true
+        }
+      },
+      "initial_roles": {
+        "ordinary_Work_uid": 1001,
+        "Home_Work_network_and_resolver_distinct": true,
+        "ordinary_Home_Work_files_created_and_read": true
+      },
+      "rootless_Docker": {
+        "version": "29.10.1",
+        "ordinary_Work_user": true,
+        "rootless_verified": true,
+        "actual_network_none_container_nonce": true,
+        "immutable_public_image": "sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+        "manual_Docker_configuration": false,
+        "report_directory": "Ordinary user created Documents for the external QA report"
+      },
+      "observed_frame_sha256": {
+        "first_Home": "383d9359466336c819c8989d09e638881ba41fb3046739855f20e5328f9c02ab",
+        "first_Home_Terminal": "cf80a2c3074f416cbd6e1cff329cd60f7c532f9b82d1b48670253ee58c799094",
+        "first_Work_Terminal": "f5b44d64f3fcc59109afd927d9e8dbf18462b7a8b17543d26345a91cb4a1925b",
+        "Work_rootless_result": "274fef2b99d2c4c6b1e6d61d15e29b19c0318c7f441002d1a76dcd6069cc9eff"
+      }
+    },
+    {
+      "firmware": "uefi",
+      "installation": {
+        "completed_offline": true,
+        "native_unmounted": true,
+        "bootloader_success": true,
+        "completion_frame_sha256": "f6507834d2183d2e8cfa2c653a4144e6323c7ee49760c22c2279b17e54de7991",
+        "NIC_absent": false,
+        "physical_carrier_down": true
+      },
+      "installed_boot": {
+        "source_ISO_present": false,
+        "target_package_repair": false,
+        "ordinary_password_Home": true,
+        "first_Home_dock_Terminal": true,
+        "first_ordinary_Work_switch_and_dock_Terminal": true,
+        "ordinary_return_to_Home": true
+      },
+      "installed_baseline": {
+        "kernel": "6.12.118+deb13-amd64",
+        "installed_package_architecture_identities": 1215,
+        "requested_packages_and_exact_versions_present": true,
+        "ordinary_account_and_sudo": true,
+        "ordinary_account_count": 2,
+        "no_live_user_or_live_overrides": true,
+        "root_password_locked": true,
+        "release_id_karyo_like_debian": true,
+        "installed_resolver_stub": true,
+        "keyboard_us_ru_alt_shift": true,
+        "profile_host_active": true,
+        "python3_alias": "Python 3.13.5",
+        "cold_dns_fixed_module_sha256": {
+          "cold_network.py": "53e863001ec8f3eb3042fe38ae43622945722eb2d8f4c1327f2283c5b41e8785",
+          "network_watch.py": "0af1209e07cf2821b018e743b07ede04034e2a83f314145932ff15b92820dd0c",
+          "network_uplink.py": "7c4a45897bea3aa1a251679e3e94d8cefa155e921a6eeac61b9617fe0b54e190"
+        },
+        "bootloader_maintenance": {
+          "platform": "grub-efi-amd64",
+          "version": "2.12-9+deb13u4",
+          "opposite_platform_absent": true,
+          "exact_source_root_plus_selected_platform": true,
+          "firmware": "efi",
+          "persistent_removable_fallback_policy": true,
+          "vendor_and_fallback_match_stock_signed_payloads": true
+        }
+      },
+      "initial_roles": {
+        "ordinary_Work_uid": 1001,
+        "Home_Work_network_and_resolver_distinct": true,
+        "ordinary_Home_Work_files_created_and_read": true
+      },
+      "rootless_Docker": {
+        "version": "29.10.1",
+        "ordinary_Work_user": true,
+        "rootless_verified": true,
+        "actual_network_none_container_nonce": true,
+        "immutable_public_image": "sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+        "manual_Docker_configuration": false,
+        "report_directory": "Ordinary user created Documents for the external QA report"
+      },
+      "observed_frame_sha256": {
+        "first_Home": "3eb94197a3b752a83ae8b0ca2763cd9c09c788ab4550267b0601f86bc091d1d0",
+        "first_Home_Terminal": "e249f434da0724b1a841637cf6d9813bae44d5a2fcf39a9e741e4166314c2912",
+        "first_Work_Terminal": "0246385ebcb70352b8f2c482d8cb20d8a6801d5024474108d502cce22891ade2",
+        "Work_rootless_result": "3071b7e661876301d22b903805b647ee6eb732ed16077d1cdd0836611a0fc778"
+      }
+    }
+  ],
+  "UEFI_installed_chain": {
+    "SecureBoot": 1,
+    "SetupMode": 0,
+    "kernel_lockdown": "none [integrity] confidentiality",
+    "stock_signed_shim_sha256": "e103c5d02657879f141b086ed703584d28bb9e2721b423333be085ee1b4d397b",
+    "stock_signed_GRUB_sha256": "970bccf30d50a10b6f8559474a8de0f61218431c0f969a22231f8c8542573565",
+    "actual_fallback_matches_stock_signed_payloads": true,
+    "custom_keys_enrolled": false,
+    "post_install_target_repair_used": false,
+    "installer_vars_preserved": true
+  },
+  "UEFI_installer_created_entry": {
+    "actual_BootCurrent": "0008",
+    "registered_Karyo_label_selected": true,
+    "shim_first_stage_selected": true
+  },
+  "idle_window": {
+    "firmware": "bios",
+    "samples": 7,
+    "window_seconds": 31.100014448165894,
+    "median_used_by_available_mib": 479.8,
+    "raw_name_only_foreground_absence": false,
+    "qualification": "Only the verified ordinary windowless Files DBus service matched; the original false flag and seven samples were retained. Actual empty desktop reviewed.",
+    "desktop_frame_sha256": "d30e5cfa23f6ab93d1a89a4a42a533262c00a844774a2c3b89316bd46c2e5fc5",
+    "scope": "Whole 3GiB TCG guest after installed graphical login; includes normal background services, caches and current desktop family state. Not physical hardware, minimal-memory or startup-performance qualification."
+  },
+  "late_physical_carrier": {
+    "firmware": "uefi",
+    "Home_and_Work_started_with_carrier_down": true,
+    "single_QMP_link_up": true,
+    "automatic_physical_DHCP_and_default_route": true,
+    "both_ordinary_profiles_public_DNS_and_HTTPS200": true,
+    "network_and_resolver_objects_distinct": true,
+    "manual_DHCP_DNS_repair": false,
+    "VPN_active": false,
+    "scope": "Single own virtual IPv4 carrier; not Wi-Fi, simultaneous VPN or physical hardware acceptance"
+  },
+  "Bitwarden_ordinary_UI": {
+    "firmware": "uefi",
+    "both_Home_and_Work_menus_observed": true,
+    "both_ordinary_menu_launches_reached_empty_login_form": true,
+    "account_or_vault_data_supplied": false,
+    "authentication_or_vault_acceptance": false,
+    "frame_sha256": {
+      "home": {
+        "search": "140c9850a4c7aac5d302ab929a0ca72c61946055cce325a7ff98ebae1f5b5aee",
+        "loaded": "b56a8c482927d85987be9af78cccb8f19d4616773561842ef23796d036b4e13f"
+      },
+      "work": {
+        "search": "1b98e9b73966cb6d1476905258383985133d77e05eeb7f3cc9a5a1a4c7e37f49",
+        "loaded": "c9bda35e1edc4a0184b9d6f8c1066d1eebf6627e23084997ee68dcb3247a491b"
+      }
+    }
+  },
+  "BIOS_ordinary_reboot": {
+    "one_ordinary_reboot": true,
+    "boot_id_changed": true,
+    "ordinary_password_Home_and_Work_reentry_observed": true,
+    "Home_and_Work_files_read_unchanged_without_rewrite": true,
+    "cached_rootless_container_nonce_after_reboot": true,
+    "manual_Docker_configuration_or_network_repair": false,
+    "Work_Terminal_launched_from_menu": true,
+    "post_switch_dock_Terminal_issue": "Still observed; no repair or universal dock qualification claimed",
+    "source_ISO_or_NIC_present": false,
+    "normal_ACPI_shutdown": {
+      "exit_code": 0,
+      "OOM_killed": false,
+      "forced_stop": false
+    },
+    "partition_observation": {
+      "partition_table": "MSDOS/MBR",
+      "logical_prefix_sha256": "2bfa3e1da297b29b73081ceb4eebd8d63af852a39abf054d966510a1556d9215",
+      "read_only_volume": true,
+      "VM_was_shutdown": true,
+      "scope": "Native qemu-img read of first two logical sectors; no image mount, guest boot, target write or filesystem-content claim"
+    },
+    "frame_sha256": {
+      "work12disk-bios-postboot-home-current.png": "fc827db8d19a445e25a910fe92c58bd679d4d2a3a52c24e1437f0101a5229feb",
+      "work12disk-bios-postboot-terminal.png": "56bf5cc272d6a8f94231246ea01b72c7ea5df747bfcc90cb012a9538140577c2",
+      "work12disk-bios-postboot-work-menu-terminal.png": "4dbb114fa994275bdd34f7f8adda1c0a671ddce6928d52c15a1a9ac164cec93c",
+      "work12disk-bios-postboot-work-reader-current.png": "193a3ebc37254e1eeec780eb797bd67aa61afd6cc8f3669bc0f4214af174bc83"
+    }
+  },
+  "remaining_at_initial_checkpoint": [
+    "UEFI ordinary reboot, retained files and Work reentry on its installed disk",
+    "Other final applications; stock VPN, private DNS, browser SSO, exit node, disconnect/reconnect and networked rootless lifecycle",
+    "UEFI normal shutdown and read-only partition observation",
+    "Physical hardware and Windows-host integration"
+  ],
+  "later_scoped_receipts": [
+    "VALIDATION_WORKSTATION_NETWORK_IMAGE12.json",
+    "VALIDATION_WORKSTATION12_UEFI_REBOOT.json"
+  ]
+}

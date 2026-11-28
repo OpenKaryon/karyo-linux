@@ -11,12 +11,21 @@ contents/source checks and BIOS/UEFI live Home. Each UEFI case additionally
 passed enforced live Secure Boot and automatic virtio DHCP/DNS/HTTPS.
 Final Standard additionally passed offline
 BIOS/MBR and installer-entry UEFI/GPT installation, ISO-free password entry,
-ordinary reboot and retained-data observations. Workstation installations are
-running; its final installed Home/Work and network lifecycle remain open.
+ordinary reboot and retained-data observations. Workstation now passed both
+offline installs, initial Home/Work/rootless and automatic late-carrier DNS/HTTPS.
+BIOS additionally passed ordinary reboot, retained files and rootless reentry.
+Its final UEFI stock VPN checkpoint now covers separate DNS, actual traffic,
+disconnect/reconnect and a selected Work exit without manual DNS repair; see
+[the scoped receipt](docs/VALIDATION_WORKSTATION_NETWORK_IMAGE12.json).
+UEFI also passed one ordinary reboot, retained Home/Work data and rootless
+payload, preserved enforced Secure Boot, saved VPN recovery, a virtual carrier
+cycle and normal shutdown. Read [the exact scope](docs/VALIDATION_WORKSTATION12_UEFI_REBOOT.json);
+known panel/handoff and physical/Windows-host limits remain explicit.
 Earlier Workstation VPN/rootless observations and the DNS teardown failure
 remain attached to their original images. The source correction passed native
-Debian/Ubuntu checks and signed installed updates, without replacing the
-outstanding final-image network acceptance.
+Debian/Ubuntu checks and signed installed updates, with the final installed IPv4
+teardown and mixed-client checks now recorded separately. The old failure
+remains part of its original image's evidence.
 The first base is Debian 13 (trixie), amd64, with the ordinary
 Debian kernel, APT and Debian Live tooling.
 

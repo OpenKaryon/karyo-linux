@@ -91,7 +91,7 @@
   "runtime_boundaries": [
     "Standard12 live BIOS, enforced live Secure Boot and automatic virtio DHCP/DNS/HTTPS have their own exact receipt.",
     "Standard12 fresh offline BIOS and installer-entry UEFI boot, password login, ordinary reboot, retained file and shutdown are separate completed observations.",
-    "Final Workstation12 cold guests are running; installations, application visibility and full Home/Work network lifecycle remain unaccepted by this artifact receipt.",
+    "This static artifact receipt does not establish installations, application visibility or full Home/Work runtime; consult the separate final Workstation installed, network and reboot receipts.",
     "Long live black handoff, low-resolution help clipping and intermittent startup/pinned-window issues remain explicit; these static checks do not erase them.",
     "Original upstream licenses, notices and source-view limitations remain in the companion. No private overlay, user state, QA credentials or raw network reports are included.",
     "Independent IDE input is deferred. Physical and Windows-host gates remain separate."

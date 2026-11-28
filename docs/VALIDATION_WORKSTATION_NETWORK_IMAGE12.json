@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "version": "0.1.0-dev.20261128.4",
+  "status": "passed within stated installed IPv4 mixed stock VPN and DNS scope",
+  "source_iso_sha256": "92956deaae43b760d52ff9f42a7ecbd14e190827d94bc99a63dc48f00967a4e3",
+  "firmware": "uefi",
+  "profiles_source": "54edad9436a5355913a7bc7b4b955bd35ab24a38",
+  "stock_Work_external_provider_version": "0.82.1",
+  "stock_Home_OpenVPN_version": "2.6.14-1+deb13u3",
+  "stock_Home_NetworkManager_WireGuard": true,
+  "provider_forks_or_target_package_repairs": false,
+  "ordinary_browser_SSO_PKCE_callback": true,
+  "separate_own_QA_account_only": true,
+  "distinct_Home_Work_network_and_resolver_contexts": true,
+  "host_without_provider_TUN_interface": true,
+  "cold_profiles_started_without_carrier_then_attached_automatically": true,
+  "manual_Home_DNS_or_base_connection_repair": false,
+  "phases": [
+    {
+      "role": "work",
+      "phase": "work-external_provider-initial",
+      "vpn": "external_provider",
+      "network_and_resolver_objects_retained": true,
+      "errors": 0,
+      "private_DNS_and_TCP_UDP_nonce": true,
+      "neighbor_private_DNS_not_exposed": true,
+      "rootless_HTTP_nonce_by_IP_and_name": true
+    },
+    {
+      "role": "work",
+      "phase": "work-with-home-wireguard",
+      "vpn": "external_provider",
+      "network_and_resolver_objects_retained": true,
+      "errors": 0,
+      "private_DNS_and_TCP_UDP_nonce": true,
+      "neighbor_private_DNS_not_exposed": true,
+      "rootless_HTTP_nonce_by_IP_and_name": true
+    },
+    {
+      "role": "work",
+      "phase": "work-external_provider-down",
+      "vpn": "none",
+      "network_and_resolver_objects_retained": true,
+      "errors": 0,
+      "public_DNS_and_HTTPS_restored": true
+    },
+    {
+      "role": "work",
+      "phase": "work-external_provider-reconnected",
+      "vpn": "external_provider",
+      "network_and_resolver_objects_retained": true,
+      "errors": 0,
+      "private_DNS_and_TCP_UDP_nonce": true,
+      "neighbor_private_DNS_not_exposed": true,
+      "rootless_HTTP_nonce_by_IP_and_name": true
+    },
+    {
+      "role": "home",
+      "phase": "home-after-work-connected",
+      "vpn": "none",
+      "network_and_resolver_objects_retained": true,
+      "errors": 0,
+      "public_DNS_and_HTTPS_restored": true
+    },
+    {
+      "role": "home",
+      "phase": "home-wireguard-initial",
+      "vpn": "wireguard",
+      "network_and_resolver_objects_retained": true,
+      "errors": 0,
+      "private_DNS_and_TCP_UDP_nonce": true,
+      "neighbor_private_DNS_not_exposed": true
+    },
+    {
+      "role": "home",
+      "phase": "home-wireguard-down",
+      "vpn": "none",
+      "network_and_resolver_objects_retained": true,
+      "errors": 0,
+      "public_DNS_and_HTTPS_restored": true
+    },
+    {
+      "role": "home",
+      "phase": "home-wireguard-reconnected",
+      "vpn": "wireguard",
+      "network_and_resolver_objects_retained": true,
+      "errors": 0,
+      "private_DNS_and_TCP_UDP_nonce": true,
+      "neighbor_private_DNS_not_exposed": true
+    },
+    {
+      "role": "home",
+      "phase": "home-openvpn-initial",
+      "vpn": "openvpn",
+      "network_and_resolver_objects_retained": true,
+      "errors": 0,
+      "private_DNS_and_TCP_UDP_nonce": true,
+      "neighbor_private_DNS_not_exposed": true
+    },
+    {
+      "role": "home",
+      "phase": "home-openvpn-down",
+      "vpn": "none",
+      "network_and_resolver_objects_retained": true,
+      "errors": 0,
+      "public_DNS_and_HTTPS_restored": true
+    },
+    {
+      "role": "home",
+      "phase": "home-openvpn-reconnected",
+      "vpn": "openvpn",
+      "network_and_resolver_objects_retained": true,
+      "errors": 0,
+      "private_DNS_and_TCP_UDP_nonce": true,
+      "neighbor_private_DNS_not_exposed": true
+    },
+    {
+      "role": "work",
+      "phase": "exit-selected",
+      "vpn": "external_provider",
+      "network_and_resolver_objects_retained": true,
+      "errors": 0,
+      "private_DNS_and_TCP_UDP_nonce": true,
+      "neighbor_private_DNS_not_exposed": true,
+      "rootless_HTTP_nonce_by_IP_and_name": true
+    },
+    {
+      "role": "work",
+      "phase": "exit-deselected",
+      "vpn": "external_provider",
+      "network_and_resolver_objects_retained": true,
+      "errors": 0,
+      "private_DNS_and_TCP_UDP_nonce": true,
+      "neighbor_private_DNS_not_exposed": true,
+      "rootless_HTTP_nonce_by_IP_and_name": true
+    },
+    {
+      "role": "home",
+      "phase": "home-after-work-exit-cycle",
+      "vpn": "openvpn",
+      "network_and_resolver_objects_retained": true,
+      "errors": 0,
+      "private_DNS_and_TCP_UDP_nonce": true,
+      "neighbor_private_DNS_not_exposed": true
+    }
+  ],
+  "Home_WireGuard_finite_watch": {
+    "passed_samples": 24,
+    "errors": 0,
+    "sample_span_seconds": 295.274,
+    "Work_disconnect_reconnect_overlapped": false,
+    "scope": "Simultaneous connected profiles only; the watch ended before the later Work reconnect"
+  },
+  "Home_OpenVPN_finite_watch": {
+    "passed_samples": 16,
+    "errors": 0,
+    "sample_span_seconds": 240.336,
+    "Work_selected_exit_payload_inside_sample_interval": true,
+    "Work_post_deselection_probe_inside_sample_interval": false,
+    "separate_Home_payload_after_completed_Work_deselection": true
+  },
+  "selected_Work_exit": {
+    "explicit_vendor_selection": true,
+    "distributed_only_to_own_Work_peer": true,
+    "independent_external_TCP_UDP_nonce_and_routing_peer_source_verified": true,
+    "Work_private_DNS_and_rootless_payload_preserved": true,
+    "ordinary_deselection_owned_route_cleanup_and_forwarding_restoration": true,
+    "preexisting_group_and_DNS_retained": true,
+    "geographic_public_IP_claim": false
+  },
+  "private_root_bundle_sha256": "eff7ff3979d23862f145d6691a9f64589dda4af6eb6e0e3cd1b69253ed10174f",
+  "limits": [
+    "One active VPN per desktop; current installed UEFI IPv4 fixture only",
+    "Private Home fixture carries DNS and nonce payloads; Internet forwarding through it was not claimed",
+    "Reconnect continuity at every instant is not established by sampled observations",
+    "Carrier-cycle recovery, UEFI reboot/data and final shutdown remain separate",
+    "No physical, Windows-host or production publisher trust qualification"
+  ]
+}

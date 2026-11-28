@@ -56,6 +56,9 @@ allow rootful host operation, which can affect desktop network independence.
 The package never deletes container data on removal.
 
 Policy tests cover preserving existing contexts, first successful setup and
-retained partial failure. Actual rootless payload/socket/network, profile
-lifetime and logout/reboot observations on the final Workstation image remain
-open. Static package selection or a passing policy fixture does not close them.
+retained partial failure. Final installed observations now separately record
+actual rootless payloads, private networking and ordinary reboot preservation
+in VALIDATION_WORKSTATION12_INITIAL_INSTALL.json,
+VALIDATION_WORKSTATION_NETWORK_IMAGE12.json and
+VALIDATION_WORKSTATION12_UEFI_REBOOT.json. Static package selection or a policy
+fixture alone still does not close another image's runtime gates.

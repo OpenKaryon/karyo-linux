@@ -3,9 +3,12 @@
 This is a local development checkpoint, not a production release or channel.
 Both final version4 artifacts and their source/signature set are complete.
 Standard installed observations and Workstation live observations have separate
-receipts. Workstation offline installations are running; its installed Home/Work
-and network lifecycle matrix is still open. Earlier results remain attached to
-their original images in QA_REPORT_IMAGE10.md and QA_REPORT_IMAGE8.md.
+receipts. Workstation offline installs, initial Home/Work/rootless and late
+physical carrier attachment are now observed. BIOS also completed ordinary
+reboot, retained data, Work reentry and shutdown. UEFI subsequently completed
+its own stock VPN, virtual carrier, ordinary reboot/data and shutdown checks.
+Earlier results remain attached to their original
+images in QA_REPORT_IMAGE10.md and QA_REPORT_IMAGE8.md.
 
 ## Exact artifacts
 
@@ -40,7 +43,10 @@ substituted for the actual source that produced these binaries.
 | Standard BIOS installation | Fresh offline MBR/ext4 target, ISO-free password Home/dock Terminal, 1175 exact installed identities, one ordinary reboot, unchanged user file and normal shutdown |
 | Standard UEFI installation | Fresh offline GPT/ESP/ext4 target; exact installer-produced firmware variables retained, actual registered Karyo shim entry selected; SecureBoot1/SetupMode0/integrity before and after ordinary reboot, retained file and normal shutdown |
 | Standard idle window | Seven empty-desktop samples over 31.6 seconds, median 474.7 MiB by MemAvailable in a 3 GiB TCG guest; conservative Files name-only flag retained with verified windowless DBus-service qualification |
-| Workstation installed target | Both offline installations running; completion, installed login/reboot, roles/apps and the full VPN/DNS lifecycle are not accepted by this report yet |
+| Workstation installed target | Both offline installs completed; ISO-free password Home, first Home/Work dock Terminal, 1215-package baseline, distinct network/DNS contexts and actual rootless container nonce passed; UEFI has separate completed network/carrier/reboot receipts below |
+| Workstation BIOS reboot | One ordinary reboot, password Home, Work reentry, both unchanged user files, cached rootless nonce, normal shutdown and independent read-only MBR check passed. Work Terminal required the menu; the dock observation remains open |
+| Workstation idle and late carrier | Seven BIOS samples over 31.1 seconds, median 479.8 MiB in the 3 GiB TCG guest. UEFI Home and Work started without carrier, then automatically recovered public DNS/HTTPS after one physical link-up, without manual DHCP/DNS repair |
+| Workstation Bitwarden | Found separately in the ordinary Home and Work menus; both menu launches reached an empty login form. No account or vault data supplied; no authentication or vault qualification |
 | Signed profile update | Genuine earlier Standard BIOS/Workstation UEFI installations updated without reinstall to the corrected cohort, preserving accounts/configurations/files across ordinary reboot; distinct Work contexts observed, no connectivity qualification |
 | Presets and user defaults | Separate native signed preset/shared-dependency/data preservation, browser defaults and owner-palette receipts; these do not replace current-image runtime or physical device observations |
 
@@ -50,24 +56,35 @@ for exact actors, inputs and boundaries. VALIDATION_PROFILE_UPDATE11.json keeps
 the real previous installation hashes and signed update manifests. No result
 from a previous image is silently reassigned to a new whole-image runtime path.
 
-## Open final Workstation acceptance
+## Final Workstation installed evidence
 
-Finish both offline installations, boot their own disks without the installation
-ISO and observe ordinary Home/Work entry, exact installed packages, distinct
-network and resolver objects, user-file retention, reboot and shutdown. Preserve
-the installer-created UEFI entry and read actual Secure Boot state.
+Initial offline installation, ISO-free Home/Work, exact packages, separate
+network/resolver objects and rootless container payload are observed on both
+disks. Actual installed Secure Boot and the preserved installer-created Karyo
+shim entry passed on UEFI. BIOS also completed ordinary reboot, Home/Work
+reentry, retained files, cached rootless payload, normal shutdown and read-only
+MBR observation. Its post-switch dock Terminal issue remains open. UEFI has
+its own ordinary reboot, retained files, cached rootless payload, enforced
+Secure Boot, same registered shim entry, normal shutdown and read-only GPT
+observation in VALIDATION_WORKSTATION12_UEFI_REBOOT.json. BIOS success was not
+substituted for that independent disk.
+Read VALIDATION_WORKSTATION12_INITIAL_INSTALL.json for the initial scope.
 
-Exercise cold start without physical carrier followed by ordinary automatic
-attachment; then Home and Work applications, Bitwarden in both menus, stock
-WireGuard/OpenVPN and Work external_provider, browser SSO, private DNS, nonce-verified
-TCP/UDP, selected Work exit, disconnect/reconnect, public DNS restoration and
-rootless payload. One active VPN per desktop, independent simultaneous VPNs
-across desktops. No host DHCP/DNS repair is counted as automatic recovery.
+Cold start without carrier followed by automatic attachment passed for both
+ordinary profiles, with no VPN active. Both Bitwarden menus and empty login
+forms are also observed. The final installed stock VPN checkpoint below now
+records WireGuard/OpenVPN, Work external_provider, browser SSO, private DNS, actual traffic,
+disconnect/reconnect, public DNS restoration and rootless payload. The separate
+UEFI receipt records one five-second virtual cable cycle with native link/DHCP
+events and automatic recovery of both ordinary clients, followed by reboot
+and saved-client/data recovery. One active VPN per desktop, independent
+simultaneous VPNs across desktops. No host DHCP/DNS repair is counted as recovery.
 
 The earlier image10 Home DNS teardown failure and its controlled QA-only
 correction are retained in QA_REPORT_IMAGE10.md and its network receipt. The
-fixed source/package cohort and signed update passed their own checks; final
-installed network acceptance remains open until actually observed here.
+fixed source/package cohort and signed update passed their own checks; the
+final installed IPv4 teardown cases below now passed without that correction.
+The original image10 failure is not relabeled or removed.
 
 ## Known boundaries
 
@@ -99,3 +116,48 @@ filesystem allocation are different measurements. Original licenses/notices
 and source-view limits remain explicit. Independent bit-identical rebuilds are
 not demonstrated. Wine/Darling inputs are frozen; no compatibility expansion
 is claimed by this checkpoint.
+
+
+## Final installed stock VPN checkpoint
+
+VALIDATION_WORKSTATION_NETWORK_IMAGE12.json records the unchanged final UEFI
+Workstation with stock WireGuard and OpenVPN in Home and stock external_provider in Work.
+Ordinary browser SSO, separate private DNS, independent TCP/UDP nonces and Work
+rootless payloads passed. Both Home clients and Work disconnected and reconnected;
+public DNS/HTTPS returned after each observed disconnect without manual resolver,
+generated-base connection or service repair.
+
+The Home WireGuard watch passed 24 samples but ended before Work reconnected;
+it is simultaneous-use evidence only. The separate Home OpenVPN watch spans
+the Work selected-exit payload. A separate Home payload check follows completed
+Work deselection; the finite watch ended before that Work post-deselection probe.
+Independent external nonce/source checks distinguish the selected exit from direct traffic; only the owned route
+was removed and the peer forwarding baseline restored. These observations
+close the earlier final-image Home DNS teardown gate within this precise scope.
+They do not qualify unsampled instants, IPv6 or physical networks. The later
+ordinary reboot and its saved-client observations have their own receipt.
+
+
+## Final UEFI follow-up and observer qualification
+
+VALIDATION_WORKSTATION12_UEFI_REBOOT.json records the same installed disk after
+one normal reboot. Home and Work files retained their original hashes, Work
+executed a new nonce from its cached rootless image, and kubectl v1.37.3 returned
+its client version without a cluster configuration or request. Work external_provider
+retained registration and passed private DNS, TCP/UDP and rootless IP/name
+payloads without a new login. Home used its saved WireGuard and OpenVPN profiles;
+its ordinary WireGuard disconnect restored public DNS/HTTPS without repair.
+
+The first post-reboot probe incorrectly assumed no Home tunnel. The saved QA
+WireGuard connection had autoactivated and correctly selected its private-only
+fixture, which supplies no public Internet forwarding. The original failed
+expectation is retained alongside the successful private payload and ordinary
+disconnect/public-DNS observations; it is not relabeled as a passing probe or
+called a new product resolver defect.
+
+example_client's ordinary Work menu entry reached Welcome and the empty server
+form without account/server provisioning. This is startup evidence only.
+The Work dock Terminal and pointer Start observations remain qualified: the
+menu Terminal and normal Super+S path worked, without claiming universal panel
+repair. Normal ACPI shutdown ended with exit0 and no OOM; the subsequent GPT
+check mounted no guest filesystem and wrote no target sectors.

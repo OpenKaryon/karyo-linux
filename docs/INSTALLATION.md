@@ -3,7 +3,8 @@
 This guide describes the intended installation flow. Consult the QA report for
 its exact image hash, edition and observed firmware/install results. An image
 recipe or a successful build is not evidence that its live session or installer
-works. Current final-edition acceptance is still open.
+works. Current qualification is development QA: completed virtual paths and
+open external gates are listed separately in the current report.
 
 ## Identify the image
 
@@ -103,7 +104,7 @@ boot and Secure Boot therefore remain separate gates. See
 `VALIDATION_MANUAL_ALONGSIDE_IMAGE6.json` for the precise boundaries.
 
 
-## Current image8 qualification
+## Historical image8 qualification
 
 Standard 0.1.0-dev.20261127.3 passed fresh offline BIOS/MBR and UEFI/GPT erase
 installations, source-ISO-free password login, Home/terminal, installed baseline,
@@ -128,7 +129,7 @@ and detached signatures. This is not a published production APT/release channel.
 Consult QA_REPORT.md and the exact validation receipts before installing.
 
 
-## Current image10 qualification
+## Historical image10 qualification
 
 The image10 Standard target completes fresh offline BIOS/MBR and UEFI/GPT
 installation without a post-install repair. Both installed disks pass ordinary
@@ -145,3 +146,26 @@ Home/Work reentry, retained files and cached rootless payload. Normal shutdown
 and the final network lifecycle must finish before complete acceptance. Earlier cohort results are not a
 substitute. Consult the current QA_REPORT.md rather than assuming the image8
 historical report describes the new image.
+
+
+## Final version4 development qualification
+
+Version 0.1.0-dev.20261128.4 has separate exact receipts for both editions:
+BIOS/MBR and UEFI/GPT offline installation, ISO-free password Home entry,
+ordinary reboot, retained files and normal shutdown. UEFI preserves the
+installer-created firmware state and actual registered Karyo shim selection
+with SecureBoot1, SetupMode0 and integrity lockdown. Consult QA_REPORT.md for
+the exact hashes and independent Standard/Workstation paths.
+
+Workstation adds Home/Work, one shared application payload with separate state,
+unconfigured Bitwarden in both menus and example_client in Work, kubectl and
+rootless containers. Its stock WireGuard/OpenVPN/external_provider IPv4 observations cover
+private DNS, actual traffic, selected Work exit, disconnect/reconnect, automatic
+public DNS restoration, one virtual cable cycle and saved-client reboot.
+They do not qualify physical Wi-Fi roaming or arbitrary provider configurations.
+
+Known panel activation, shared-TCG live handoff and low-resolution help limits
+remain visible in the report. The IDE package, real Windows-host integration
+and physical devices retain their explicit deferred/external gates. These
+are development QA artifacts with a temporary signing identity, not a
+production online release channel.

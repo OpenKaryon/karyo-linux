@@ -4,20 +4,20 @@ This is a development acceptance map, not a production release declaration.
 The last complete artifact publication is the final version4 image12 QA
 checkpoint. Both exact contents/source maps, independent source readback and
 exported-key signature checks passed. Standard12 has separate live and installed
-observations below. Workstation12 has its own live observations; offline
-installations are running and full installed runtime acceptance remains separate.
+observations below. Workstation12 now has its own completed offline BIOS/UEFI,
+ordinary reboot/data/shutdown and scoped installed IPv4 network observations.
 QA_REPORT.md and the exact validation receipts distinguish these snapshots.
 
 | Stage | Implemented and observed | Remaining scope |
 | --- | --- | --- |
 | P0 | GPL-3.0-or-later foundation, ownership/inventory, two explicit edition recipes, external versions/hashes and original notices | Keep final artifacts bound to exact per-component source revisions; the IDE input is explicitly deferred |
 | P1 | Native repository/signing/image stages; verified signed APT install/update/purge and dependency plans | Production signing-key trust and an online publication channel are not implied by temporary QA signatures |
-| P2 | Both final image12 hybrid ISOs passed exact contents/source checks, actual BIOS/UEFI live Home and enforced live Secure Boot with automatic virtio DHCP/DNS/HTTPS | Complete final Workstation12 installed/runtime paths; real VMware host integration remains open |
-| P3 | Both image10 editions and final Standard12 completed fresh offline BIOS/MBR and UEFI/GPT installs, ISO-free password Home/terminal, reboot, retained files and normal shutdown | Final Workstation12 installed observations; automatic adjacent-OS detection, Windows dual boot and encryption are not accepted |
-| P4 | Packaged defaults, opaque branded installer, GRUB/Plymouth, finite palettes and ordinary owner-theme observations; browser restoration and user-override evidence | Current-candidate sampled transitions and actual physical device behavior; intermittent startup/panel-launch issues remain explicit |
-| P5 | Real Home/Work switching, separate network/resolver objects, stock simultaneous VPN/private DNS/traffic, Work reconnect/exit and rootless payload on scoped image10 paths | Automatic late-carrier/VPN-down DNS recovery on the corrected image; current-image app visibility/launch and full lifecycle; IDE deferred |
+| P2 | Both final image12 hybrid ISOs passed exact contents/source checks and actual BIOS/UEFI live Home; enforced live Secure Boot and automatic virtio DHCP/DNS/HTTPS on UEFI | Real VMware host integration remains an external gate |
+| P3 | Both final editions completed fresh offline BIOS/MBR and UEFI/GPT installs, ISO-free password Home/Terminal, one reboot, retained files and normal shutdown per disk; earlier copied-disk manual cases remain separately bound | Automatic adjacent-OS detection, Windows dual boot and encryption are not accepted |
+| P4 | Packaged defaults, opaque branded installer, GRUB/Plymouth, finite palettes, owner-theme and browser user-choice observations | Long shared-TCG live handoff, low-resolution help clipping and intermittent panel/startup issues remain; physical devices require their own evidence |
+| P5 | Final Workstation Home/Work, both Bitwarden empty forms, example_client first setup, kubectl/rootless and stock WireGuard/OpenVPN/external_provider; separate DNS/traffic, disconnect/reconnect, Work exit, late carrier/cycle and saved-client reboot observations | Physical network roaming, unsampled instants and broader provider/account scenarios remain separate; IDE explicitly deferred |
 | P6 | Signed preset install/removal preserves shared dependencies/data; installed signed updates and reboot preserve accounts/configuration/files | Keep each update receipt attached to its actual previous installation and selected package cohort |
-| P7 | Both final image12 ISOs, exact source/notices companion, independent source readback and detached QA signatures | Complete the final Workstation runtime matrix; unavailable hardware/Windows gates remain documented |
+| P7 | Both final image12 ISOs, exact source/notices companion, independent source readback, detached QA signatures and complete stated VM matrix | Final local delivery inventory/export checks are a separate handoff operation; unavailable hardware/Windows gates remain documented |
 
 ## Current installed and network evidence
 
@@ -153,3 +153,32 @@ Wine/Darling inputs remain frozen and their compatibility limits are retained.
 The independently maintained IDE artifact is deferred by the user. These limits
 do not authorize placeholder applications, copied credentials or a successful
 label on an unobserved release gate.
+
+
+## Final installed stock VPN checkpoint
+
+[Current Workstation network evidence](VALIDATION_WORKSTATION_NETWORK_IMAGE12.json)
+records the unchanged installed UEFI image with stock Home WireGuard/OpenVPN and
+Work external_provider. Separate DNS, TCP/UDP nonces, Work rootless traffic and selected-exit
+traffic passed. Ordinary disconnect/reconnect and public DNS restoration passed
+without the earlier QA-only DNS repair. Finite watches retain exact timing
+limits; they do not establish continuous success at unobserved instants.
+
+Keep carrier-cycle, UEFI reboot/data/shutdown, physical/Windows-host and production
+publisher trust gates separate. No client forks, copied accounts or target
+package repair were used for these final-image observations.
+
+
+## Final Workstation UEFI completion
+
+[The installed follow-up](VALIDATION_WORKSTATION12_UEFI_REBOOT.json) separately
+records the final UEFI disk's automatic recovery after one virtual carrier
+cycle, normal reboot, retained files/rootless data, saved-client traffic and
+enforced Secure Boot through its original registered shim entry. Normal
+shutdown and independent read-only GPT observation completed without a target
+repair or second installation. The observer's initial no-tunnel expectation
+and the known pointer/pinned-window limits are retained explicitly.
+
+All current-image VM claims keep their original hashes and scopes. These
+development observations do not declare a production channel or qualify
+unavailable physical hardware and real Windows-host integration.

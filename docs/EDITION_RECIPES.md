@@ -29,8 +29,8 @@ commands; resolve HEAD once before the package/repository/image sequence.
 These are buildable integration recipes, not a production release. Each
 candidate needs its own contents/source checks and scoped runtime evidence.
 Older successful installations do not qualify a new ISO. QA_REPORT.md identifies
-the last completed image checkpoint; VALIDATION_IMAGE11_PREPARATION.json records
-the newer signed inputs and native dependency plans. The independent installed
+the current image checkpoint; VALIDATION_IMAGE11_PREPARATION.json records
+the captured signed binary inputs retained by the final version4 recipes. The independent installed
 update in VALIDATION_PROFILE_UPDATE11.json verifies package/data preservation,
 not a fresh image or VPN lifecycle. Physical hardware and real VMware host
 integration require their own evidence.

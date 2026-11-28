@@ -126,3 +126,22 @@ success does not qualify BIOS or the initial pinned Terminal click.
 Both images and their matched source/notices archive have local QA checksums
 and detached signatures. This is not a published production APT/release channel.
 Consult QA_REPORT.md and the exact validation receipts before installing.
+
+
+## Current image10 qualification
+
+The image10 Standard target completes fresh offline BIOS/MBR and UEFI/GPT
+installation without a post-install repair. Both installed disks pass ordinary
+password Home login, Terminal, normal reboot, retained user data and shutdown.
+The same UEFI target also passes a separate stock-enabled installed Secure Boot
+fallback boot. This does not qualify live/Workstation or physical Secure Boot.
+
+The current Workstation image passes static/source checks and both no-NIC live
+Home/Terminal/desktop-list/installer-start observations. Both fresh offline
+installations completed and reached ISO-free password Home and ordinary Work
+with distinct network/DNS contexts, native 1215-package baselines and a real
+rootless container payload. Each disk also passed one normal reboot, password
+Home/Work reentry, retained files and cached rootless payload. Normal shutdown
+and the final network lifecycle must finish before complete acceptance. Earlier cohort results are not a
+substitute. Consult the current QA_REPORT.md rather than assuming the image8
+historical report describes the new image.

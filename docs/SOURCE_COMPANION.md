@@ -98,3 +98,24 @@ sizes, source-map bindings and public QA fingerprint. This is local preparation,
 not publication to a production release channel. Original source-view and vendor
 reproducibility limitations still apply; source correspondence does not close
 unavailable hardware or unfinished installation acceptance gates.
+
+
+## Image10 local QA artifact set
+
+The exact Standard/Workstation image10 companions also cover shipped DEBs that
+are carried only in the offline archive, including alternative firmware inputs.
+The Standard map covers 1174 installed and 13 archive-only binary controls;
+Workstation covers 1214 installed and 11 archive-only controls. Both include
+Source, Built-Using and Static-Built-Using references with no unresolved record.
+
+All 3769 source/metadata inputs were checked while packing. A separate sequential
+readback verified all 3771 non-inventory archive files. Both authenticated raw
+Debian metadata snapshots and the exact merged index are retained alongside
+original public platform sources, source views, licenses and packaged notices.
+The two ISO hashes and source archive hash have a detached QA signature verified
+again in a separate empty GPG home using only the exported public key. The
+private signing key remained on its native owner.
+
+VALIDATION_IMAGE10_SOURCE_PUBLICATION.json records the exact hashes, sizes,
+bindings and QA fingerprint. This remains local QA preparation with separate
+runtime gates; it is not a production channel or a bit-identical rebuild claim.

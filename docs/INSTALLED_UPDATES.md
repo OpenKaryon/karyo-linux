@@ -89,3 +89,25 @@ The first file-only simulation and a later read-only media-path observer error
 remain retained separately. Neither required another baseline, a reinstall or
 a repeat of the successful APT transaction. This does not qualify fresh
 image10 installation, active VPN/DNS payload or a new bootloader version.
+
+
+## Fresh installer10 targets
+
+VALIDATION_STANDARD_IMAGE10.json separately records genuine offline installation
+of unchanged Standard image10 onto fresh BIOS/MBR and UEFI/GPT disks. The new
+platform job ran after the native bootloader in both cases. Subsequent ISO-free
+boots confirmed the correct native GRUB maintenance package, matching payload
+version, ucf and retained firmware policy without a post-install repair. Each
+system completed ordinary password Home login, Terminal launch, one normal
+reboot, unchanged user-file verification and normal ACPI shutdown. This extends
+fresh Standard acceptance only; Workstation, Secure Boot and physical hardware
+retain separate requirements.
+
+
+The same fresh Standard10 UEFI installation also booted through the generic
+fallback with fresh stock Microsoft OVMF variables, without target repair or
+custom keys. The actual kernel reported SecureBoot1, SetupMode0 and integrity
+lockdown. Stock signed shim/GRUB hashes matched the fallback, ordinary password
+Home/Terminal login and the existing user file survived, and ACPI shutdown
+finished with exit zero. This is installed Standard acceptance only; live,
+Workstation and physical firmware still require their own observations.

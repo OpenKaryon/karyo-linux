@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "scope": "Exact Workstation10 contents/sources and stated fresh offline installed Home/Work/reboot/rootless observations",
+  "version": "0.1.0-dev.20261128.2",
+  "artifact": {
+    "file": "karyo-linux-workstation-0.1.0-dev.20261128.2-amd64.iso",
+    "bytes": 2634518528,
+    "sha256": "23ae5aa5b1a0213ad41471fa08eaa00ed5770a0518ba843afda034d9cd7f5b32"
+  },
+  "frozen_builder_input": "90cb7adc5f1954bf8c747d256e0613ce3aaf11f4",
+  "frozen_distro_input": "aaecf619209b6fcd0a915ff6a8f0ad66fb7e5bc5",
+  "packaged_DE_source_input": "94784cf54891ba3abe7dfa320fadfb7e6b68b892",
+  "contents": {
+    "installed_packages": 1214,
+    "archive_only_binary_controls": 11,
+    "all_shipped_binary_controls": 1225,
+    "debian_source_identities": 689,
+    "unresolved": [],
+    "requested_versions_match": true,
+    "complete_signed_offline_archive": true,
+    "ordinary_APT_caches_indexes_empty": true,
+    "build_accounts_signing_state_absent": true,
+    "selected_boot_artwork_and_initrd_palette_assets_present": true
+  },
+  "runtime_acceptance": "Fresh BIOS/UEFI offline install, ISO-free Home/Work, reboot/data, rootless payload, normal shutdown and partition headers passed; the separately recorded Home DNS teardown defect prevents full network lifecycle acceptance",
+  "remaining": [
+    "Current-image application/service/VPN/private-DNS/exit/browser/carrier lifecycle",
+    "Current live/Workstation Secure Boot, physical devices and Windows-host integration",
+    "External IDE artifact explicitly deferred"
+  ],
+  "cold_boots": {
+    "bios": {
+      "source_image_unchanged": true,
+      "network": "no NIC",
+      "ordinary_Home_and_Terminal_observed": true,
+      "ordinary_CLI_listed_Home_and_Work": true,
+      "opaque_branded_installer_without_live_package_repair": true,
+      "frame_sha256": {
+        "Home": "46c1dfb0a6c33df39741fc01aca0d1b10227889afd75eda65413c9e3c0eeb161",
+        "Terminal": "4466ead200054fd0f1888574e5026f9191c56f06dc942db5cbfeefbb1f28fc23",
+        "installer": "13cc5f74a4d3f67c06663d74f167bb86b23c5fdc5105658ea44797298aa63471"
+      },
+      "fresh_installation": "completed actual offline installation; initial ISO-free Home/Work accepted separately"
+    },
+    "uefi": {
+      "source_image_unchanged": true,
+      "network": "no NIC",
+      "ordinary_Home_and_Terminal_observed": true,
+      "ordinary_CLI_listed_Home_and_Work": true,
+      "opaque_branded_installer_without_live_package_repair": true,
+      "frame_sha256": {
+        "Home": "46c1dfb0a6c33df39741fc01aca0d1b10227889afd75eda65413c9e3c0eeb161",
+        "Terminal": "4466ead200054fd0f1888574e5026f9191c56f06dc942db5cbfeefbb1f28fc23",
+        "installer": "13cc5f74a4d3f67c06663d74f167bb86b23c5fdc5105658ea44797298aa63471"
+      },
+      "fresh_installation": "completed actual offline installation; initial ISO-free Home/Work accepted separately"
+    }
+  },
+  "fresh_installed_initial": {
+    "status": "passed within stated initial installed scope",
+    "installer_version": "0.1.0-10",
+    "kernel": "6.12.118+deb13-amd64",
+    "no_live_package_or_target_repair": true,
+    "cases": [
+      {
+        "firmware": "bios",
+        "actual_offline_Calamares_completion": true,
+        "bootloader_and_platform_job_completed": true,
+        "target_unmounted": true,
+        "completion_frame_sha256": "2aae491b0a91362281ce84c2dc9eeb655a54716b1a5eefa96367ac3491d20e65",
+        "source_ISO_absent_at_installed_boot": true,
+        "NIC_absent": true,
+        "ordinary_password_Home_and_menu_Terminal_observed": true,
+        "ordinary_Home_Work_switch_and_Work_menu_Terminal_observed": true,
+        "return_Work_to_Home_without_password_observed": true,
+        "installed_package_architecture_identities": 1215,
+        "bootloader_maintenance": {
+          "platform": "grub-pc",
+          "version": "2.12-9+deb13u4",
+          "opposite_platform_absent": true,
+          "exact_source_root_plus_selected_platform": true,
+          "firmware": "bios",
+          "native_selected_BIOS_device_retained": true
+        },
+        "initial_Home_Work_netns_and_resolver_distinct": true,
+        "both_ordinary_retained_files_created_and_read": true,
+        "rootless_Docker": {
+          "version": "29.10.1",
+          "ordinary_Work_user": true,
+          "rootless_verified": true,
+          "actual_network_none_container_nonce": true,
+          "immutable_public_input": "sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+          "manual_Docker_setup_or_privilege_change": false,
+          "QA_report_directory_correction": "Initial observer could not save into absent Documents; ordinary mkdir then one repeat succeeded. Original failure retained privately."
+        },
+        "frame_sha256": {
+          "work10-first-login-settled": "084fb9d889f61c508e473ff562e97c94bdf476b86f5440c147ac3fb9178c3f3b",
+          "work10-work-terminal-ready": "8dab145018cd78e357fecef4d8269b2fe86ab4d11f3b35ce5bc7820cafcfc52a",
+          "work10-work-container-after-directory": "c62cd5c9d9de0920258006b95c8d178cf7bfeec496ed27c11e373737825e172e",
+          "work10-returned-home-terminal": "0911bebd6cc0bc884e4f86f7ce001fb4fafd3fea41afbbe822b0dd75abfdac5e"
+        },
+        "scope_limit": "Initial installed sessions only; reboot/reentry, final networking and hardware are separate"
+      },
+      {
+        "firmware": "uefi",
+        "actual_offline_Calamares_completion": true,
+        "bootloader_and_platform_job_completed": true,
+        "target_unmounted": true,
+        "completion_frame_sha256": "2aae491b0a91362281ce84c2dc9eeb655a54716b1a5eefa96367ac3491d20e65",
+        "source_ISO_absent_at_installed_boot": true,
+        "NIC_absent": true,
+        "ordinary_password_Home_and_menu_Terminal_observed": true,
+        "ordinary_Home_Work_switch_and_Work_menu_Terminal_observed": true,
+        "return_Work_to_Home_without_password_observed": true,
+        "installed_package_architecture_identities": 1215,
+        "bootloader_maintenance": {
+          "platform": "grub-efi-amd64",
+          "version": "2.12-9+deb13u4",
+          "opposite_platform_absent": true,
+          "exact_source_root_plus_selected_platform": true,
+          "firmware": "efi",
+          "persistent_removable_fallback_policy": true,
+          "vendor_and_fallback_match_stock_signed_payloads": true
+        },
+        "initial_Home_Work_netns_and_resolver_distinct": true,
+        "both_ordinary_retained_files_created_and_read": true,
+        "rootless_Docker": {
+          "version": "29.10.1",
+          "ordinary_Work_user": true,
+          "rootless_verified": true,
+          "actual_network_none_container_nonce": true,
+          "immutable_public_input": "sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+          "manual_Docker_setup_or_privilege_change": false,
+          "QA_report_directory_correction": "Initial observer could not save into absent Documents; ordinary mkdir then one repeat succeeded. Original failure retained privately."
+        },
+        "frame_sha256": {
+          "work10-first-login-settled": "2debd517e6b17b2d843fd9308c9d5f5aad396b2cd7ed5c93c0912a81cfd01728",
+          "work10-work-terminal-ready": "8c456d2c504852bb6e74d0cb08cfcff46bdc47977b698e97fddd32c7a25ff8b4",
+          "work10-work-container-after-directory": "4d3cdc9a85906930699269929c6e212e79475b6e485e4ac1096e6afd7a7efa43",
+          "work10-returned-home-terminal": "68b52161447cbe56df36cb4c3ddc3550ac3233a526e0e89713956dd54be0a889"
+        },
+        "scope_limit": "Initial installed sessions only; reboot/reentry, final networking and hardware are separate"
+      }
+    ]
+  },
+  "ordinary_reboot": {
+    "status": "passed within stated no-NIC installed scope",
+    "cases": [
+      {
+        "firmware": "bios",
+        "one_normal_reboot": true,
+        "boot_identity_changed": true,
+        "source_ISO_and_NIC_absent": true,
+        "ordinary_password_Home_Terminal_and_Work_reentry_observed": true,
+        "Home_and_Work_files_read_unchanged_without_rewrite": true,
+        "automatic_rootless_Docker_and_cached_container_nonce": true,
+        "manual_runtime_setup_or_extra_privileges": false,
+        "frame_sha256": {
+          "work10-postboot-home-terminal-ready": "33ab408d98d44e388f7c02238e06e1e34230f48d6f1f79a00d3cd5fb4af9c52f",
+          "work10-work-postboot-terminal-ready": "2423fef285772c71cdd031dced04193e8cef8a5b503b9907d11fe29b8a6c5bea",
+          "work10-work-postboot-payload-settled": "83ff4da65f716ce60e1fa8a34a045c7057e2c239b129710b0a8b828057bcfffe"
+        }
+      },
+      {
+        "firmware": "uefi",
+        "one_normal_reboot": true,
+        "boot_identity_changed": true,
+        "source_ISO_and_NIC_absent": true,
+        "ordinary_password_Home_Terminal_and_Work_reentry_observed": true,
+        "Home_and_Work_files_read_unchanged_without_rewrite": true,
+        "automatic_rootless_Docker_and_cached_container_nonce": true,
+        "manual_runtime_setup_or_extra_privileges": false,
+        "frame_sha256": {
+          "work10-postboot-home-terminal-ready": "e399266a6ce9ede2a5d05f00dcd50024e38a358a682cd23f79a2e6ac0707857c",
+          "work10-work-postboot-terminal-ready": "d6e8dbe0d4d14254bca94a2e95d929a431e23cf2fdb86fbdfa82bbc88721976e",
+          "work10-work-postboot-payload-settled": "8ee802cd1655a29558229046482893b1e9a41f182a0e417535a4b4e1d3c9284c"
+        }
+      }
+    ],
+    "limit": "This one successful current-image run does not establish repair of the earlier intermittent BIOS login failure or qualify final VPN lifecycle"
+  },
+  "network_follow_up": "VALIDATION_WORKSTATION_NETWORK_IMAGE10.json: simultaneous stock VPN traffic, Work SSO and reconnect passed; Home DNS after WireGuard disconnect failed and remains open",
+  "normal_shutdown_and_partition_readback": {
+    "status": "passed",
+    "cases": [
+      {
+        "firmware": "bios",
+        "ordinary_ACPI_shutdown": true,
+        "forced_stop": false,
+        "exit_code": 0,
+        "OOM": false,
+        "partition_table": "MSDOS/MBR",
+        "independent_read_only_logical_sector_check": true,
+        "logical_prefix_sha256": "2e82b1b92d0b5a4d1d553c891a39b96183eb35c172a6df3ea837eaf3d59c5807"
+      },
+      {
+        "firmware": "uefi",
+        "ordinary_ACPI_shutdown": true,
+        "forced_stop": false,
+        "exit_code": 0,
+        "OOM": false,
+        "partition_table": "GPT",
+        "independent_read_only_logical_sector_check": true,
+        "logical_prefix_sha256": "c3e3e950230d4fd2d6161a94a0182c3dab3dc4bb72691767430826eb10ff2223"
+      }
+    ],
+    "limit": "Two logical sectors identify the native partition-table type; not a complete filesystem-content audit"
+  }
+}

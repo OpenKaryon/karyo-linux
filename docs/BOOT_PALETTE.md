@@ -57,3 +57,16 @@ The subsequent selected reboot could not be accepted because QEMU became
 unresponsive during observation and required a forced QA stop. This leaves
 the real selected startup/shutdown appearance gate open; synchronization
 success alone does not close it. See the installed_owner_follow_up receipt.
+
+
+A separate fresh Standard image10 BIOS case completed the selected transition.
+The ordinary Home owner selected Dark/Moss in Personalization. The installed
+timer naturally completed native initramfs confirmation without a manual sync.
+One ordinary reboot then showed the selected dark/moss logo and progress bar
+on both shutdown and startup in bounded one-second samples. The same disk
+reached its ordinary password login and Home/Terminal, retained its user note,
+reported the same native theme and finally shut down normally with exit zero.
+See fresh_standard10_follow_up and VALIDATION_STANDARD_IMAGE10.json.
+The earlier image8 observer failure remains a separate historical result.
+These samples cannot exclude shorter console flashes or qualify physical
+displays, Secure Boot, or another edition's selected appearance.

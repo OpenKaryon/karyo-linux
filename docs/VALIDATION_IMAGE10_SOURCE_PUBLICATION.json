@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "scope": "Local image-matched QA artifacts and source correspondence, not production channel publication or runtime acceptance",
+  "version": "0.1.0-dev.20261128.2",
+  "images": [
+    {
+      "edition": "standard",
+      "file": "karyo-linux-0.1.0-dev.20261128.2-amd64.iso",
+      "bytes": 2103255040,
+      "sha256": "93196f000bb2b0096dbdda1be521a098d3ce8bf214920fc5d511946f5b916e8d",
+      "installed_binaries": 1174,
+      "archive_only_binaries": 13,
+      "mapped_binaries": 1187,
+      "source_mapping_sha256": "f7411c0113e6fca0df3a369f3dbbc354275b0b0d2adae0eb5358bea6cb794c36"
+    },
+    {
+      "edition": "workstation",
+      "file": "karyo-linux-workstation-0.1.0-dev.20261128.2-amd64.iso",
+      "bytes": 2634518528,
+      "sha256": "23ae5aa5b1a0213ad41471fa08eaa00ed5770a0518ba843afda034d9cd7f5b32",
+      "installed_binaries": 1214,
+      "archive_only_binaries": 11,
+      "mapped_binaries": 1225,
+      "source_mapping_sha256": "bc973e1384334021c29f8e7d277d3bf21d5f82a2075e6bb7e87f3d5382180ade"
+    }
+  ],
+  "source_archive": {
+    "file": "karyo-linux-0.1.0-dev.20261128.2-sources.tar.zst",
+    "bytes": 5362118940,
+    "sha256": "c6c87a1480fa4743154887838eeb60fb39cffc37a91c78c4e95acc84cda3fe65",
+    "source_files": 3769,
+    "source_bytes": 5573952780,
+    "archive_entries": 3772
+  },
+  "verification": {
+    "all_source_input_hashes_checked_while_packing": true,
+    "decompressed_file_hashes_checked": 3771,
+    "installed_and_archive_only_binary_sources_included": true,
+    "Source_Built_Using_Static_Built_Using_bindings_retained": true,
+    "both_original_signed_Debian_metadata_snapshots_and_merged_index_retained": true,
+    "original_licenses_notices_and_source_view_boundaries_retained": true
+  },
+  "qa_signing": {
+    "fingerprint": "46501CCF60FE4A99DD5080A68BB95B601EB19146",
+    "checksum_sha256": "34466c5894ca400892bb13b5843cd1eda9f843a216d606097d5d2653eed4ca40",
+    "detached_signature_verified_in_separate_empty_GPG_home": true,
+    "verifier_sdk": "sha256:162138d6f02d731c018fedaf5d9210e3f5844a9338c0e21b3900abe6de7feaef",
+    "private_key_exported": false
+  },
+  "limits": [
+    "Temporary QA signing identity, not a production publisher trust decision",
+    "Original external binary/source-view and bit-reproducibility limits remain",
+    "No private overlay, user profile, raw network report, account credentials or signing secret is included",
+    "Source availability does not establish pending Workstation live/install/reboot/network or physical acceptance"
+  ]
+}

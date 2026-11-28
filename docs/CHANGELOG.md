@@ -4,6 +4,29 @@ These notes describe the current implementation, not an accepted release. The
 final Standard/Workstation image matrix remains open. Consult the eventual QA
 report and resolved-input manifests for the exact delivered versions and scope.
 
+## Image10 QA checkpoint
+
+- Observe real browser SSO, independent stock Home WireGuard/Work external_provider,
+  private DNS, TCP/UDP and rootless network payload on the exact installed UEFI
+  image. Pass24 Home continuity observations across309.834 seconds around Work
+  disconnect/reconnect. Retain the subsequent failed Home DNS restoration after
+  WireGuard disconnect as an open lifecycle defect; no full acceptance claim.
+
+- Select native GRUB maintenance packages per installed firmware through the
+  common installer10 target job and retain the signed offline package archive.
+- Complete fresh offline Standard BIOS/UEFI installs, actual partition-table
+  readback, ordinary installed reboot/data/shutdown and stock-enabled installed
+  Secure Boot fallback without a target repair.
+- Observe automatic owner Dark/Moss synchronization and sampled selected
+  shutdown/startup splash on the current installed Standard target.
+- Complete exact source correspondence and independent archive/signature
+  verification for both current ISO hashes. Include archive-only binaries.
+- Pass current Workstation no-NIC live Home/Terminal/listing and opaque installer
+  startup, complete both genuine offline installs and initial ISO-free
+  Home/Work/rootless payload. Pass one ordinary reboot, Home/Work reentry,
+  retained files and cached rootless payload on both firmware modes; keep
+  shutdown and final network lifecycle acceptance pending. See QA_REPORT.md for the current matrix and limits.
+
 ## Current image8 QA checkpoint
 
 - Build Standard and Workstation0.1.0-dev.20261127.3 from captured public inputs;

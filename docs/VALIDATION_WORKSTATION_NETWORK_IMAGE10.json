@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "status": "passed within stated current-image mixed VPN scope",
+  "source_iso_sha256": "23ae5aa5b1a0213ad41471fa08eaa00ed5770a0518ba843afda034d9cd7f5b32",
+  "firmware": "uefi",
+  "de_source": "94784cf54891ba3abe7dfa320fadfb7e6b68b892",
+  "ordinary_real_SSO_PKCE_callback_observed": true,
+  "no_user_or_production_credentials": true,
+  "stock_Work_external_provider_version": "0.82.1",
+  "stock_Home_NetworkManager_WireGuard": true,
+  "distinct_network_and_resolver_contexts": true,
+  "host_without_tunnel_interface": true,
+  "Work_private_DNS_TCP_UDP_and_container_nonce_by_IP_and_name": true,
+  "Home_private_DNS_TCP_UDP_and_full_default": true,
+  "Work_disconnect_public_routing_DNS_HTTPS_restored": true,
+  "Work_reconnect_without_auth_or_daemon_restart": true,
+  "network_and_resolver_objects_retained": true,
+  "Home_continuity_samples": 24,
+  "Home_continuity_errors": 0,
+  "Home_continuity_seconds": 309.834,
+  "Work_disconnect_reconnect_inside_Home_traffic_interval": true,
+  "normal_finite_watch_completion_observed": true,
+  "QA_physical_input": "Own QEMU USB NM default was link-local; explicitly selected stock DHCP auto before baseline. No DE/package/ISO repair.",
+  "limits": [
+    "Current UEFI installed image only; not physical hardware or geographic public IP proof",
+    "Virtual carrier recovery, automatic Home DNS teardown correction and final shutdown remain separate gates"
+  ],
+  "private_root_bundle_sha256": "5f740db1adb3879997df8296ed97fb16bef70cad0bf3cb7d8c12a358af1778ec",
+  "private_frame_sha256": {
+    "work10-own-sso-login-success": "cef943cf75adee5539423b9c5312b34ad9d80bd8845c47c7192c5d6c211417ff",
+    "work10-home-continuity-final-job": "77ed0807d5233fdb86e52291694bd6c5c0dc621011b894b720f78eec23852ce5"
+  },
+  "Home_WireGuard_disconnect_follow_up": {
+    "status": "failed: ordinary route restored but public DNS unavailable",
+    "route_returned_to_private_uplink": true,
+    "Home_network_and_resolver_objects_retained": true,
+    "repair_or_service_restart_performed": false,
+    "suspected_cause": "A desktop started offline retains an empty DNS list in its generated NetworkManager base connection after late physical attachment; VPN removal may replace the separately refreshed resolver state.",
+    "cause_status": "Supported by source and ordinary NM device observations; a fix has not been verified",
+    "full_network_lifecycle_accepted": false,
+    "private_original_failure_sha256": "55332902122af040bea23ed94436be1e23ed91ad6ac4c58e173bfb9478f57b1f",
+    "controlled_follow_up": {
+      "attempt": 2,
+      "temporary_generated_base_NM_DNS_update_and_native_device_reapply": true,
+      "captured_physical_DNS_used": true,
+      "services_or_VPN_restarted": false,
+      "public_DNS_and_HTTPS_restored": true,
+      "product_fix_verified": false,
+      "conclusion": "The temporary QA correction supports the cold generated-base DNS synchronization cause; implement automatic scoped synchronization and regress before claiming repair"
+    }
+  },
+  "selected_Work_exit": {
+    "ordinary_vendor_route_API_and_explicit_native_selection": true,
+    "distribution_limited_to_own_Work_peer": true,
+    "independent_external_TCP_and_UDP_nonce_and_routing_peer_source_verified": true,
+    "Work_private_DNS_public_HTTPS_and_cached_rootless_HTTP": true,
+    "Home_ordinary_route_DNS_and_HTTPS_while_Work_exit_selected": true,
+    "Home_prerequisite": "Explicit temporary QA-only base-NM DNS correction after the original teardown failure; not unmodified ISO acceptance",
+    "both_network_and_resolver_objects_retained": true,
+    "native_deselection_preserved_Work_VPN_DNS_HTTPS_and_container_traffic": true,
+    "only_owned_route_deleted_and_peer_forwarding_baseline_restored": true,
+    "geographical_public_IP_claim": false,
+    "private_root_bundle_sha256": "394dc76a218488733b05fb7ae91d739500bbee7e0343994864365004a3b787f3"
+  }
+}

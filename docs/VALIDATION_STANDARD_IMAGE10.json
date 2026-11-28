@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "status": "passed within fresh Standard10 installed scope",
+  "image": "karyo-linux-0.1.0-dev.20261128.2-amd64.iso",
+  "iso_sha256": "93196f000bb2b0096dbdda1be521a098d3ce8bf214920fc5d511946f5b916e8d",
+  "installer_version": "0.1.0-10",
+  "kernel": "6.12.118+deb13-amd64",
+  "scope": "Actual unchanged Standard10 ISO, two own fresh disks, ordinary offline Calamares UI; no post-install target repair",
+  "cases": [
+    {
+      "firmware": "bios",
+      "partitioning": "MBR/ext4",
+      "actual_offline_Calamares_completion": true,
+      "new_platform_target_job_and_native_bootloader_succeeded": true,
+      "completion_frame_sha256": "9552f6226aa30dfcc94bbe05b111a2f71272b078aa3efa3df7482cc5d1f877a7",
+      "native_target_unmounted": true,
+      "source_ISO_absent_at_installed_boot": true,
+      "NIC_absent_through_install_boot_reboot": true,
+      "installed_package_architecture_identities": 1175,
+      "exact_source_root_plus_selected_platform": true,
+      "bootloader_maintenance": {
+        "platform": "grub-pc",
+        "version": "2.12-9+deb13u4",
+        "opposite_platform_absent": true,
+        "exact_source_root_plus_selected_platform": true,
+        "firmware": "bios",
+        "native_selected_BIOS_device_retained": true
+      },
+      "ordinary_password_Home_login_and_Terminal_before_and_after_reboot_observed": true,
+      "post_reboot_Terminal_frame_sha256": "5505749e409a849148b8aa76dac15b7d9911dde6d6f43b106cc9a8dcf8f5bde4",
+      "boot_identity_changed": true,
+      "ordinary_Home_note_read_again_without_rewrite_sha256": "672496a4349e5c35ec63053c8b3761dc7f2163cfa889fd6bac3fbdfd3fb089f3",
+      "profile_host_active_after_reboot": true,
+      "quiet_splash_log_policy_present": true,
+      "selected_plymouth_after_reboot": "karyo-dark-moss",
+      "normal_ACPI_shutdown_exit": 0,
+      "OOM": false,
+      "actual_partition_table_from_read_only_logical_sectors": "MSDOS/MBR",
+      "logical_sector_prefix_sha256": "6274214b20c8f4c55563efa75b634bb2021975d4479dfd6ca06271f27cceab38"
+    },
+    {
+      "firmware": "uefi",
+      "partitioning": "GPT/512MiB FAT32 ESP/ext4",
+      "actual_offline_Calamares_completion": true,
+      "new_platform_target_job_and_native_bootloader_succeeded": true,
+      "completion_frame_sha256": "2d1fee31fbb122c8f3e564e173c41d81949ad75a39f4301ab43475bba9fd9d2a",
+      "native_target_unmounted": true,
+      "source_ISO_absent_at_installed_boot": true,
+      "NIC_absent_through_install_boot_reboot": true,
+      "installed_package_architecture_identities": 1175,
+      "exact_source_root_plus_selected_platform": true,
+      "bootloader_maintenance": {
+        "platform": "grub-efi-amd64",
+        "version": "2.12-9+deb13u4",
+        "opposite_platform_absent": true,
+        "exact_source_root_plus_selected_platform": true,
+        "firmware": "efi",
+        "persistent_removable_fallback_policy": true,
+        "vendor_and_fallback_match_stock_signed_payloads": true
+      },
+      "ordinary_password_Home_login_and_Terminal_before_and_after_reboot_observed": true,
+      "post_reboot_Terminal_frame_sha256": "4e03ee91e8246c36f212691519362b0294ecc9a8d0871a5063e3fa6f9a290bd2",
+      "boot_identity_changed": true,
+      "ordinary_Home_note_read_again_without_rewrite_sha256": "672496a4349e5c35ec63053c8b3761dc7f2163cfa889fd6bac3fbdfd3fb089f3",
+      "profile_host_active_after_reboot": true,
+      "quiet_splash_log_policy_present": true,
+      "selected_plymouth_after_reboot": "karyo-light-terracotta",
+      "normal_ACPI_shutdown_exit": 0,
+      "OOM": false,
+      "actual_partition_table_from_read_only_logical_sectors": "GPT",
+      "logical_sector_prefix_sha256": "47a74e8303b63de20fee1f8809ad7c0a054ec84a2a0bb01b2bfca0b6789e3a03"
+    }
+  ],
+  "limits": [
+    "Workstation10 has its own pending final-image matrix",
+    "Secure Boot is separately observed only on this installed Standard target; live/Workstation and physical firmware remain separate",
+    "Sampling does not establish absence of sub-second console flashes",
+    "Prior manual-alongside and pinned-launch observations retain their original limits"
+  ],
+  "installed_secure_boot": {
+    "scope": "Same actual fresh Standard10 installed UEFI disk, stock fresh MS OVMF variables, generic device fallback, no source ISO/NIC or target repair",
+    "stock_OVMF_inputs": {
+      "code_sha256": "1a46295574430cfb7f825ee3e4dc64b052acbef08e310377ed7c64cb757a9dc1",
+      "initial_vars_sha256": "0d12f9839018a68f4b13c9819cbf607b8b62d566f9c9dd7966550d93335f06b2",
+      "ovmf": "2025.02-8+deb13u1"
+    },
+    "custom_keys_enrolled": false,
+    "actual_kernel_variables": {
+      "SecureBoot": 1,
+      "SetupMode": 0
+    },
+    "actual_kernel_lockdown": "none [integrity] confidentiality",
+    "kernel": "6.12.118+deb13-amd64",
+    "stock_signed_shim_sha256": "e103c5d02657879f141b086ed703584d28bb9e2721b423333be085ee1b4d397b",
+    "stock_signed_GRUB_sha256": "970bccf30d50a10b6f8559474a8de0f61218431c0f969a22231f8c8542573565",
+    "actual_fallback_matches_stock_signed_payloads": true,
+    "ordinary_password_Home_and_Terminal_observed": true,
+    "ordinary_Home_note_retained_sha256": "672496a4349e5c35ec63053c8b3761dc7f2163cfa889fd6bac3fbdfd3fb089f3",
+    "normal_shutdown_exit": 0,
+    "OOM": false,
+    "Home_frame_sha256": "2c9dfa79079afed363464dfbe750e0234175790301b95af68a49ae5a69e02f6c",
+    "Terminal_frame_sha256": "ab6384bb23d20f96b9c6bb491ab0104797ecfea20c04072babb19b63ab1d951a",
+    "limit": "Installed Standard only; this does not qualify live/Workstation Secure Boot or physical firmware"
+  }
+}

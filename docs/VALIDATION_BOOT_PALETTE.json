@@ -95,5 +95,30 @@
     },
     "selected_reboot_acceptance": false,
     "limit": "A single subsequent ordinary reboot could not be qualified: the QEMU observer timed out, then the emulator stopped responding and required a forced QA stop. The guest boot outcome and shutdown appearance remain unproven; this does not establish an OS or theme failure."
+  },
+  "fresh_standard10_follow_up": {
+    "scope": "Separate current fresh installed Standard10 BIOS case; original image8 observer failure retained above",
+    "source_iso_sha256": "93196f000bb2b0096dbdda1be521a098d3ce8bf214920fc5d511946f5b916e8d",
+    "owner_choice": "Dark/Moss through ordinary Home Personalization UI",
+    "choice_frame_sha256": "18290a46ae362e1142535b5b073252d0d24091dc9a889fb675e717502bc54270",
+    "automatic_timer_state": {
+      "phase": "complete",
+      "desired": "karyo-dark-moss",
+      "attempts": 0,
+      "initramfs": "confirmed"
+    },
+    "native_service_result": "success",
+    "manual_sync_or_initramfs_command_used": false,
+    "one_normal_reboot_without_forced_stop_or_recreation": true,
+    "sampled_frames": 150,
+    "sample_interval_seconds": 1,
+    "shutdown_splash_observed_frame_sha256": "fc2bd332a7cbeddd887a287caca32cc59a311e69ab40baabee968c98b1964341",
+    "startup_splash_observed_frame_sha256": "a9a4349feb03413464ac6d290d817ea9f4fdd724a00d5f9a5cb675812cc01b25",
+    "visual_result": "Selected dark background, moss mark and progress bar observed on shutdown and startup",
+    "postboot_native_choice": "karyo-dark-moss",
+    "ordinary_Home_login_and_Terminal_after_reboot": true,
+    "ordinary_note_unchanged": true,
+    "final_normal_shutdown_exit": 0,
+    "limit": "Own BIOS QA only; sampled visual evidence cannot exclude shorter console flashes or qualify other firmware/physical displays"
   }
 }

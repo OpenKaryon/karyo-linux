@@ -134,3 +134,17 @@ passed offline inspection. All binaries mapped to exact source inputs with no
 unresolved record (688 Debian source identities). This is not cold Workstation
 live/install/reboot acceptance. The subsequent installer10 maintenance job is
 not part of image9. See VALIDATION_WORKSTATION_IMAGE9.json.
+
+
+## Current image10 checkpoint
+
+The matching image10 source companion and detached QA signatures are complete
+for both exact ISO hashes, including archive-only source controls. Fresh
+Standard installer10 BIOS/UEFI, actual partition tables, ordinary reboot/data,
+selected owner palette and a separate installed Secure Boot fallback now have
+current-image evidence. Workstation static/source and live Home/Terminal/listing
+checks passed. Both fresh offline installations, initial ISO-free Home/Work
+and actual rootless payload passed. Both normal reboots, password Home/Work
+reentry and retained data also passed; shutdown remains pending. P5/P7 final
+Workstation runtime acceptance remains pending. QA_REPORT.md is the current
+matrix; QA_REPORT_IMAGE8.md preserves the older checkpoint without reassignment.

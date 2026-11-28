@@ -4,15 +4,19 @@ Karyo Linux is a Debian-based operating system with the independently packaged
 Karyo desktop. Standard and Workstation are two edition plans built by the same
 [Karyo Builder](https://github.com/OpenKaryon/karyo-builder).
 
-**Status: development images and installed updates have scoped QA evidence;
-the next candidate is still under verification.** Builder's repository, signing
-and image stages are implemented. Both editions have genuine offline
-BIOS/MBR and UEFI/GPT installations, ISO-free Home/terminal entry, ordinary
-reboot and retained-data observations. Workstation also has Home/Work,
-simultaneous stock VPN traffic and rootless-container observations. A subsequent
-VPN disconnect exposed a DNS regression; its original failure is retained.
-The source correction passed native Debian/Ubuntu checks and signed installed
-updates, while its new whole-image network acceptance remains open.
+**Status: both final development images and the source/signature set are built;
+installed Workstation acceptance remains in progress.** Builder's repository,
+signing and image stages are implemented. Both final editions passed exact
+contents/source checks and BIOS/UEFI live Home. Each UEFI case additionally
+passed enforced live Secure Boot and automatic virtio DHCP/DNS/HTTPS.
+Final Standard additionally passed offline
+BIOS/MBR and installer-entry UEFI/GPT installation, ISO-free password entry,
+ordinary reboot and retained-data observations. Workstation installations are
+running; its final installed Home/Work and network lifecycle remain open.
+Earlier Workstation VPN/rootless observations and the DNS teardown failure
+remain attached to their original images. The source correction passed native
+Debian/Ubuntu checks and signed installed updates, without replacing the
+outstanding final-image network acceptance.
 The first base is Debian 13 (trixie), amd64, with the ordinary
 Debian kernel, APT and Debian Live tooling.
 

@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "version": "0.1.0-dev.20261128.4",
+  "scope": "Exact final12 development artifacts, matching source companion and independently verified QA signatures; not a production release or full Workstation runtime acceptance",
+  "builder_source": "b3a125d6e10070f8e6ea98891c8110a149eb63e6",
+  "distro_recipe_source": "14784383955e172f9113811aa880ecd4e627a1e3",
+  "binary_repository_producer": "11b6d9d046cee6b53b0fe0369645de7ca81faa7d",
+  "profiles_source": "54edad9436a5355913a7bc7b4b955bd35ab24a38",
+  "original_UI_source_retained": "94784cf54891ba3abe7dfa320fadfb7e6b68b892",
+  "images": [
+    {
+      "edition": "standard",
+      "file": "karyo-linux-0.1.0-dev.20261128.4-amd64.iso",
+      "bytes": 2103259136,
+      "sha256": "3f5f4baa62e16cef48b8f105c966e540e58ece7f570b8b840de790d0565e5053",
+      "installed_binary_controls": 1174,
+      "archive_only_binary_controls": 13,
+      "debian_source_identities": 672,
+      "unresolved": [],
+      "rootfs": {
+        "compressed_bytes": 1979871232,
+        "sha256": "477953297676324ae96733ea3acd23af9d3b4dddccc928ca89ce9cecd0976db1",
+        "regular_path_bytes": 5282725069,
+        "regular_paths": 45292
+      },
+      "category_regular_path_bytes": {
+        "firmware": 510756779,
+        "kernel_modules": 100022941,
+        "documentation": 66700135,
+        "offline_archive": 365566547
+      },
+      "size_report_sha256": "5da1877b71cd8cfdf5edca35cee4ee27a8b093c46d8e5c576d032d331b5730d7",
+      "size_report_scope": "Measured compressed artifacts, native package estimates and regular pathname sizes; not installed disk allocation",
+      "size_report_limits": [
+        "Regular pathname totals may count hard-linked content more than once",
+        "Directory metadata, sparse allocation and filesystem overhead are not regular pathname bytes",
+        "Installed-Size is package metadata, not a sum of measured files or compressed contributions"
+      ]
+    },
+    {
+      "edition": "workstation",
+      "file": "karyo-linux-workstation-0.1.0-dev.20261128.4-amd64.iso",
+      "bytes": 2634520576,
+      "sha256": "92956deaae43b760d52ff9f42a7ecbd14e190827d94bc99a63dc48f00967a4e3",
+      "installed_binary_controls": 1214,
+      "archive_only_binary_controls": 11,
+      "debian_source_identities": 689,
+      "unresolved": [],
+      "rootfs": {
+        "compressed_bytes": 2511134720,
+        "sha256": "00ea7fb61ca15baa503e2f95067784862f324f1c88cfd60d63bcc971f6d2a9b9",
+        "regular_path_bytes": 6499616886,
+        "regular_paths": 46669
+      },
+      "category_regular_path_bytes": {
+        "firmware": 510756779,
+        "kernel_modules": 100022941,
+        "documentation": 68465961,
+        "offline_archive": 594066786
+      },
+      "size_report_sha256": "01e59c0eec20fc62556d5d1251fc12e898c10ab0815681e729e5da874d6b5a28",
+      "size_report_scope": "Measured compressed artifacts, native package estimates and regular pathname sizes; not installed disk allocation",
+      "size_report_limits": [
+        "Regular pathname totals may count hard-linked content more than once",
+        "Directory metadata, sparse allocation and filesystem overhead are not regular pathname bytes",
+        "Installed-Size is package metadata, not a sum of measured files or compressed contributions"
+      ]
+    }
+  ],
+  "source_companion": {
+    "file": "karyo-linux-0.1.0-dev.20261128.4-sources.tar.zst",
+    "bytes": 5365131689,
+    "sha256": "3872cb3952b6f03a66049e18da9e3f9226daaeede55789b2885791733423dc0e",
+    "source_files": 3773,
+    "source_bytes": 5588332265,
+    "archive_entries": 3776,
+    "all_input_hashes_verified_while_packing": true
+  },
+  "independent_source_readback": {
+    "entries": 3776,
+    "independent_decompressed_file_hashes": 3775
+  },
+  "detached_QA_signature": {
+    "fingerprint": "46501CCF60FE4A99DD5080A68BB95B601EB19146",
+    "checksum_sha256": "4733669bfcb539ec1afb64fc3427f104c9ab6470170ae23e940e0f966eb340f5",
+    "native_verify_passed": true,
+    "independent_exported_verify_passed": true,
+    "private_key_exported": false,
+    "production_publisher_trust": false
+  },
+  "runtime_boundaries": [
+    "Standard12 live BIOS, enforced live Secure Boot and automatic virtio DHCP/DNS/HTTPS have their own exact receipt.",
+    "Standard12 fresh offline BIOS and installer-entry UEFI boot, password login, ordinary reboot, retained file and shutdown are separate completed observations.",
+    "Final Workstation12 cold guests are running; installations, application visibility and full Home/Work network lifecycle remain unaccepted by this artifact receipt.",
+    "Long live black handoff, low-resolution help clipping and intermittent startup/pinned-window issues remain explicit; these static checks do not erase them.",
+    "Original upstream licenses, notices and source-view limitations remain in the companion. No private overlay, user state, QA credentials or raw network reports are included.",
+    "Independent IDE input is deferred. Physical and Windows-host gates remain separate."
+  ]
+}

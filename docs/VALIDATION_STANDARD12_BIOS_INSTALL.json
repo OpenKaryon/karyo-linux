@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "version": "0.1.0-dev.20261128.4",
+  "scope": "Actual final Standard offline Calamares install, ISO-free password login, ordinary reboot and retained user file on an own disposable QA disk; not full networking, Workstation or physical hardware acceptance",
+  "source_iso_sha256": "3f5f4baa62e16cef48b8f105c966e540e58ece7f570b8b840de790d0565e5053",
+  "recipe_source": "14784383955e172f9113811aa880ecd4e627a1e3",
+  "binary_repository_producer": "11b6d9d046cee6b53b0fe0369645de7ca81faa7d",
+  "profiles_source": "54edad9436a5355913a7bc7b4b955bd35ab24a38",
+  "installation": {
+    "installer_version": "0.1.0-10",
+    "native_unmounted": true,
+    "bootloader_success": true,
+    "network": "no NIC throughout live boot and installation"
+  },
+  "installed_boot": {
+    "source_ISO_present": false,
+    "NIC_present": false,
+    "target_package_repair": false
+  },
+  "installed_baseline": {
+    "kernel": "6.12.118+deb13-amd64",
+    "installed_package_architecture_identities": 1175,
+    "requested_packages_and_exact_versions_present": true,
+    "ordinary_account_and_sudo": true,
+    "ordinary_account_count": 1,
+    "no_live_user_or_live_overrides": true,
+    "root_password_locked": true,
+    "release_id_karyo_like_debian": true,
+    "installed_resolver_stub": true,
+    "keyboard_us_ru_alt_shift": true,
+    "profile_host_active": true,
+    "python3_alias": "Python 3.13.5",
+    "cold_dns_fixed_module_sha256": {
+      "cold_network.py": "53e863001ec8f3eb3042fe38ae43622945722eb2d8f4c1327f2283c5b41e8785",
+      "network_watch.py": "0af1209e07cf2821b018e743b07ede04034e2a83f314145932ff15b92820dd0c",
+      "network_uplink.py": "7c4a45897bea3aa1a251679e3e94d8cefa155e921a6eeac61b9617fe0b54e190"
+    },
+    "bootloader_maintenance": {
+      "platform": "grub-pc",
+      "version": "2.12-9+deb13u4",
+      "opposite_platform_absent": true,
+      "exact_source_root_plus_selected_platform": true,
+      "firmware": "bios",
+      "native_selected_BIOS_device_retained": true
+    },
+    "installed_root_disk": [
+      "  1B-blocks       Used       Avail",
+      "25183993856 5366308864 18512470016"
+    ]
+  },
+  "ordinary_UI": {
+    "first_password_Home_and_dock_Terminal": true,
+    "post_reboot_password_Home_and_dock_Terminal": true,
+    "password_recorders_stopped_before_input": true,
+    "screenshot_sha256": {
+      "installer_finish": "d9fd2c4fb4ffe9e10c1165801938e6a19e2dbfaf2a5cfadbd1bd343d107dc85d",
+      "first_Home": "e3aa7e297546abdcf43ea325e29b004530cb814ebf208f5dfd49bd891511a18b",
+      "first_Terminal": "a018f24b4bd8e7ebe427928225df0761e0b3acfc572f223b9d78516feb9b9856",
+      "post_reboot_Home": "c0a94a3b291bcf0578255fa202c277b1b60ffd16f81b0f90255259e276ae0b49",
+      "post_reboot_Terminal": "de24aec98c0b1fa3333d8a185112fa347800bc221f793542cd19a4d8529593c0"
+    }
+  },
+  "ordinary_reboot": {
+    "firmware": "bios",
+    "boot_id_changed": true,
+    "ordinary_note_read_again_unchanged_without_rewrite": true,
+    "note_sha256": "17d9e056380c8a46dd8c0ea0446c5363346132c077c7a102c4066e79cc60229a",
+    "platform": "grub-pc",
+    "platform_version": "2.12-9+deb13u4",
+    "ucf_version": "3.0052",
+    "profile_host_active": true,
+    "normal_quiet_splash_log_policy_present": true,
+    "selected_plymouth": "karyo-light-terracotta"
+  },
+  "partition_header": {
+    "status": "passed",
+    "firmware": "bios",
+    "partition_table": "MSDOS/MBR",
+    "logical_prefix_sha256": "4da8c550471b5b2a9ca7b86a094e3a200c26177cf0854b99e87c610d1219b9a2",
+    "read_only_volume": true,
+    "VM_was_shutdown": true,
+    "scope": "Native qemu-img read of first two logical sectors; no image mount, guest boot, target write or filesystem-content claim"
+  },
+  "normal_ACPI_shutdown": {
+    "exit_code": 0,
+    "OOM_killed": false
+  },
+  "limits": [
+    "No installed NIC was present; networking and stock VPN isolation require separate final Workstation observations.",
+    "Sampled virtual displays and firmware do not qualify physical graphics, Wi-Fi or Windows-host integration.",
+    "Long live splash-to-Home handoff remains open; ordinary installed login does not erase that live result.",
+    "Firmware introduction and GRUB kernel/initrd loading messages are distinct from kernel console fragments; unsampled display intervals remain unqualified."
+  ],
+  "idle_window": {
+    "samples": 7,
+    "window_seconds": 31.616196393966675,
+    "median_used_by_available_mib": 474.7,
+    "MemTotal_kib": 2981732,
+    "raw_name_only_foreground_absence": false,
+    "qualification": "The only matching process was the normal windowless karyo-files --dbus-service. Its native command line and the actual empty desktop frame were reviewed. Raw false flag is retained, not rewritten.",
+    "actual_empty_desktop_frame_sha256": "fc9899ef0e8a52b9bf7d8daccfdc0686738822428fe13c875b7eaa34b91ec71c",
+    "scope": "Whole 3GiB TCG guest after installed graphical login; includes normal background services, caches and current desktop family state. Not physical hardware, minimal-memory or startup-performance qualification."
+  }
+}

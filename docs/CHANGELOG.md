@@ -14,9 +14,18 @@ report and resolved-input manifests for the exact delivered versions and scope.
 - Capture recipe source separately from the unchanged binary/repository
   producer revisions. Preserve the original UI and profile source bindings in
   the source companion; a new image recipe does not rebuild every binary.
-- Build and inspect both editions through the same Builder. Exact final-image
-  boot, install and network-lifecycle qualification is still pending. Source
-  changes and a running image job are not an accepted artifact.
+- Build and inspect both editions through the same Builder. Verify the matched
+  source companion, independent archive readback and exported-key QA signatures;
+  record exact inputs in VALIDATION_IMAGE12_ARTIFACTS.json.
+- Observe both final BIOS/UEFI live Home and ordinary Terminal, opaque branded
+  installer, and, on each UEFI case, enforced live Secure Boot and automatic
+  virtio DHCP/DNS/HTTPS.
+  Standard also passed fresh offline BIOS and installer-entry UEFI installation,
+  password Home, ordinary reboot and retained file. Final Workstation offline
+  installs are running; its installed/network lifecycle remains pending.
+- Retain long black live splash handoffs, low-resolution menu-help clipping and
+  sampled/physical boundaries explicitly. Preserve the old report unchanged in
+  QA_REPORT_IMAGE10.md; the current QA_REPORT.md distinguishes actual snapshots.
 
 ## Image11 intermediate checkpoint: 0.1.0-dev.20261128.3
 

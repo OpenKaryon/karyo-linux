@@ -1,109 +1,101 @@
-# Image10 development QA checkpoint
+# Image12 development QA checkpoint
 
-This is local development acceptance, not a production release or channel.
-The current images are version 0.1.0-dev.20261128.2. The prior image8 report is
-retained unchanged in QA_REPORT_IMAGE8.md; its results are not reassigned to
-these images. Read the individual receipts for exact actors and limits.
+This is a local development checkpoint, not a production release or channel.
+Both final version4 artifacts and their source/signature set are complete.
+Standard installed observations and Workstation live observations have separate
+receipts. Workstation offline installations are running; its installed Home/Work
+and network lifecycle matrix is still open. Earlier results remain attached to
+their original images in QA_REPORT_IMAGE10.md and QA_REPORT_IMAGE8.md.
 
-## Current artifacts
+## Exact artifacts
 
 | Artifact | Bytes | SHA256 |
 | --- | ---: | --- |
-| karyo-linux-0.1.0-dev.20261128.2-amd64.iso | 2103255040 | 93196f000bb2b0096dbdda1be521a098d3ce8bf214920fc5d511946f5b916e8d |
-| karyo-linux-workstation-0.1.0-dev.20261128.2-amd64.iso | 2634518528 | 23ae5aa5b1a0213ad41471fa08eaa00ed5770a0518ba843afda034d9cd7f5b32 |
-| karyo-linux-0.1.0-dev.20261128.2-sources.tar.zst | 5362118940 | c6c87a1480fa4743154887838eeb60fb39cffc37a91c78c4e95acc84cda3fe65 |
+| karyo-linux-0.1.0-dev.20261128.4-amd64.iso | 2103259136 | 3f5f4baa62e16cef48b8f105c966e540e58ece7f570b8b840de790d0565e5053 |
+| karyo-linux-workstation-0.1.0-dev.20261128.4-amd64.iso | 2634520576 | 92956deaae43b760d52ff9f42a7ecbd14e190827d94bc99a63dc48f00967a4e3 |
+| karyo-linux-0.1.0-dev.20261128.4-sources.tar.zst | 5365131689 | 3872cb3952b6f03a66049e18da9e3f9226daaeede55789b2885791733423dc0e |
 
-The detached QA signature covers both ISO hashes and the source archive. Its
-public fingerprint is 46501CCF60FE4A99DD5080A68BB95B601EB19146. Verification
-also passed with the exported public key in a separate empty GPG home containing
-no private key. Establish the QA fingerprint separately; this temporary identity
-does not establish production publisher trust. No public publication is implied.
+VALIDATION_IMAGE12_ARTIFACTS.json binds these hashes to both complete shipped-
+binary source maps, the exact source/notices companion and 3775 independent
+decompressed file hashes. The detached QA signature covers both ISOs and the
+source archive. Its public fingerprint is
+46501CCF60FE4A99DD5080A68BB95B601EB19146; verification also passed using the
+exported public key in a separate empty GPG home without any secret key.
+This temporary identity does not establish production publisher trust.
 
-## Observed matrix
+The recipe source is 14784383955e172f9113811aa880ecd4e627a1e3 and Builder source
+is b3a125d6e10070f8e6ea98891c8110a149eb63e6. The unchanged binary-repository
+producer is 11b6d9d046cee6b53b0fe0369645de7ca81faa7d, with corrected profiles
+from 54edad9436a5355913a7bc7b4b955bd35ab24a38 and retained UI source
+94784cf54891ba3abe7dfa320fadfb7e6b68b892. A later documentation commit is not
+substituted for the actual source that produced these binaries.
 
-| Path | Current observation |
+## Current observed matrix
+
+| Path | Observed scope |
 | --- | --- |
-| Standard static inspection | 1174 installed plus 13 archive-only shipped binary controls, exact requested versions, signed offline archive, cleanup and complete sources passed |
-| Standard BIOS and ordinary UEFI | Fresh no-NIC offline Calamares10 installs, actual platform job, ISO-free password Home/Terminal,1175-package baseline, normal reboot, retained user file and ACPI shutdown passed |
-| Actual Standard partition tables | Read-only logical sectors of the shut-down QA disks independently confirmed BIOS MBR and UEFI GPT |
-| Standard installed Secure Boot | Fresh stock Microsoft OVMF variables, stock signed fallback, actual SecureBoot1/SetupMode0/integrity, ordinary Home/Terminal, retained file and normal shutdown passed without target repair |
-| Selected Standard owner palette | Ordinary Dark/Moss Settings choice, naturally scheduled native initramfs confirmation and selected shutdown/startup splash observed in bounded one-second samples |
-| Workstation static inspection | 1214 installed plus 11 archive-only controls, exact versions, signed archive, cleanup and689 Debian source identities with no unresolved mapping passed |
-| Workstation live BIOS and UEFI | Both current no-NIC boots reached Home, ordinary Terminal and Home/Work listing; opaque branded installer opened without live package repair |
-| Fresh Workstation installation | Both genuine offline installs completed; ISO-free password Home, Work switching/Terminal,1215-package baseline, distinct network/DNS contexts, normal reboot/reentry, retained files, actual rootless container payload, ordinary shutdown and independent MBR/GPT readback passed; complete network lifecycle remains open |
-| Installed updates | Separate earlier accepted Standard9 and Workstation8 disks updated to installer10 through signed APT without reinstall; scoped reboot/state/data preservation and shutdown passed |
-| Source companion | Both exact current maps, archive-only packages, retained signed metadata/notices and3771 independent decompressed file hashes passed |
+| Exact Standard contents | 1174 installed plus 13 archive-only binary controls, exact versions, signed complete offline archive, clean ordinary caches/indexes and 672 Debian source identities; no unresolved mappings |
+| Exact Workstation contents | 1214 installed plus 11 archive-only controls, exact versions, signed archive, cleanup and 689 Debian source identities; no unresolved mappings |
+| Final live BIOS/UEFI, both editions | Actual Home, first ordinary Terminal, opaque branded installer entry and reviewed themed GRUB/Plymouth frames; enforced live Secure Boot and automatic virtio DHCP/Home DNS/HTTPS on both UEFI guests |
+| Standard BIOS installation | Fresh offline MBR/ext4 target, ISO-free password Home/dock Terminal, 1175 exact installed identities, one ordinary reboot, unchanged user file and normal shutdown |
+| Standard UEFI installation | Fresh offline GPT/ESP/ext4 target; exact installer-produced firmware variables retained, actual registered Karyo shim entry selected; SecureBoot1/SetupMode0/integrity before and after ordinary reboot, retained file and normal shutdown |
+| Standard idle window | Seven empty-desktop samples over 31.6 seconds, median 474.7 MiB by MemAvailable in a 3 GiB TCG guest; conservative Files name-only flag retained with verified windowless DBus-service qualification |
+| Workstation installed target | Both offline installations running; completion, installed login/reboot, roles/apps and the full VPN/DNS lifecycle are not accepted by this report yet |
+| Signed profile update | Genuine earlier Standard BIOS/Workstation UEFI installations updated without reinstall to the corrected cohort, preserving accounts/configurations/files across ordinary reboot; distinct Work contexts observed, no connectivity qualification |
+| Presets and user defaults | Separate native signed preset/shared-dependency/data preservation, browser defaults and owner-palette receipts; these do not replace current-image runtime or physical device observations |
 
-The signed local artifact set is a QA checkpoint. Static source/signature success
-does not qualify an installation, a GUI session or a VPN lifecycle. Build-time
-gate fields remain the original build observations; later evidence is recorded
-in versioned receipts rather than backdated into build manifests.
+Read VALIDATION_STANDARD12_LIVE.json, VALIDATION_WORKSTATION12_LIVE.json,
+VALIDATION_STANDARD12_BIOS_INSTALL.json and VALIDATION_STANDARD12_UEFI_INSTALL.json
+for exact actors, inputs and boundaries. VALIDATION_PROFILE_UPDATE11.json keeps
+the real previous installation hashes and signed update manifests. No result
+from a previous image is silently reassigned to a new whole-image runtime path.
 
-See VALIDATION_STANDARD_IMAGE10.json, VALIDATION_WORKSTATION_IMAGE10.json,
-VALIDATION_IMAGE10_SOURCE_PUBLICATION.json, VALIDATION_STANDARD_UPDATE10.json,
-VALIDATION_WORKSTATION_UPDATE10.json and VALIDATION_BOOT_PALETTE.json.
+## Open final Workstation acceptance
 
-## Current installed Workstation network follow-up
+Finish both offline installations, boot their own disks without the installation
+ISO and observe ordinary Home/Work entry, exact installed packages, distinct
+network and resolver objects, user-file retention, reboot and shutdown. Preserve
+the installer-created UEFI entry and read actual Secure Boot state.
 
-The unchanged current UEFI image completed ordinary browser SSO/PKCE for stock
-external_provider, private Work DNS and digest-checked TCP/UDP, including cached rootless
-container HTTP by numeric address and private DNS name. Home simultaneously used
-stock NetworkManager WireGuard with its own DNS and full default route. All 24
-Home continuity observations passed across 309.834 seconds, enclosing ordinary
-Work disconnect and reconnect without reauthentication or daemon restart. The
-captured network/resolver objects stayed distinct; the physical host had no
-tunnel interface. Only disposable accounts/endpoints were used. See
-VALIDATION_WORKSTATION_NETWORK_IMAGE10.json for exact image/revision and limits.
+Exercise cold start without physical carrier followed by ordinary automatic
+attachment; then Home and Work applications, Bitwarden in both menus, stock
+WireGuard/OpenVPN and Work external_provider, browser SSO, private DNS, nonce-verified
+TCP/UDP, selected Work exit, disconnect/reconnect, public DNS restoration and
+rootless payload. One active VPN per desktop, independent simultaneous VPNs
+across desktops. No host DHCP/DNS repair is counted as automatic recovery.
 
-The subsequent Home WireGuard disconnect restored the ordinary route but lost
-public DNS. Its original failure is retained; no service restart or manual DNS
-repair is counted as acceptance. The generated NM base connection had started
-without DNS while the QA machine was offline. Synchronizing it after late
-physical attachment needs investigation. This prevents full lifecycle acceptance
-and does not invalidate the earlier bounded simultaneous-traffic observations.
-The own QA USB link also required explicit stock DHCP selection before baseline;
-this physical-input setup is distinct from a DE or package repair.
+The earlier image10 Home DNS teardown failure and its controlled QA-only
+correction are retained in QA_REPORT_IMAGE10.md and its network receipt. The
+fixed source/package cohort and signed update passed their own checks; final
+installed network acceptance remains open until actually observed here.
 
-The following controlled QA-only correction populated the generated Home NM
-base with the already captured physical DNS and used native device reapply.
-Public DNS/HTTPS recovered without restarting services. This supports the cause
-above but is not an automatic product fix. With that prerequisite explicit,
-ordinary Work exit selection passed external TCP/UDP nonce/source verification,
-private DNS, public HTTPS and rootless HTTP; Home retained its ordinary route,
-DNS and HTTPS. Native deselection preserved Work traffic. Only the owned route
-was removed and the routing peer's original forwarding value was restored.
+## Known boundaries
 
-## Remaining acceptance and known boundaries
+- The current VPN functional endpoints use IPv4. End-to-end IPv6 connectivity
+  and dual-stack physical-carrier behavior are not qualified by this matrix.
+- Both final live editions retain a long black splash-to-Home handoff in shared
+  TCG runs. BIOS help text clips at 640x480. Reviewed samples did not show the
+  prior font lookup warning or OS console fragments between GRUB and Home;
+  this does not qualify unsampled intervals or physical performance.
+- Earlier intermittent main-profile preparation and first pinned-window issues
+  remain explicit. Passing current ordinary launches does not prove their
+  universal repair. Per issue, stop after at most ten substantive solving
+  attempts, record the remainder privately and continue independent work.
+- Real Windows-to-VMware clipboard, files/DnD and resize remain unobserved while
+  the Windows UI runtime is unavailable. Linux QMP is not a substitute.
+- Physical BIOS/UEFI/hybrid graphics, Wi-Fi, camera/microphone, USB/NTFS, sound,
+  brightness, lid/suspend/resume, power and external displays remain hardware
+  gates. No physical or Windows-host acceptance is inferred from virtual boots.
+- Earlier manual free-space installation beside preserved Debian has a separate
+  copied-disk receipt. Automatic adjacent-OS detection, resizing, Windows dual
+  boot and encryption are not accepted by it or these empty-disk installations.
+- The independently maintained IDE artifact is deferred. No placeholder, private
+  overlay, personal account/enrollment or signing secret is included. Shared
+  applications are installed once, with per-desktop state and services.
 
-- Current Workstation BIOS and UEFI disks completed normal ACPI shutdown,
-  exit0/OOMfalse, with independent read-only MBR/GPT sector verification.
-  Finish automatic Home DNS restoration after WireGuard disconnect and virtual
-  carrier recovery. Selected-exit evidence and its QA-only Home prerequisite are
-  recorded above, alongside current-image SSO, simultaneous private VPN/DNS,
-  rootless network payload and ordinary Work reconnect. Earlier upgraded-image
-  observations remain separate and do not complete that matrix.
-- The earlier Workstation BIOS main-network preparation failure after restart
-  is unresolved. Current initial live entry does not demonstrate its repair.
-  Intermittent first pinned-window launch is also separate from observed
-  successful ordinary menu-search launches.
-- Current Secure Boot evidence covers installed Standard only. Live/Workstation
-  Secure Boot, physical firmware and modern hybrid graphics require separate
-  observations. Ordinary OVMF does not demonstrate enforcement.
-- The selected palette samples show the chosen logo/progress on real shutdown
-  and startup of the QA guest. They cannot exclude shorter console flashes or
-  qualify physical displays and another edition's selected appearance. The
-  earlier image8 observer failure remains historical, not relabelled as success.
-- The older accepted manual replacement beside preserved Debian used its own
-  copied QA disk and firmware. It does not establish current-image automatic
-  neighbor detection, Windows dual boot, resizing or encryption support.
-- Physical Wi-Fi, camera/microphone, USB/NTFS, sound, brightness, lid/suspend,
-  power and external displays remain hardware gates. The official Windows UI
-  runtime still fails during initialization, so actual host clipboard/DnD/resize
-  remains unobserved; headless QMP and Linux-only tests do not replace it.
-- The separately maintained IDE package remains explicitly deferred. No private
-  overlay, personal account, user enrollment or signing secret is included.
-  Shared applications are installed once with per-desktop state and services.
-
-Original upstream licenses, external source-view limits and lack of demonstrated
-bit-identical independent rebuilds remain explicit. Wine/Darling inputs are
-frozen; this checkpoint expands no engine or application compatibility claim.
+Measured ISO/rootfs sizes, category totals and top files/packages are retained
+in each size report. Regular-path totals, package Installed-Size and installed
+filesystem allocation are different measurements. Original licenses/notices
+and source-view limits remain explicit. Independent bit-identical rebuilds are
+not demonstrated. Wine/Darling inputs are frozen; no compatibility expansion
+is claimed by this checkpoint.

@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "scope": "Exact final12 Standard offline artifacts and stated live observations; installed and Workstation acceptance remain separate",
+  "artifact": {
+    "file": "karyo-linux-0.1.0-dev.20261128.4-amd64.iso",
+    "bytes": 2103259136,
+    "sha256": "3f5f4baa62e16cef48b8f105c966e540e58ece7f570b8b840de790d0565e5053"
+  },
+  "rootfs": {
+    "compressed_bytes": 1979871232,
+    "sha256": "477953297676324ae96733ea3acd23af9d3b4dddccc928ca89ce9cecd0976db1",
+    "regular_path_bytes": 5282725069,
+    "regular_paths": 45292
+  },
+  "offline_contents_and_sources": {
+    "installed_packages": 1174,
+    "debian_source_identities": 672,
+    "source_mapping_unresolved": [],
+    "included_archive_signature_verified": true,
+    "packaged_cold_DNS_module_bytes_verified": true,
+    "ordinary_APT_caches_and_indexes_empty": true
+  },
+  "firmware_cases": {
+    "bios": {
+      "unchanged_ISO": true,
+      "ordinary_live_Home_and_first_Start_Terminal_observed": true,
+      "live_username": "user",
+      "live_display_name": "Home",
+      "opaque_branded_installer_from_menu_observed": true,
+      "frame_sha256": {
+        "std12-bios-startmenu.png": "6e3f9556298305ac7174c8fd0ded61b7e4323610117e2f25389bef7fc5c7b79b",
+        "std12-bios-terminal-open.png": "e98e3071d720fd69a7098dae61d0a4fae2f30619ab4dca08f77caf4da4aa2916",
+        "std12-bios-installer-waited.png": "cbd704207f3f6c2ec3e4bf7c42e99a0224b22677a9cf3a466b8c2af0b224cb30"
+      },
+      "capture": {
+        "frames": 2409,
+        "index_sha256": "374cdbe113d14403555e7613d6ba5ba165874282b8af800a8930c63e19bdf975",
+        "maximum_interval_seconds": 0.11340000000001282,
+        "groups_reviewed": 23,
+        "stopped_before_any_installer_credentials": true
+      },
+      "observed_boot": {
+        "themed_menu_first_sample_seconds": 1.3693,
+        "logo_and_progress_splash_observed": true,
+        "splash_first_sample_seconds": 26.5333,
+        "post_splash_black_first_sample_seconds": 136.714,
+        "post_splash_black_last_sample_seconds": 203.9128,
+        "Home_first_sample_seconds": 204.0132,
+        "earlier_font_lookup_error_not_seen_in_reviewed_samples": true,
+        "OS_console_text_between_GRUB_and_Home_not_seen_in_reviewed_samples": true,
+        "handoff_polish": "open: long black interval after splash in this shared TCG run"
+      },
+      "network": "no NIC (-nic none)"
+    },
+    "uefi": {
+      "unchanged_ISO": true,
+      "ordinary_live_Home_and_first_Start_Terminal_observed": true,
+      "live_username": "user",
+      "live_display_name": "Home",
+      "opaque_branded_installer_from_menu_observed": true,
+      "frame_sha256": {
+        "std12-uefi-startmenu.png": "9a83a1e6bf479a7ab27466105d21dc6a1a43d52fc6eb21c7a3d60ad61750e2d2",
+        "std12-uefi-terminal-open.png": "4748d4ba3038440c4c25c6aaeac13cb485421a445101d6759e7becd02f841b52",
+        "std12-uefi-installer-ready.png": "07063e5f5a8fb4eefc74455ad622de821abc6ae129846c361a4889699d33299d"
+      },
+      "capture": {
+        "frames": 2984,
+        "index_sha256": "2bb1ad961ed41d3fe77425f0a715ab6a509fcab7cc23cb7ff884c520f55fbc2e",
+        "maximum_interval_seconds": 0.11250000000001137,
+        "groups_reviewed": 23,
+        "stopped_before_any_installer_credentials": true
+      },
+      "observed_boot": {
+        "themed_menu_first_sample_seconds": 6.996,
+        "logo_and_progress_splash_observed": true,
+        "splash_first_sample_seconds": 31.4749,
+        "post_splash_black_first_sample_seconds": 145.91,
+        "post_splash_black_last_sample_seconds": 219.1968,
+        "Home_first_sample_seconds": 219.2973,
+        "earlier_font_lookup_error_not_seen_in_reviewed_samples": true,
+        "OS_console_text_between_GRUB_and_Home_not_seen_in_reviewed_samples": true,
+        "handoff_polish": "open: long black interval after splash in this shared TCG run"
+      },
+      "network": "own user-mode NAT",
+      "actual_live_SecureBoot": 1,
+      "actual_live_SetupMode": 0,
+      "kernel_lockdown": "none [integrity] confidentiality",
+      "stock_signed_boot_payloads": {
+        "EFI/boot/bootx64.efi": "e103c5d02657879f141b086ed703584d28bb9e2721b423333be085ee1b4d397b",
+        "EFI/boot/grubx64.efi": "2e779e683969feb7bc2c37ac1f6b0dd3472bad0106798f291383b59ffd5a6f63",
+        "live/vmlinuz-6.12.118+deb13-amd64": "f080f76ab2012d27d408635dab803f4cda43f706639c8f98515702762df60b2d"
+      },
+      "automatic_virtual_physical_DHCP": {
+        "device": "enp0s3",
+        "method": "auto",
+        "address": "10.0.2.15",
+        "gateway": "10.0.2.2",
+        "manual_connection_changes": false
+      },
+      "ordinary_Home_DNS_and_HTTPS_without_manual_repair": true
+    }
+  },
+  "limits": [
+    "Two-vCPU 3GiB QEMU TCG guests ran beside the independent native image builder; timing is not physical hardware performance.",
+    "Both sampled runs contain a long black splash-to-Home handoff; seamless appearance is not accepted.",
+    "BIOS menu help text clips at the observed640x480 firmware resolution.",
+    "SeaBIOS/TianoCore firmware text before GRUB and the QEMU no-active-display banner are preserved separately from OS console output.",
+    "Sampled frames cannot prove behavior between samples or qualify physical displays, GPU, Wi-Fi or Windows-host integration.",
+    "Offline installation completion, installed Secure Boot/reboot/data, idle samples, final Workstation networks and the source12/signature bundle are still pending."
+  ]
+}

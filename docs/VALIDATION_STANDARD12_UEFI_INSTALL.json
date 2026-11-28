@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "version": "0.1.0-dev.20261128.4",
+  "scope": "Actual final Standard offline Calamares install, ISO-free password login, ordinary reboot and retained user file on an own disposable QA disk; not full networking, Workstation or physical hardware acceptance",
+  "source_iso_sha256": "3f5f4baa62e16cef48b8f105c966e540e58ece7f570b8b840de790d0565e5053",
+  "recipe_source": "14784383955e172f9113811aa880ecd4e627a1e3",
+  "binary_repository_producer": "11b6d9d046cee6b53b0fe0369645de7ca81faa7d",
+  "profiles_source": "54edad9436a5355913a7bc7b4b955bd35ab24a38",
+  "installation": {
+    "installer_version": "0.1.0-10",
+    "native_unmounted": true,
+    "bootloader_success": true,
+    "network": "Virtio NIC disconnected before installer launch, verified down again at completion; no carrier reenable sent"
+  },
+  "installed_boot": {
+    "source_ISO_present": false,
+    "NIC_present": false,
+    "target_package_repair": false,
+    "SecureBoot": 1,
+    "SetupMode": 0,
+    "kernel_lockdown": "none [integrity] confidentiality",
+    "stock_signed_shim_sha256": "e103c5d02657879f141b086ed703584d28bb9e2721b423333be085ee1b4d397b",
+    "stock_signed_GRUB_sha256": "970bccf30d50a10b6f8559474a8de0f61218431c0f969a22231f8c8542573565",
+    "actual_fallback_matches_stock_signed_payloads": true,
+    "custom_keys_enrolled": false,
+    "firmware_vars_origin": "preserved-installer-output",
+    "installer_vars_preserved": true,
+    "actual_BootCurrent": "0008",
+    "installer_created_entry_selected": true,
+    "actual_shim_first_stage_selected": true,
+    "SMM_and_secure_pflash": true,
+    "firmware_input": {
+      "code_sha256": "1a46295574430cfb7f825ee3e4dc64b052acbef08e310377ed7c64cb757a9dc1",
+      "initial_vars_sha256": "54d30ae14752f907d062fe0fedae232f40e938379ea9c24c4db48685afd6d275",
+      "stock_initial_vars_sha256": "0d12f9839018a68f4b13c9819cbf607b8b62d566f9c9dd7966550d93335f06b2",
+      "vars_origin": "preserved-installer-output"
+    }
+  },
+  "installed_baseline": {
+    "kernel": "6.12.118+deb13-amd64",
+    "installed_package_architecture_identities": 1175,
+    "requested_packages_and_exact_versions_present": true,
+    "ordinary_account_and_sudo": true,
+    "ordinary_account_count": 1,
+    "no_live_user_or_live_overrides": true,
+    "root_password_locked": true,
+    "release_id_karyo_like_debian": true,
+    "installed_resolver_stub": true,
+    "keyboard_us_ru_alt_shift": true,
+    "profile_host_active": true,
+    "python3_alias": "Python 3.13.5",
+    "cold_dns_fixed_module_sha256": {
+      "cold_network.py": "53e863001ec8f3eb3042fe38ae43622945722eb2d8f4c1327f2283c5b41e8785",
+      "network_watch.py": "0af1209e07cf2821b018e743b07ede04034e2a83f314145932ff15b92820dd0c",
+      "network_uplink.py": "7c4a45897bea3aa1a251679e3e94d8cefa155e921a6eeac61b9617fe0b54e190"
+    },
+    "bootloader_maintenance": {
+      "platform": "grub-efi-amd64",
+      "version": "2.12-9+deb13u4",
+      "opposite_platform_absent": true,
+      "exact_source_root_plus_selected_platform": true,
+      "firmware": "efi",
+      "persistent_removable_fallback_policy": true,
+      "vendor_and_fallback_match_stock_signed_payloads": true
+    },
+    "installed_root_disk": [
+      "  1B-blocks       Used       Avail",
+      "24654458880 5366300672 18009841664"
+    ]
+  },
+  "ordinary_UI": {
+    "first_password_Home_and_dock_Terminal": true,
+    "post_reboot_password_Home_and_dock_Terminal": true,
+    "password_recorders_stopped_before_input": true,
+    "screenshot_sha256": {
+      "installer_finish": "17b7263ec1edff913a0ded65056cc09870bbf91acd911413cd4d8497f75c577d",
+      "first_Home": "fc9899ef0e8a52b9bf7d8daccfdc0686738822428fe13c875b7eaa34b91ec71c",
+      "first_Terminal": "00c4d19475dd90167cb069e5c3fcc0eab235eecb5cbfe78d5001a3a716de606d",
+      "post_reboot_Home": "2db9823a456dd2281324aafab5d17e204fe7177a12697332c15ec2dd4fc05033",
+      "post_reboot_Terminal": "0f715698e31a4920c24cf12fc34cd743b0d6c6f54543e5811ea72f4759574e58"
+    }
+  },
+  "ordinary_reboot": {
+    "firmware": "uefi",
+    "boot_id_changed": true,
+    "ordinary_note_read_again_unchanged_without_rewrite": true,
+    "note_sha256": "17d9e056380c8a46dd8c0ea0446c5363346132c077c7a102c4066e79cc60229a",
+    "platform": "grub-efi-amd64",
+    "platform_version": "2.12-9+deb13u4",
+    "ucf_version": "3.0052",
+    "profile_host_active": true,
+    "normal_quiet_splash_log_policy_present": true,
+    "selected_plymouth": "karyo-light-terracotta",
+    "post_reboot_secure_boot": {
+      "SecureBoot": 1,
+      "SetupMode": 0,
+      "kernel_lockdown": "none [integrity] confidentiality"
+    }
+  },
+  "partition_header": {
+    "status": "passed",
+    "firmware": "uefi",
+    "partition_table": "GPT",
+    "logical_prefix_sha256": "3d30497dc89ee9404d0f014333b763c55b04f3fab5612794c2255aa60c23ae8f",
+    "read_only_volume": true,
+    "VM_was_shutdown": true,
+    "scope": "Native qemu-img read of first two logical sectors; no image mount, guest boot, target write or filesystem-content claim"
+  },
+  "normal_ACPI_shutdown": {
+    "exit_code": 0,
+    "OOM_killed": false
+  },
+  "limits": [
+    "No installed NIC was present; networking and stock VPN isolation require separate final Workstation observations.",
+    "Sampled virtual displays and firmware do not qualify physical graphics, Wi-Fi or Windows-host integration.",
+    "Long live splash-to-Home handoff remains open; ordinary installed login does not erase that live result.",
+    "Firmware introduction and GRUB kernel/initrd loading messages are distinct from kernel console fragments; unsampled display intervals remain unqualified."
+  ]
+}

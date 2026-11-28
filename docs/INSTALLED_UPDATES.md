@@ -111,3 +111,13 @@ lockdown. Stock signed shim/GRUB hashes matched the fallback, ordinary password
 Home/Terminal login and the existing user file survived, and ACPI shutdown
 finished with exit zero. This is installed Standard acceptance only; live,
 Workstation and physical firmware still require their own observations.
+
+
+## Online channel preparation
+
+[APT_CHANNEL.md](APT_CHANNEL.md) records the small Pages archive, independent
+large-application source and local signing/vault custody boundary. Builder can
+prepare a verified static site with old-index/package retention. Its native
+local HTTP APT acceptance is separate from a deployed channel, permanent
+publisher identity or a trusted keyring already present in an ISO. No online
+Karyo source is silently added by this documentation update.

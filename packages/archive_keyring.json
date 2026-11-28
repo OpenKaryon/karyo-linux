@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "source": {
+    "path": ".."
+  },
+  "package": {
+    "name": "karyo-archive-keyring",
+    "version": "2026.11.29-1",
+    "architecture": "amd64",
+    "maintainer": "Karyo Developers <developers@karyo.invalid>",
+    "description": "Public archive signing identity and opt-in source configuration for Karyo Linux",
+    "section": "misc",
+    "depends": []
+  },
+  "build": {
+    "directory": ".",
+    "component": "archive-keyring"
+  }
+}

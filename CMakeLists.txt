@@ -152,3 +152,12 @@ install(PROGRAMS installer/karyo-grub-platform DESTINATION libexec/karyo-linux
 if(BUILD_TESTING)
   add_test(NAME distro-grub-platform COMMAND ${Python3_EXECUTABLE} -B -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/tests -p test_grub_platform.py)
 endif()
+
+# Public trust material only; enabling the development source is an explicit
+# operator action. Installing this package changes no sources or services.
+install(FILES archive/karyo-archive-keyring.gpg archive/karyo-archive-keyring.asc
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/keyrings COMPONENT archive-keyring)
+install(FILES archive/karyo.sources
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-archive-keyring/examples COMPONENT archive-keyring)
+install(FILES LICENSE docs/ARCHIVE_SIGNING_IDENTITY.md docs/APT_KEY_OPERATIONS.md
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-archive-keyring COMPONENT archive-keyring)

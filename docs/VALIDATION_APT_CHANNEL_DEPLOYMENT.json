@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "status": "published development APT channel; native HTTPS acceptance passed",
+  "date": "2026-11-29",
+  "base_url": "https://openkaryon.github.io/karyo-packages/apt/",
+  "hosting_repository": "https://github.com/OpenKaryon/karyo-packages",
+  "release": "https://github.com/OpenKaryon/karyo-packages/releases/tag/apt-20261129.1",
+  "deployment_run": "https://github.com/OpenKaryon/karyo-packages/actions/runs/46293050862",
+  "deployment_source_revision": "e96dddfd20c9d4eeca8bc2d6f8af4034670cf85d",
+  "expiry_monitor_run": "https://github.com/OpenKaryon/karyo-packages/actions/runs/46293371859",
+  "binary_packages": 86,
+  "site_bytes": 594285921,
+  "site_tar_bytes": 594513920,
+  "site_tar_sha256": "ca3684280c5af865d3d44da00cb5de4653dca3dc881ad1c7060761d54f5da4f7",
+  "publication_sha256": "7dafc35b8788287114ba0085f3c4a43097b2b023fe1b9191a3e4afd6ec41c9d7",
+  "primary_fingerprint": "D6F59D6D0E6D4AF757A71C2A1C0478E11F9EFA98",
+  "signing_fingerprint": "23F172BF23E47170BA549FD9F23745B3D99AF005",
+  "uid": "Karyo Linux Archive Signing",
+  "email": null,
+  "release_valid_until": "2026-12-29T17:10:28+00:00",
+  "release_validity_days": 30,
+  "refresh_by_day": 21,
+  "scheduled_expiry_monitor": "daily; reports at seven days remaining; never signs",
+  "source_assets": [
+    {
+      "file": "karyo-linux-apt-sources-20261129.1.tar.gz",
+      "bytes": 284837752,
+      "sha256": "76a13559b1d61c0be7892f83a8e9b89921ef4b9462e97a65b1a2ffff5af67876"
+    },
+    {
+      "file": "karyo-linux-archive-keyring-source-86fe93db8c915b3d6b2127f4a6e1f4a3039fcf55.tar.gz",
+      "bytes": 240757,
+      "sha256": "7413cd7a969b24c0ceb007f7406e393f499a5f60d4236af813eda1e43bd04567"
+    }
+  ],
+  "source_companion_readback_files": 1606,
+  "binary_source_bindings": 86,
+  "source_scope": "Owned snapshots, downstream source closures, required Debian grub2/ucf, original upstream views/notices/limits; not a reproduction claim for vendor binaries",
+  "source_availability_anonymous_https": "passed",
+  "online_nonbinary_files_sha256_verified": 22,
+  "hidden_marker_preserved": true,
+  "server_asset_sizes_and_sha256_match": true,
+  "native_https": [
+    {
+      "base": "debian",
+      "version": "13",
+      "status": "passed",
+      "keyring_install_reinstall_purge": "passed",
+      "native_by_hash_and_candidates": "passed",
+      "signature_bypass": false,
+      "private_keys_present": false,
+      "minimal_image_documentation_exclusion": false
+    },
+    {
+      "base": "ubuntu",
+      "version": "26.04",
+      "status": "passed",
+      "keyring_install_reinstall_purge": "passed",
+      "native_by_hash_and_candidates": "passed",
+      "signature_bypass": false,
+      "private_keys_present": false,
+      "minimal_image_documentation_exclusion": true
+    }
+  ],
+  "custody": {
+    "actual_vault_retrieval_restore_sign_verify": "passed",
+    "daily_context_usable_secret_primary": false,
+    "daily_context_usable_signing_subkey": true,
+    "separate_physical_disk_encrypted_readback": "passed",
+    "external_copy_medium_disconnected": false,
+    "private_key_in_github_or_ci": false
+  },
+  "temporary_pages_artifacts_deleted": [
+    15322258050,
+    15322703409
+  ],
+  "scope_limits": [
+    "Development archive, not operating-system hardware or stability acceptance",
+    "Ubuntu check qualifies APT transport and the data-only keyring, not Debian distribution packages on Ubuntu",
+    "No personal VM or laptop was modified; existing QA ISO/source cohorts remain unchanged",
+    "Separate external recovery medium remains connected and is not recorded as offline"
+  ]
+}

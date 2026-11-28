@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "source_revision": "dcd1b2b5fee70ad88db3be542521f2a4e5ebd3f9",
+  "artifact": {
+    "file": "karyo-linux-boot-artwork_0.1.0-4_amd64.deb",
+    "sha256": "9e186c02923f332d47d58acb25e3639b28dd71fd37553f27d95cc23b7bc190b6",
+    "bytes": 179352
+  },
+  "packaged_resources_sha256": {
+    "cell_background.png": "bcb50f7cf3fa5c6d866d62d21a7ae07eea722302b656535fed0a97801d55f29f",
+    "selection_c.png": "d5b3c2fb04392824ef410e9989a0ee4e71f389acc3a656f8ed8969bcba8d3600",
+    "selection_n.png": "d5b3c2fb04392824ef410e9989a0ee4e71f389acc3a656f8ed8969bcba8d3600",
+    "selection_s.png": "d5b3c2fb04392824ef410e9989a0ee4e71f389acc3a656f8ed8969bcba8d3600",
+    "selection_e.png": "d5b3c2fb04392824ef410e9989a0ee4e71f389acc3a656f8ed8969bcba8d3600",
+    "selection_w.png": "d5b3c2fb04392824ef410e9989a0ee4e71f389acc3a656f8ed8969bcba8d3600",
+    "selection_nw.png": "d5b3c2fb04392824ef410e9989a0ee4e71f389acc3a656f8ed8969bcba8d3600",
+    "selection_ne.png": "d5b3c2fb04392824ef410e9989a0ee4e71f389acc3a656f8ed8969bcba8d3600",
+    "selection_sw.png": "d5b3c2fb04392824ef410e9989a0ee4e71f389acc3a656f8ed8969bcba8d3600",
+    "selection_se.png": "d5b3c2fb04392824ef410e9989a0ee4e71f389acc3a656f8ed8969bcba8d3600",
+    "theme.txt": "875812ca284db7c73e70f0a2ae7fb58ec7f8740c499199301715bf401ddba379"
+  },
+  "preview_resource_comparison": {
+    "png_bytes_identical": true,
+    "theme": "Identical after CRLF-to-LF normalization only"
+  },
+  "package_validation": {
+    "ctest": "passed",
+    "ctest_scope": "selected",
+    "ctest_regex": "^(distro-boot-palettes|distro-boot-palette-policy)$",
+    "dpkg_deb": "passed"
+  },
+  "native_render_cases": [
+    {
+      "firmware": "uefi",
+      "resolution": "1024x768",
+      "language": "en",
+      "fixture_sha256": "93a904b1c4ad6e428060dfbb7daa6b7b3c8aba8c448b9e9fb4ad2a27f988bf6d",
+      "frame_sha256": "5436b842bde43228d29df1f96cf326ea17df55eb83d97d5c31c702da0e959ad6",
+      "frame_dimensions": [
+        1024,
+        768
+      ],
+      "visually_reviewed": true,
+      "renderer_exit_code": 0,
+      "translated_key_help_fits": true,
+      "scope": "Native initial GRUB menu only; no OS or Secure Boot claim"
+    },
+    {
+      "firmware": "bios",
+      "resolution": "640x480",
+      "language": "ru",
+      "fixture_sha256": "f71683a59bdff6b2654e7aa1bc4994cbd8e88668ddf963df785da3e3298dd4f3",
+      "frame_sha256": "b8e7dc33df8294c46aec667ce145df54ee17344d05b4bd4914c3fb051362e650",
+      "frame_dimensions": [
+        640,
+        480
+      ],
+      "visually_reviewed": true,
+      "renderer_exit_code": 0,
+      "translated_key_help_fits": true,
+      "scope": "Native initial GRUB menu only; no OS or Secure Boot claim"
+    },
+    {
+      "firmware": "uefi",
+      "resolution": "640x480",
+      "language": "ru",
+      "fixture_sha256": "f71683a59bdff6b2654e7aa1bc4994cbd8e88668ddf963df785da3e3298dd4f3",
+      "frame_sha256": "b8e7dc33df8294c46aec667ce145df54ee17344d05b4bd4914c3fb051362e650",
+      "frame_dimensions": [
+        640,
+        480
+      ],
+      "visually_reviewed": true,
+      "renderer_exit_code": 0,
+      "translated_key_help_fits": true,
+      "scope": "Native initial GRUB menu only; no OS or Secure Boot claim"
+    }
+  ],
+  "open_gates": [
+    "New distribution image inclusion and actual OS boot of this artwork version",
+    "Physical firmware rendering"
+  ],
+  "immutable_previous_release_changed": false
+}

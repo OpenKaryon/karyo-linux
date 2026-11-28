@@ -31,4 +31,5 @@
   <circle cx="1552" cy="158" r="12"/><circle cx="1086" cy="554" r="9"/><circle cx="1867" cy="771" r="14"/>
  </g>
  <rect width="1920" height="1080" fill="url(#shade)"/>
+ <rect width="1920" height="1080" fill="#111913" opacity=".60"/>
 </svg>

@@ -57,3 +57,26 @@ uses the same original SVG shapes and native script template, changing only thei
 colors. Each theme has its own native descriptor, four PNGs and script. Packaging
 alone does not select a variant, regenerate initramfs or follow settings. Actual
 palette synchronization and installed boot handoff remain separate acceptance gates.
+
+
+## Compact GRUB presentation
+
+Artwork 0.1.0-4 restores a compact menu near the top of the screen, a centered
+native title and a flat selected-row fill. The original cell illustration is
+darkened for legible text and cropped to preserve its proportions. A short
+timeout bar and the ordinary Unifont menu remain; no new bootloader or firmware
+configuration is introduced.
+
+GRUB's native @KEYMAP_SHORT@ translation template supplies the help label.
+The previous middle-length sentence clipped at 640x480. The native short form
+still describes boot, edit/options and the command line, including translated
+text. Low-resolution native renderer observations and exact packaged assets
+must be reported separately from booting an operating system or a new ISO.
+Earlier image12 captures retain their original appearance and clipping evidence.
+
+`VALIDATION_GRUB_COMPACT.json` records the 0.1.0-4 package and native compact
+menu observations. Russian help fits at 640x480 under both BIOS and UEFI;
+English UEFI rendering also passed at 1024x768. The package's rendered PNGs
+are byte-identical to the fixture resources and its theme differs only by
+line-ending normalization. Each renderer exited zero. These are GRUB menu
+checks; they do not replace a new distribution image or physical boot gate.

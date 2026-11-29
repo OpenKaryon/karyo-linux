@@ -161,3 +161,10 @@ install(FILES archive/karyo.sources
     DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-archive-keyring/examples COMPONENT archive-keyring)
 install(FILES LICENSE docs/ARCHIVE_SIGNING_IDENTITY.md docs/APT_KEY_OPERATIONS.md
     DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-archive-keyring COMPONENT archive-keyring)
+
+# Image composition opts into the public archive through a separate conffile
+# package. Installing the public keyring alone remains an opt-in operation.
+install(FILES archive/karyo.sources DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/apt/sources.list.d
+    COMPONENT archive-source)
+install(FILES LICENSE docs/APT_CHANNEL.md docs/ARCHIVE_SIGNING_IDENTITY.md
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-archive COMPONENT archive-source)

@@ -187,3 +187,19 @@ Release metadata expires on 2026-12-29 at 17:10:28 UTC. Refresh locally by day 2
 workflow reports when seven days remain. Private signing material stays local.
 Both temporary Pages Actions artifacts were removed after completed deployments;
 the live site and immutable release inputs remain available.
+
+
+## Default archive in subsequent images
+
+Both full image recipes select the public keyring and `karyo-linux-archive`.
+The latter is a separate data package that installs the Deb822 source under
+`/etc/apt/sources.list.d`, with the reviewed Signed-By keyring and by-hash reads.
+It depends on the keyring and uses normal dpkg conffile preservation. It has no
+maintainer scripts and restarts no service. The keyring package alone continues
+to install only public material and its optional example.
+
+The recipe version advances to `0.1.0-dev.20261129.4` because composition changes.
+This selection does not relabel the immutable version3 images or assert that a
+new ISO has already been built. The image's captured installation archive stays
+independent from the expiring online channel; ordinary subsequent APT updates
+use the public archive with native signature and freshness checks.

@@ -203,3 +203,10 @@ This selection does not relabel the immutable version3 images or assert that a
 new ISO has already been built. The image's captured installation archive stays
 independent from the expiring online channel; ordinary subsequent APT updates
 use the public archive with native signature and freshness checks.
+
+The [image archive acceptance receipt](VALIDATION_IMAGE_ARCHIVE.json) records
+native Debian 13 and Ubuntu consumer checks for the exact new data package.
+HTTPS index authentication and by-hash reads passed. Reinstall and ordinary
+remove preserved an administrator-edited conffile; purge removed it without
+deleting the separately owned public key. Neither package has service-restarting
+maintainer scripts. The existing public 86-package publication is unchanged.

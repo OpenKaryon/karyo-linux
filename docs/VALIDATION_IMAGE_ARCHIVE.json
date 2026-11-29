@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "date": "2026-11-29",
+  "status": "native package and recipe acceptance passed",
+  "producer_revision": "761c2eec1020f4819b29eb195dcf67c7620a2d9d",
+  "source_package": "karyo-linux-archive_0.1.0-1_amd64.deb",
+  "source_package_sha256": "fe8904d959a75cc77884f8d1004ac580575e6af4a36b22aa9a84107c87f32ca6",
+  "required_keyring": "karyo-archive-keyring=2026.11.29-1",
+  "base_url": "https://openkaryon.github.io/karyo-packages/apt/",
+  "native_checks": {
+    "debian": {
+      "status": "passed",
+      "scope": "Data package install, real HTTPS APT by-hash, native conffile edit/reinstall/remove/purge and both full image selections; not a new ISO boot claim",
+      "source_package_sha256": "fe8904d959a75cc77884f8d1004ac580575e6af4a36b22aa9a84107c87f32ca6",
+      "conffile_preserved_on_reinstall_and_remove": true,
+      "key_ownership_preserved": true,
+      "no_maintainer_scripts": true,
+      "image_recipes": {
+        "standard": {
+          "recipe_version": "0.1.0-dev.20261129.4",
+          "public_source_and_keyring_selected": true
+        },
+        "workstation": {
+          "recipe_version": "0.1.0-dev.20261129.4",
+          "public_source_and_keyring_selected": true
+        }
+      }
+    },
+    "ubuntu": {
+      "status": "passed",
+      "scope": "Data package install, real HTTPS APT by-hash, native conffile edit/reinstall/remove/purge and both full image selections; not a new ISO boot claim",
+      "source_package_sha256": "fe8904d959a75cc77884f8d1004ac580575e6af4a36b22aa9a84107c87f32ca6",
+      "conffile_preserved_on_reinstall_and_remove": true,
+      "key_ownership_preserved": true,
+      "no_maintainer_scripts": true,
+      "image_recipes": {
+        "standard": {
+          "recipe_version": "0.1.0-dev.20261129.4",
+          "public_source_and_keyring_selected": true
+        },
+        "workstation": {
+          "recipe_version": "0.1.0-dev.20261129.4",
+          "public_source_and_keyring_selected": true
+        }
+      }
+    }
+  },
+  "iso_rebuilt": false,
+  "publication_scope": "Source package is selected for subsequent captured images; the current public 86-package publication is unchanged",
+  "limits": [
+    "The immutable version3 ISO files are unchanged.",
+    "This is not boot acceptance for a version4 ISO.",
+    "Ubuntu is a consumer fixture, not qualification of Debian packages for an Ubuntu system upgrade."
+  ]
+}

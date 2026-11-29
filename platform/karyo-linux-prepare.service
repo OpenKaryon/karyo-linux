@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 [Unit]
 Description=Prepare the Karyo Linux main desktop context
-ConditionKernelCommandLine=|boot=live
-ConditionPathExists=|/etc/karyo-linux/owner.json
+ConditionKernelCommandLine=!boot=live
+ConditionPathExists=/etc/karyo-linux/owner.json
 Wants=NetworkManager.service systemd-resolved.service
 After=live-config.service NetworkManager.service systemd-resolved.service
 Before=lightdm.service

@@ -1,0 +1,241 @@
+{
+  "scope": "Native systemd condition evaluator and actual packaged owner/live scripts in temporary chroots; DE mutation helpers are fixed record-only stubs, not a PID1 or OS boot test",
+  "native_systemd": "systemd 257 (257.13-1~deb13u1)",
+  "package": {
+    "file": "karyo-linux-session-policy_0.1.0-3_amd64.deb",
+    "sha256": "e059c55acb7daf87712f3adc6fded4ebeb259ccd2a97a622455472fbac607c0d",
+    "bytes": 15592
+  },
+  "source_revision": "cc47646a6fbf6a6bd946c74329e310e1ec41f59d",
+  "cases": [
+    {
+      "case": "previous-live-workstation",
+      "steps": [
+        {
+          "unit": "live",
+          "condition": "passed",
+          "exit_code": 0
+        },
+        {
+          "unit": "installed",
+          "condition": "passed",
+          "exit_code": 0
+        }
+      ],
+      "recorded_delegations": [
+        "runtime enable",
+        "main enable user",
+        "workstation initialize",
+        "runtime enable",
+        "main enable user",
+        "workstation initialize"
+      ],
+      "expected_workflow_observed": true
+    },
+    {
+      "case": "full-live",
+      "steps": [
+        {
+          "unit": "live",
+          "condition": "passed",
+          "exit_code": 0
+        },
+        {
+          "unit": "installed",
+          "condition": "skipped"
+        }
+      ],
+      "recorded_delegations": [
+        "runtime enable",
+        "main enable user"
+      ],
+      "expected_workflow_observed": true
+    },
+    {
+      "case": "full-live-workstation",
+      "steps": [
+        {
+          "unit": "live",
+          "condition": "passed",
+          "exit_code": 0
+        },
+        {
+          "unit": "installed",
+          "condition": "skipped"
+        }
+      ],
+      "recorded_delegations": [
+        "runtime enable",
+        "main enable user",
+        "workstation initialize"
+      ],
+      "expected_workflow_observed": true
+    },
+    {
+      "case": "custom-live-owner",
+      "steps": [
+        {
+          "unit": "live",
+          "condition": "passed",
+          "exit_code": 0
+        },
+        {
+          "unit": "installed",
+          "condition": "skipped"
+        }
+      ],
+      "recorded_delegations": [
+        "runtime enable",
+        "main enable customuser"
+      ],
+      "expected_workflow_observed": true
+    },
+    {
+      "case": "de-only-preview",
+      "steps": [
+        {
+          "unit": "live",
+          "condition": "passed",
+          "exit_code": 0
+        }
+      ],
+      "recorded_delegations": [
+        "runtime enable",
+        "main enable user"
+      ],
+      "expected_workflow_observed": true
+    },
+    {
+      "case": "installed-workstation",
+      "steps": [
+        {
+          "unit": "live",
+          "condition": "skipped"
+        },
+        {
+          "unit": "installed",
+          "condition": "passed",
+          "exit_code": 0
+        }
+      ],
+      "recorded_delegations": [
+        "runtime enable",
+        "main enable installedowner",
+        "workstation initialize"
+      ],
+      "expected_workflow_observed": true
+    },
+    {
+      "case": "unconfigured-installed",
+      "steps": [
+        {
+          "unit": "live",
+          "condition": "skipped"
+        },
+        {
+          "unit": "installed",
+          "condition": "skipped"
+        }
+      ],
+      "recorded_delegations": [],
+      "expected_workflow_observed": true
+    },
+    {
+      "case": "live-runtime-failure",
+      "steps": [
+        {
+          "unit": "live",
+          "condition": "passed",
+          "exit_code": 1
+        }
+      ],
+      "recorded_delegations": [
+        "runtime enable"
+      ],
+      "expected_workflow_observed": true
+    }
+  ],
+  "network": "none",
+  "status": "passed",
+  "fixture_driver_sha256": "7ac7db326d160656ee48280b69e42233289bb9e3f582980cb66f29239e672c65",
+  "input_manifest_sha256": "c68e788c0b8f03d21b65402c0f156b3d5c55489f2e83db5773cfd7d259ef2507",
+  "excluded": [
+    "PID1 service execution",
+    "native OS boot",
+    "post-Plymouth display timing",
+    "new ISO acceptance"
+  ],
+  "native_image13": {
+    "image": "karyo-linux-0.1.0-dev.20261129.1-amd64.iso",
+    "image_sha256": "1c589db9538f6762665678557e43c77b01ecda6e5b4e7d34ba4cfa0bad0b1e39",
+    "base": "Debian 13",
+    "edition": "Standard",
+    "network": "No NIC throughout the new UEFI live, installation and installed boot",
+    "updated_package_versions": {
+      "karyo-session": "0.1.0-2",
+      "karyo-session-entry": "0.1.0-2",
+      "karyo-profile-runtime": "0.1.3-7",
+      "karyo-profile-session": "0.1.3-6",
+      "karyo-profile-lightdm": "0.1.3-6",
+      "karyo-profile-networkd": "0.1.3-6",
+      "karyo-linux-boot-artwork": "0.1.0-4",
+      "karyo-linux-session-policy": "0.1.0-3"
+    },
+    "live_observations": [
+      {
+        "firmware": "BIOS",
+        "single_live_preparation": true,
+        "installed_preparation_skipped": true,
+        "home_and_terminal": true,
+        "eight_versions_and_two_live_file_hashes_match": true,
+        "evidence_sha256": "bd5c62359856ed2c28cb3a477c43ce3b52fb34b6ecdb8f7f7448e16d8be67903"
+      },
+      {
+        "firmware": "UEFI",
+        "SecureBoot": 1,
+        "SetupMode": 0,
+        "single_live_preparation": true,
+        "installed_preparation_skipped": true,
+        "home_and_terminal": true,
+        "eight_versions_and_two_live_file_hashes_match": true,
+        "evidence_sha256": "558e3202ac3d4a52e79aeadb3c876d8c748ccf2f5ca4d6e780ab743e7b34d243"
+      }
+    ],
+    "installed_observation": {
+      "firmware": "UEFI",
+      "same_completed_offline_target": true,
+      "installation_iso_detached": true,
+      "GUI_finish_and_native_bootloader_success": true,
+      "remaining_installer_mounts": 0,
+      "SecureBoot": 1,
+      "SetupMode": 0,
+      "installer_created_shim_entry_selected": true,
+      "installer_vars_preserved": true,
+      "custom_keys_enrolled": false,
+      "installed_preparation_once": true,
+      "live_preparation_unit_absent": true,
+      "ordinary_password_login_home_and_terminal": true,
+      "owner_policy_matches_account": true,
+      "eight_standard_english_directories_owned_by_user": true,
+      "all_updated_versions_match": true,
+      "normal_live_and_installed_shutdown": true,
+      "evidence_sha256": "08692757958ed273c9b5adc2c8f05cd2d0838d225eb3cc1b7c2abffc9f02d1ab"
+    },
+    "capture_limits": {
+      "UEFI_live_pre_input_frames": 2581,
+      "UEFI_installed_pre_password_frames": 959,
+      "installed_maximum_sample_gap_seconds": 0.7178999999999998,
+      "both_region_atlases_reviewed_per_boot": true,
+      "firmware_and_GRUB_loader_text_visible": true,
+      "physical_performance_or_total_text_absence_claimed": false
+    },
+    "limits": [
+      "The later long live Plymouth-to-Home black interval remains open.",
+      "Shared TCG and different guest/host clocks do not establish a physical speedup.",
+      "This new installed observation covers Standard in UEFI, not a fresh Workstation or installed BIOS repeat.",
+      "The existing condition fixture covers unchanged Workstation-hook selection separately.",
+      "Upstream chcon context warnings and a bootloader Python escape warning occurred; native completion succeeded.",
+      "No VPN/DNS matrix, physical hardware, VMware handoff or APT publisher trust acceptance is added here."
+    ]
+  }
+}

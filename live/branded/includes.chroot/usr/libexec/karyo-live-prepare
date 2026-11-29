@@ -3,13 +3,20 @@
 set -eu
 # This account belongs to live-config, never to an installed owner. The
 # installer stage must remove this live-only unit and select its real owner.
-getent passwd user >/dev/null
 systemctl is-active systemd-resolved.service >/dev/null
 # live-boot can copy a regular resolver file after the image was assembled.
 # Restore the selected resolver layout after live-config and before the DE
 # captures its host view. This helper runs only in the temporary live system.
 ln -sfn /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
-karyo-profile-runtime enable
-karyo-main-login enable user
+# Full distribution images use the common owner selector exactly once here.
+# The installed owner unit is skipped on a live boot. A DE-only preview has no
+# distribution owner package and retains its original disposable account path.
+if [ -x /usr/sbin/karyo-linux-owner ]; then
+    /usr/sbin/karyo-linux-owner prepare-login
+else
+    getent passwd user >/dev/null
+    karyo-profile-runtime enable
+    karyo-main-login enable user
+fi
 install -d -m 0755 /run/karyo-live
 printf 'ready\n' >/run/karyo-live/prepared

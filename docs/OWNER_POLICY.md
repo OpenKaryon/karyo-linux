@@ -17,10 +17,14 @@ in this policy. Repeating the same selection preserves its exact bytes. Changing
 an existing owner requires a deliberate administrator migration and cannot be
 caused by a package upgrade. Removal retains that selection and user data.
 
-LightDM requires the preparation service before its next graphical start. The
-service selects the disposable live-config account on a live boot, or reads
-the installed owner intent. It asks DE to enable the runtime and managed main
-login while LightDM is still inactive. Existing PAM/password authentication and
+LightDM requires preparation before its next graphical start. On an installed
+system the owner service reads the persisted owner intent. On a live boot the
+live helper first restores the resolver and then invokes the same owner entry
+to select the disposable live-config account. The installed owner unit is
+skipped on that boot, so the two DE enable operations run only once. A DE-only
+preview without the distribution owner package retains its original live user
+path. Preparation asks DE to enable the runtime and managed main login while
+LightDM is still inactive. Existing PAM/password authentication and
 Calamares's selected graphical autologin remain separate. Installing/upgrading
 the payload reloads unit definitions but never restarts a display manager or
 activates a desktop context inside the install transaction.
@@ -35,3 +39,17 @@ Three ordinary policy cases pass: actual account selection without fixed UID or
 password, byte-preserving repeat configuration, and preservation of a previous
 owner on a conflicting selection. Native DEB construction and actual first
 installed login are separate gates; these input tests do not prove either.
+
+
+The Workstation post hook remains attached to both preparation units. Only the
+unit that actually runs reaches its post hook: live preparation on live media,
+installed owner preparation on the installed system. A failing owner entry is
+reported instead of falling back to a different account or a host network view.
+
+Saved native live-boot timing identified two sequential runtime/main-login
+activations before Plymouth quit. Removing that duplicate addresses avoidable
+pre-login work; it is not proof of the cause of the later black display interval.
+The packaged service conditions and live/installed delegation workflow passed
+the bounded native fixture described in [the receipt](VALIDATION_BOOT_PREPARATION.md).
+Actual PID1/OS boot with the changed inputs remains a separate gate before a
+new image is claimed accepted.

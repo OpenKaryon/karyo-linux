@@ -4,9 +4,9 @@ Description=Prepare the live Karyo Home before graphical login
 ConditionKernelCommandLine=boot=live
 Wants=NetworkManager.service systemd-resolved.service
 After=live-config.service NetworkManager.service systemd-resolved.service
-# Full images also run the distribution owner preparation. Restore the
-# live resolver and finish runtime activation before that idempotent
-# operation; concurrent enable operations race their native unit jobs.
+# The live helper restores the resolver before its sole runtime activation.
+# Full images delegate account selection to the distribution owner entry here;
+# the separate installed owner unit is skipped when boot=live is present.
 Before=karyo-linux-prepare.service lightdm.service
 
 [Service]

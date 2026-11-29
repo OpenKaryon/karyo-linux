@@ -1,0 +1,233 @@
+Description: Retain the first Wayland boot display through session setup
+ A nominal display-ready event precedes privileged PAM session setup. Reserve
+ the reused boot display until the existing child setup reply or EOF, so the
+ display-manager startup fallback does not terminate the pending transition.
+ Keep X handoff, no-seat fallback, PAM decisions and child protocol intact.
+Author: Karyo Linux contributors
+Forwarded: not-yet
+Last-Update: 2026-11-29
+
+--- a/src/display-manager.c
++++ b/src/display-manager.c
+@@ -127,7 +127,7 @@
+     g_return_if_fail (manager != NULL);
+ 
+     /* Disable Plymouth if no X servers are replacing it */
+-    if (plymouth_get_is_active ())
++    if (plymouth_get_is_active () && !plymouth_has_pending_transition ())
+     {
+         g_debug ("Stopping Plymouth, no displays replace it");
+         plymouth_quit (FALSE);
+--- a/src/display-server.c
++++ b/src/display-server.c
+@@ -116,6 +116,15 @@
+ static void
+ display_server_real_connect_session (DisplayServer *server, Session *session)
+ {
++}
++
++void
++display_server_finish_session_setup (DisplayServer *server)
++{
++    g_return_if_fail (server != NULL);
++
++    if (DISPLAY_SERVER_GET_CLASS (server)->finish_session_setup)
++        DISPLAY_SERVER_GET_CLASS (server)->finish_session_setup (server);
+ }
+ 
+ void
+--- a/src/display-server.h
++++ b/src/display-server.h
+@@ -48,6 +48,7 @@
+     gboolean (*start)(DisplayServer *server);
+     void (*connect_session)(DisplayServer *server, Session *session);
+     void (*disconnect_session)(DisplayServer *server, Session *session);
++    void (*finish_session_setup)(DisplayServer *server);
+     void (*stop)(DisplayServer *server);
+ } DisplayServerClass;
+ 
+@@ -69,6 +70,8 @@
+ 
+ void display_server_disconnect_session (DisplayServer *server, Session *session);
+ 
++void display_server_finish_session_setup (DisplayServer *server);
++
+ void display_server_stop (DisplayServer *server);
+ 
+ gboolean display_server_get_is_stopping (DisplayServer *server);
+--- a/src/plymouth.c
++++ b/src/plymouth.c
+@@ -20,6 +20,7 @@
+ static gboolean is_running = FALSE;
+ static gboolean is_active = FALSE;
+ static gboolean has_active_vt = FALSE;
++static gboolean pending_transition = FALSE;
+ 
+ static gboolean
+ plymouth_run_command (const gchar *command, gint *exit_status)
+@@ -41,6 +42,18 @@
+     if (!plymouth_run_command (command, &exit_status))
+         return FALSE;
+     return WIFEXITED (exit_status) && WEXITSTATUS (exit_status) == 0;
++}
++
++gboolean
++plymouth_has_pending_transition (void)
++{
++    return pending_transition;
++}
++
++void
++plymouth_reserve_transition (void)
++{
++    pending_transition = TRUE;
+ }
+ 
+ gboolean
+@@ -85,6 +98,7 @@
+ void
+ plymouth_quit (gboolean retain_splash)
+ {
++    pending_transition = FALSE;
+     if (retain_splash)
+         g_debug ("Quitting Plymouth; retaining splash");
+     else
+--- a/src/plymouth.h
++++ b/src/plymouth.h
+@@ -22,6 +22,10 @@
+ 
+ gboolean plymouth_has_active_vt (void);
+ 
++gboolean plymouth_has_pending_transition (void);
++
++void plymouth_reserve_transition (void);
++
+ void plymouth_deactivate (void);
+ 
+ void plymouth_quit (gboolean retain_splash);
+--- a/src/seat-local.c
++++ b/src/seat-local.c
+@@ -131,20 +131,32 @@
+ 
+     /* If Plymouth is running, stop it */
+     gint vt = -1;
+-    if (plymouth_get_is_active () && plymouth_has_active_vt ())
++    gboolean defer_plymouth = FALSE;
++    if (plymouth_get_is_active () && !plymouth_has_pending_transition () && plymouth_has_active_vt ())
+     {
+         gint active_vt = vt_get_active ();
+         if (active_vt >= vt_get_min ())
+         {
+             vt = active_vt;
+-            g_signal_connect (display_server, DISPLAY_SERVER_SIGNAL_READY, G_CALLBACK (display_server_ready_cb), seat);
+-            g_signal_connect (display_server, DISPLAY_SERVER_SIGNAL_STOPPED, G_CALLBACK (display_server_transition_plymouth_cb), seat);
+-            plymouth_deactivate ();
++            if (IS_WAYLAND_SESSION (display_server))
++            {
++                /* Wayland display readiness precedes privileged session setup. */
++                defer_plymouth = TRUE;
++                wayland_session_set_plymouth_pending (WAYLAND_SESSION (display_server), TRUE);
++                plymouth_reserve_transition ();
++                g_signal_connect (display_server, DISPLAY_SERVER_SIGNAL_STOPPED, G_CALLBACK (display_server_transition_plymouth_cb), seat);
++            }
++            else
++            {
++                g_signal_connect (display_server, DISPLAY_SERVER_SIGNAL_READY, G_CALLBACK (display_server_ready_cb), seat);
++                g_signal_connect (display_server, DISPLAY_SERVER_SIGNAL_STOPPED, G_CALLBACK (display_server_transition_plymouth_cb), seat);
++                plymouth_deactivate ();
++            }
+         }
+         else
+             l_debug (seat, "Plymouth is running on VT %d, but this is less than the configured minimum of %d so not replacing it", active_vt, vt_get_min ());
+     }
+-    if (plymouth_get_is_active ())
++    if (plymouth_get_is_active () && !defer_plymouth && !plymouth_has_pending_transition ())
+         plymouth_quit (FALSE);
+     if (vt < 0)
+         vt = vt_get_unused ();
+--- a/src/session.c
++++ b/src/session.c
+@@ -865,6 +865,10 @@
+ 
+     priv->login1_session_id = read_string_from_child (session);
+     priv->console_kit_cookie = read_string_from_child (session);
++
++    /* The setup reply, or EOF on failure, finishes this presentation boundary.
++     * Authentication and session policy remain owned by the privileged child. */
++    display_server_finish_session_setup (priv->display_server);
+ }
+ 
+ void
+--- a/src/wayland-session.c
++++ b/src/wayland-session.c
+@@ -11,12 +11,14 @@
+ 
+ #include "wayland-session.h"
+ #include "vt.h"
++#include "plymouth.h"
+ 
+ typedef struct
+ {
+     /* VT to run on */
+     gint vt;
+     gboolean have_vt_ref;
++    gboolean plymouth_pending;
+ } WaylandSessionPrivate;
+ 
+ G_DEFINE_TYPE_WITH_PRIVATE (WaylandSession, wayland_session, DISPLAY_SERVER_TYPE)
+@@ -25,6 +27,14 @@
+ wayland_session_new (void)
+ {
+     return g_object_new (WAYLAND_SESSION_TYPE, NULL);
++}
++
++void
++wayland_session_set_plymouth_pending (WaylandSession *session, gboolean pending)
++{
++    g_return_if_fail (session != NULL);
++    WaylandSessionPrivate *priv = wayland_session_get_instance_private (session);
++    priv->plymouth_pending = pending;
+ }
+ 
+ void
+@@ -42,6 +52,21 @@
+     {
+         vt_ref (vt);
+         priv->have_vt_ref = TRUE;
++    }
++}
++
++static void
++wayland_session_finish_session_setup (DisplayServer *server)
++{
++    WaylandSessionPrivate *priv = wayland_session_get_instance_private (WAYLAND_SESSION (server));
++    if (!priv->plymouth_pending)
++        return;
++
++    priv->plymouth_pending = FALSE;
++    if (plymouth_get_is_running ())
++    {
++        plymouth_deactivate ();
++        plymouth_quit (TRUE);
+     }
+ }
+ 
+@@ -98,6 +123,7 @@
+     GObjectClass *object_class = G_OBJECT_CLASS (klass);
+     DisplayServerClass *display_server_class = DISPLAY_SERVER_CLASS (klass);
+ 
++    display_server_class->finish_session_setup = wayland_session_finish_session_setup;
+     display_server_class->get_vt = wayland_session_get_vt;
+     display_server_class->connect_session = wayland_session_connect_session;
+     display_server_class->disconnect_session = wayland_session_disconnect_session;
+--- a/src/wayland-session.h
++++ b/src/wayland-session.h
+@@ -39,6 +39,8 @@
+ 
+ void wayland_session_set_vt (WaylandSession *session, gint vt);
+ 
++void wayland_session_set_plymouth_pending (WaylandSession *session, gboolean pending);
++
+ G_END_DECLS
+ 
+ #endif /* WAYLAND_SESSION_H_ */

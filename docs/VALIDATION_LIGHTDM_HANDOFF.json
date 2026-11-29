@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "status": "source and payload checks passed; initial selected-package boot observations recorded; residual interval and Workstation stability unresolved",
+  "source_package": "lightdm",
+  "base_source_version": "1.32.0-6+deb13u1",
+  "package_version": "1.32.0-6+deb13u1+karyo1",
+  "recipe_sha256": "32545904d85e83ad767c234b0252baf1dc969466433b36489a30caffc603a1ee",
+  "patch_sha256": "83fcfc4ffa6c081a3fe5f46eb475582a1eb840f04c780d7de614e83dd871d108",
+  "build_manifest_sha256": "f62507a664b66341b6e107a8f188f6669091add53d6321359da23459af9384f4",
+  "package": {
+    "file": "lightdm_1.32.0-6+deb13u1+karyo1_amd64.deb",
+    "bytes": 164960,
+    "sha256": "445d23e2d9ff861a5a0e6d8ac5cbe7bba372288994dd233e068bdb87494b30c7"
+  },
+  "source_stage": {
+    "normal_source_package_cli": "passed",
+    "jobs": 1,
+    "sdk_image": "sha256:7744074305c768e638ff2a69f32b4c3733f3b6823d2c0a3bdb4eccf02273cb08",
+    "upstream_and_original_debian_parts": 3,
+    "ordinary_lifecycle_cases": 8,
+    "pgp_signer_authentication_claimed": false
+  },
+  "payload_equivalence": {
+    "running_native_candidate_executable_sha256": "2c2d5bce54f83df05f997c58f289bbb0aad06789221cde832570daa8876188af",
+    "regular_package_executable_identical": true,
+    "regular_files_checked": 132,
+    "symlinks_identical": true,
+    "all_etc_files_identical": true,
+    "only_changed_payloads": [
+      "usr/share/doc/lightdm/changelog.Debian.gz"
+    ]
+  },
+  "native_bios_qa": {
+    "baseline": {
+      "iso_sha256": "1d441cfb3417349a8d4c650971ffd03f503658a79206831462cd8167fd828d8b",
+      "running_executable_sha256": "63ec46b6ce6fca2e3d3cce0a10dab13c0285fe6bfdb5fac537b82a8ca7d40eb6",
+      "frames_verified": 2386,
+      "all_frames_in_reported_black_interval_verified_uniform_black": 491,
+      "sampled_black_span_host_seconds": 49.561,
+      "maximum_sample_gap_seconds": 0.10540000000000305,
+      "native_quit_wait_completion_seconds": 81.40053,
+      "native_pam_unix_open_seconds": 107.243285,
+      "dm_deactivate_relative_seconds": 0.14,
+      "dm_run_intent_relative_seconds": 0.69
+    },
+    "candidate": {
+      "iso_sha256": "fb65677c1cd1efa8bc74d18bab75c77621bf553d8e298e059c1eae8ac14c0ac1",
+      "running_executable_sha256": "2c2d5bce54f83df05f997c58f289bbb0aad06789221cde832570daa8876188af",
+      "frames_verified": 2535,
+      "all_frames_in_reported_black_interval_verified_uniform_black": 132,
+      "sampled_black_span_host_seconds": 13.655,
+      "maximum_sample_gap_seconds": 0.48859999999999104,
+      "native_quit_wait_completion_seconds": 107.175796,
+      "native_pam_unix_open_seconds": 97.430932,
+      "dm_deactivate_relative_seconds": 34.24,
+      "dm_run_intent_relative_seconds": 0.45
+    }
+  },
+  "scope_limits": [
+    "The earlier BIOS baseline and binary overlay remain separate from selected regular-package observations",
+    "Standard UEFI reached ordinary Home and a terminal, returned a complete native report and shut down normally",
+    "Workstation BIOS initially reached Home and a terminal; intact leading native fields establish the package and ordering, but a later unplanned guest reboot interrupted the full report",
+    "The full Workstation runtime collector remains unpassed; no completion marker or missing bytes were manufactured and no first-boot stability or normal shutdown pass is inferred",
+    "Guest monotonic, DM-relative and host framebuffer clocks are distinct; no physical speed ratio or complete removal of the black span is claimed",
+    "Firmware and bootloader text before the OS splash are outside the OS console control claimed here; grouped samples do not prove unseen intervals",
+    "No more handoff boots after the tenth attempt; new original lifecycle evidence is needed before a separately authorized reproduction",
+    "Image/source correspondence and QA signatures are complete; physical, Windows-host and permanent publication gates remain separate"
+  ],
+  "selected_regular_image_qa": {
+    "version": "0.1.0-dev.20261129.3",
+    "standard_uefi": {
+      "artifact": {
+        "file": "karyo-linux-0.1.0-dev.20261129.3-amd64.iso",
+        "bytes": 2103332864,
+        "sha256": "32f7cebdd48c9ebb750c158f73d42cf121625f9a3f19d8ae52d13cfcc64992f5"
+      },
+      "installed_lightdm": "1.32.0-6+deb13u1+karyo1",
+      "actual_running_executable_sha256": "2c2d5bce54f83df05f997c58f289bbb0aad06789221cde832570daa8876188af",
+      "actual_running_matches_package_file": true,
+      "offline_contents": "passed",
+      "regular_lightdm_payload_files_verified": 132,
+      "source_mapping": {
+        "status": "complete mapping",
+        "installed_binaries": 1175,
+        "debian_source_identities": 673,
+        "unresolved": [],
+        "image_manifest_sha256": "a9240cbd9744b6271dd372fea4ce9c932f631637b2aa205323feb5eb03f2d506",
+        "source_index_sha256": "d83b40c4588db31848baffe76c1875f26e6b57cd36a9853d6e5b1b379035d74c",
+        "companion_manifest_sha256": "4edcf9e2fed67c1c5d6a5582fd4266936dce27af2edeaec4deb9e1c62bccce06"
+      },
+      "frames_verified": 2528,
+      "frame_groups_visually_reviewed": 22,
+      "maximum_sample_gap_seconds": 0.10720000000000596,
+      "after_splash_uniform_black_frames": 134,
+      "after_splash_sampled_black_span_host_seconds": 13.3743,
+      "native_pam_unix_open_seconds": 95.791362,
+      "native_quit_wait_completion_seconds": 104.885867,
+      "dm_deactivate_relative_seconds": 31.22,
+      "dm_run_intent_relative_seconds": 0.36,
+      "ordinary_home_visible": true,
+      "ordinary_first_terminal_click_visible": true,
+      "normal_acpi_shutdown_exit": 0
+    },
+    "workstation_bios": {
+      "iso_sha256": "9b2cd5688ea14ac1de1d6e2788044038dc0bb2112811c5e9c44968c77a9333c2",
+      "installed_lightdm": "1.32.0-6+deb13u1+karyo1",
+      "actual_running_executable_sha256": "2c2d5bce54f83df05f997c58f289bbb0aad06789221cde832570daa8876188af",
+      "actual_running_matches_package_file": true,
+      "frames_verified": 1611,
+      "frame_groups_visually_reviewed": 22,
+      "maximum_sample_gap_seconds": 0.10470000000000024,
+      "sampled_post_splash_black_host_seconds": 14.6447,
+      "native_pam_unix_open_seconds": 94.085968,
+      "native_quit_wait_completion_seconds": 103.411399,
+      "dm_deactivate_relative_seconds": 31.67,
+      "dm_run_intent_relative_seconds": 0.39,
+      "initial_home_visible": true,
+      "initial_terminal_after_one_click_visible": true,
+      "status": "initial selected-package BIOS handoff observed; later guest reboot cause unresolved",
+      "complete_native_report": false,
+      "complete_leading_fields_used_without_synthetic_bytes": true,
+      "full_session_stability_accepted": false,
+      "initial_boot_normal_shutdown_accepted": false,
+      "unplanned_guest_boot_id_changes": 1,
+      "requested_guest_reboots": 0,
+      "second_boot_normal_shutdown_observed": true,
+      "no_original_post_reset_kernel_or_controller_exception_captured": true
+    },
+    "final_two_image_source_bundle": {
+      "file": "karyo-linux-0.1.0-dev.20261129.3-sources.tar.zst",
+      "bytes": 5376708085,
+      "sha256": "048be230e37a7afb6bc71a3228c9bf72093b26c2c4496f923b338905f6c2ff09",
+      "source_files": 3803,
+      "source_bytes": 5643274067,
+      "archive_entries": 3806,
+      "platform_inventory_sha256": "0b20f524a932f4b00aa5ed0052fcca730297bb91c816940fc8fa18e645c44eb1",
+      "all_input_hashes_verified_while_packing": true,
+      "independent_readback": "passed",
+      "detached_qa_signature": "verified public-only"
+    }
+  }
+}

@@ -119,3 +119,46 @@ private signing key remained on its native owner.
 VALIDATION_IMAGE10_SOURCE_PUBLICATION.json records the exact hashes, sizes,
 bindings and QA fingerprint. This remains local QA preparation with separate
 runtime gates; it is not a production channel or a bit-identical rebuild claim.
+
+
+## Patched display-manager source binding
+
+The selected Standard and Workstation recipes pin LightDM
+1.32.0-6+deb13u1+karyo1. This is a downstream binary, not a version published
+in the authenticated Debian source index. Its companion must bind the exact
+selected DEB hash to the successful Builder source-package manifest, original
+recipe and ordered patch bytes. Retain the original Debian DSC and all three
+declared source parts, including the detached upstream archive signature,
+as well as original copyright notices, buildinfo and changes files.
+
+The original Debian source identity is 1.32.0-6+deb13u1. The native build
+manifest records the downstream revision, complete SDK inventory and runner
+hashes; an image source map must explicitly distinguish this patched-source
+binding from an authenticated Debian binary/source match. Source correspondence
+does not replace ordinary selected-package BIOS/UEFI acceptance. Previously
+signed artifact cohorts remain unchanged.
+
+
+## Image15 local QA artifact set
+
+Both exact 0.1.0-dev.20261129.3 maps are complete: Standard covers 1,175 installed
+and 13 archive-only controls; Workstation covers 1,215 installed and 11
+archive-only controls. Their source companion includes the downstream LightDM
+binding with original DSC parts, ordered patch, native build records and the
+unaltered GPL3/LGPL2/LGPL3 component license texts. The frozen preparation
+inventory remains unchanged; final image maps and the bundle wrapper establish
+the completed correspondence without rewriting earlier source identities.
+
+All 3,803 source and metadata inputs were hash-checked while packing. A separate
+sequential decompression checked 3,805 non-inventory files across 3,806 archive
+entries. Both ISO hashes and the source archive hash have a detached QA
+signature verified again in an independent public-only environment. No source
+was executed by readback, and the private signing key was not exported.
+
+The source archive and Workstation ISO also have locally prepared 7-Zip store
+volumes whose extracted original hashes match the signed originals. These are
+transfer files, not new signing authority or an online publication. Consult
+[the artifact receipt](VALIDATION_IMAGE15_ARTIFACTS.json) and
+[the QA report](QA_REPORT_IMAGE15.md) for exact hashes and runtime boundaries.
+The Workstation observation interruption does not invalidate source matching,
+but source matching does not turn that interrupted runtime gate into a pass.

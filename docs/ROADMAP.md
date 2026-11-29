@@ -1,12 +1,12 @@
 # Distribution milestones
 
 This is a development acceptance map, not a production release declaration.
-The last complete artifact publication is the final version4 image12 QA
-checkpoint. Both exact contents/source maps, independent source readback and
-exported-key signature checks passed. Standard12 has separate live and installed
-observations below. Workstation12 now has its own completed offline BIOS/UEFI,
-ordinary reboot/data/shutdown and scoped installed IPv4 network observations.
-QA_REPORT.md and the exact validation receipts distinguish these snapshots.
+The table retains the complete version4 image12 QA matrix and its exact source,
+signature, firmware and installed-session receipts. The later local
+0.1.0-dev.20261129.1 artifact pair stays unchanged; selected Standard live and
+installed preparation observations are recorded separately below. Current
+edition recipes select the next 0.1.0-dev.20261129.2 candidate, which has not yet
+been built or accepted. Recipe selection does not relabel any previous evidence.
 
 | Stage | Implemented and observed | Remaining scope |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ QA_REPORT.md and the exact validation receipts distinguish these snapshots.
 | P1 | Native repository/signing/image stages; verified signed APT install/update/purge and dependency plans | Production signing-key trust and an online publication channel are not implied by temporary QA signatures |
 | P2 | Both final image12 hybrid ISOs passed exact contents/source checks and actual BIOS/UEFI live Home; enforced live Secure Boot and automatic virtio DHCP/DNS/HTTPS on UEFI | Real VMware host integration remains an external gate |
 | P3 | Both final editions completed fresh offline BIOS/MBR and UEFI/GPT installs, ISO-free password Home/Terminal, one reboot, retained files and normal shutdown per disk; earlier copied-disk manual cases remain separately bound | Automatic adjacent-OS detection, Windows dual boot and encryption are not accepted |
-| P4 | Packaged defaults, opaque branded installer, GRUB/Plymouth, finite palettes, owner-theme and browser user-choice observations | Long shared-TCG live handoff, low-resolution help clipping and intermittent panel/startup issues remain; physical devices require their own evidence |
+| P4 | Packaged defaults, opaque branded installer, GRUB/Plymouth, compact 640x480 help, finite palettes, owner-theme and browser user-choice observations | Long shared-TCG live handoff and intermittent panel/startup issues remain; physical devices require their own evidence |
 | P5 | Final Workstation Home/Work, both Bitwarden empty forms, example_client first setup, kubectl/rootless and stock WireGuard/OpenVPN/external_provider; separate DNS/traffic, disconnect/reconnect, Work exit, late carrier/cycle and saved-client reboot observations | Physical network roaming, unsampled instants and broader provider/account scenarios remain separate; IDE explicitly deferred |
 | P6 | Signed preset install/removal preserves shared dependencies/data; installed signed updates and reboot preserve accounts/configuration/files | Keep each update receipt attached to its actual previous installation and selected package cohort |
 | P7 | Both final image12 ISOs, exact source/notices companion, independent source readback, detached QA signatures and complete stated VM matrix | Final local delivery inventory/export checks are a separate handoff operation; unavailable hardware/Windows gates remain documented |
@@ -182,3 +182,25 @@ and the known pointer/pinned-window limits are retained explicitly.
 All current-image VM claims keep their original hashes and scopes. These
 development observations do not declare a production channel or qualify
 unavailable physical hardware and real Windows-host integration.
+
+## Next grouped-inventory candidate
+
+Both edition recipes now select 0.1.0-dev.20261129.2 with the coherent profile
+package closure: shared accounts 0.1.3-6, host 0.1.3-7 and runtime 0.1.3-9,
+plus their exact related component versions. Standard changes eight selected
+pins; Workstation additionally changes the existing upstream-client launcher
+component. No package is added to either edition by this pin update.
+
+The shared-module producer and the two restart-policy package producers retain
+their actual source revisions. Native Debian installed inventory updates and
+fresh Ubuntu package-owned needrestart deferral have separate observations in
+Builder's service-inventory receipt. The Ubuntu check preserved controller,
+physical helper and networkd identities during ordinary APT, then reached Home
+through installed LightDM/PAM after explicit maintenance. It did not exercise
+live-family VPN traffic during the transaction.
+
+This input selection is not a new image acceptance. Next prepare exact signed
+archive dependency plans and source mappings before rebuilding the changed
+media. Preserve both previous signed cohorts and avoid repeating the closed
+full VPN/install matrix. The remaining long display handoff, original
+intermittent launch failure and external hardware/Windows gates stay open.

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "source": {
+    "name": "lightdm",
+    "version": "1.32.0-6+deb13u1",
+    "dsc": {
+      "path": "../../out/lightdm/trixie/inputs/lightdm_1.32.0-6+deb13u1.dsc",
+      "sha256": "fb8a7e33037aadf14af2ca39b9a87ac458eefc7e4609781ff38aecfc9e689bd5"
+    },
+    "archives": [
+      {
+        "path": "../../out/lightdm/trixie/inputs/lightdm_1.32.0.orig.tar.xz",
+        "sha256": "12f5ab432748f0387c7cf8b94430495a558a035a4f8465e5181af6faff133e4b"
+      },
+      {
+        "path": "../../out/lightdm/trixie/inputs/lightdm_1.32.0.orig.tar.xz.asc",
+        "sha256": "8ff9d803e6d19e6d4553ceeec0adaa31d068b4f86a90319a6f0899d63899fba3"
+      },
+      {
+        "path": "../../out/lightdm/trixie/inputs/lightdm_1.32.0-6+deb13u1.debian.tar.xz",
+        "sha256": "237e9947c934a7140bb4c71b7dc6b031cb09cb9b619dbaca1bd54ca584d2e1df"
+      }
+    ]
+  },
+  "patches": [
+    {
+      "path": "patches/retain_plymouth_through_wayland_session_setup.patch",
+      "sha256": "83fcfc4ffa6c081a3fe5f46eb475582a1eb840f04c780d7de614e83dd871d108"
+    }
+  ],
+  "build": {
+    "revision": "karyo1",
+    "distribution": "trixie",
+    "maintainer": "Karyo QA <qa@karyo.invalid>",
+    "message": "Retain the first Wayland boot display through session setup.",
+    "binaries": [
+      "lightdm"
+    ],
+    "source_date_epoch": 1795940400
+  }
+}

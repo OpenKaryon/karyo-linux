@@ -199,10 +199,11 @@ maintainer scripts and restarts no service. The keyring package alone continues
 to install only public material and its optional example.
 
 The recipe version advances to `0.1.0-dev.20261129.4` because composition changes.
-This selection does not relabel the immutable version3 images or assert that a
-new ISO has already been built. The image's captured installation archive stays
-independent from the expiring online channel; ordinary subsequent APT updates
-use the public archive with native signature and freshness checks.
+Both new ISO files have now been built, inspected and installed offline on
+disposable QEMU disks. This does not relabel the immutable version3 images.
+The image's captured installation archive stays independent from the expiring
+online channel; ordinary subsequent APT updates use the public archive with
+native signature and freshness checks.
 
 The [image archive acceptance receipt](VALIDATION_IMAGE_ARCHIVE.json) records
 native Debian 13 and Ubuntu consumer checks for the exact new data package.
@@ -210,3 +211,13 @@ HTTPS index authentication and by-hash reads passed. Reinstall and ordinary
 remove preserved an administrator-edited conffile; purge removed it without
 deleting the separately owned public key. Neither package has service-restarting
 maintainer scripts. The existing public 86-package publication is unchanged.
+
+
+The [new installed-image receipt](VALIDATION_IMAGE16_INSTALLATIONS.json) records
+actual Standard BIOS and Workstation UEFI disk boots, preserved source/key bytes,
+real HTTPS by-hash updates and keyring reinstalls. Workstation retained enforced
+stock-firmware Secure Boot. Its separate UI acceptance remains partial: first
+login, desktop-list and post-switch Start observations are explicitly open.
+Passing APT checks does not close those desktop defects. The new source data
+package is included in the media; the existing public 86-package publication
+remains unchanged.

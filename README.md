@@ -4,28 +4,33 @@ Karyo Linux is a Debian-based operating system with the independently packaged
 Karyo desktop. Standard and Workstation are two edition plans built by the same
 [Karyo Builder](https://github.com/OpenKaryon/karyo-builder).
 
-**Status: both final development images and the source/signature set are built;
-installed Workstation acceptance remains in progress.** Builder's repository,
-signing and image stages are implemented. Both final editions passed exact
-contents/source checks and BIOS/UEFI live Home. Each UEFI case additionally
-passed enforced live Secure Boot and automatic virtio DHCP/DNS/HTTPS.
-Final Standard additionally passed offline
-BIOS/MBR and installer-entry UEFI/GPT installation, ISO-free password entry,
-ordinary reboot and retained-data observations. Workstation now passed both
-offline installs, initial Home/Work/rootless and automatic late-carrier DNS/HTTPS.
-BIOS additionally passed ordinary reboot, retained files and rootless reentry.
-Its final UEFI stock VPN checkpoint now covers separate DNS, actual traffic,
-disconnect/reconnect and a selected Work exit without manual DNS repair; see
-[the scoped receipt](docs/VALIDATION_WORKSTATION_NETWORK_IMAGE12.json).
-UEFI also passed one ordinary reboot, retained Home/Work data and rootless
-payload, preserved enforced Secure Boot, saved VPN recovery, a virtual carrier
-cycle and normal shutdown. Read [the exact scope](docs/VALIDATION_WORKSTATION12_UEFI_REBOOT.json);
-known panel/handoff and physical/Windows-host limits remain explicit.
-Earlier Workstation VPN/rootless observations and the DNS teardown failure
-remain attached to their original images. The source correction passed native
-Debian/Ubuntu checks and signed installed updates, with the final installed IPv4
-teardown and mixed-client checks now recorded separately. The old failure
-remains part of its original image's evidence.
+**Status: both archive-enabled development images `0.1.0-dev.20261129.4`
+are built and installed; Workstation UI acceptance remains partial.**
+Both editions passed exact contents/source checks and fresh offline Calamares
+installation on disposable QEMU disks. Standard used BIOS/MBR; Workstation used
+UEFI/GPT and retained enforced stock-firmware Secure Boot. Both installed systems
+verified the permanent HTTPS APT source, by-hash indexes and an actual keyring
+reinstall. The public 86-package archive was not changed by these image builds.
+
+Standard passed ordinary password entry, Start, application launch and Home
+DNS/HTTPS. Workstation's first graphical login returned to the greeter with a
+captured account-offline precondition error. One ordinary retry reached Home.
+Home/Work then launched applications, resolved DNS, fetched HTTPS in distinct
+network namespaces, restored a minimized application through its pin and
+completed a switch cycle. The first Work desktop-list request failed before a
+later opening loaded the list; Start also failed to open after returning Home.
+These observations remain open defects, with no root-cause or fix claim.
+Read the [exact new acceptance receipt](docs/VALIDATION_IMAGE16_INSTALLATIONS.json).
+The matched ISO/source set has an independently verified local QA signature;
+this is not a production release or an approval of all runtime gates.
+
+Earlier image12 VPN, reboot, retained-data, rootless and carrier observations
+retain their original inputs and scopes in
+[the network receipt](docs/VALIDATION_WORKSTATION_NETWORK_IMAGE12.json) and
+[the reboot receipt](docs/VALIDATION_WORKSTATION12_UEFI_REBOOT.json).
+They do not replace the new images' partial UI result. Existing post-splash,
+physical-hardware and Windows-host validation limits remain open.
+
 The first base is Debian 13 (trixie), amd64, with the ordinary
 Debian kernel, APT and Debian Live tooling.
 

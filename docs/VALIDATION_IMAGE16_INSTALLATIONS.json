@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "version": "0.1.0-dev.20261129.4",
+  "scope": "New local ISO builds and actual offline Calamares installations on disposable QEMU guests, followed by disk-only login and real permanent-archive HTTPS acceptance; not physical-hardware qualification or a production release",
+  "orchestration_heads": {
+    "builder": "559f62ffb60f099919a8423981504c091c420600",
+    "distro": "fb91c45f192f600aa5d5e4ba1247cc2dd5e58b5c",
+    "de": "df19a94b0dbc537ae94db3d3ecbef158acda5cae"
+  },
+  "binary_source_binding_rule": "Original binary producers remain in the captured maps; later orchestration revisions do not relabel previous binaries",
+  "images": [
+    {
+      "edition": "standard",
+      "file": "karyo-linux-0.1.0-dev.20261129.4-amd64.iso",
+      "bytes": 2103369728,
+      "sha256": "c8f991a5ed8e874585bef5533cc6e321a4fb26d517a8a14cad27238cebfb58f2",
+      "contents_and_source_mapping": {
+        "status": "complete mapping",
+        "installed_binaries": 1177,
+        "debian_source_identities": 673,
+        "unresolved": [],
+        "image_manifest_sha256": "f32b8872b339a4ddd4b417585cc3ff0c129ada2a04fd3344c692c740b720824c",
+        "source_index_sha256": "d83b40c4588db31848baffe76c1875f26e6b57cd36a9853d6e5b1b379035d74c",
+        "companion_manifest_sha256": "ee0e163cb51ccadd4bfa6766b890e20e96a79255247f7e3157ec72ccb5bea4d2"
+      },
+      "installation": {
+        "status": "completed",
+        "firmware": "bios",
+        "network": "no NIC throughout live boot and installer",
+        "native_unmounted": true,
+        "bootloader_success": true,
+        "normal_account_and_password_form": true,
+        "autologin": false
+      },
+      "installed_acceptance": {
+        "status": "passed",
+        "source_and_public_key_exact": true,
+        "packages": [
+          "karyo-archive-keyring=2026.11.29-1",
+          "karyo-linux-archive=0.1.0-1",
+          "karyo-linux-installer=0.1.0-10",
+          "karyo-profile-host=0.1.3-7"
+        ],
+        "https_update_passed": true,
+        "by_hash_observed": true,
+        "public_candidate_present": true,
+        "keyring_reinstalled_from_real_https_archive": true,
+        "installed_identity_not_live": true,
+        "system_health": "Result=success\nId=lightdm.service\nActiveState=active\n\nResult=success\nId=karyo-profile-host.service\nActiveState=active\n\nResult=success\nId=NetworkManager.service\nActiveState=active\n",
+        "failed_units": [],
+        "secure_boot_enforced": false
+      },
+      "ordinary_ui": {
+        "status": "passed",
+        "edition": "standard",
+        "ordinary_greeter_login": true,
+        "start_menu_and_pinned_terminal_launch": true,
+        "home_dns_and_https": true,
+        "evidence_frames": {
+          "home-after-login": "05a462ce5f09f7460f5060c5243ba05733a1bac42992435ddb56d2624f5f98e0",
+          "start-menu": "740aba4ee00f12bf2e510668950d36c7f087f6fed773bc5e3f1215d91df59172",
+          "start-terminal-launch": "4a204ccbbb71145c632e673d75ef793af7eaa4627cae3f1a9bfae4eac9a8fdab"
+        }
+      },
+      "shutdown": {
+        "method": "ordinary QMP ACPI powerdown of own test guest",
+        "exit_code": 0,
+        "oom_killed": false,
+        "finished_utc": "2026-11-29T21:47:50.420656525Z"
+      }
+    },
+    {
+      "edition": "workstation",
+      "file": "karyo-linux-workstation-0.1.0-dev.20261129.4-amd64.iso",
+      "bytes": 2634637312,
+      "sha256": "ecb38396df499bb95b2192631cd5e33e25be796f8a1e6c638b32d451e4a92b69",
+      "contents_and_source_mapping": {
+        "status": "complete mapping",
+        "installed_binaries": 1217,
+        "debian_source_identities": 690,
+        "unresolved": [],
+        "image_manifest_sha256": "3be1c62c8c100ce6c4239146a01714596d5e43b5e5c13b03f55f36e205136927",
+        "source_index_sha256": "d83b40c4588db31848baffe76c1875f26e6b57cd36a9853d6e5b1b379035d74c",
+        "companion_manifest_sha256": "ee0e163cb51ccadd4bfa6766b890e20e96a79255247f7e3157ec72ccb5bea4d2"
+      },
+      "installation": {
+        "status": "completed",
+        "firmware": "uefi",
+        "network": "no NIC throughout live boot and installer",
+        "native_unmounted": true,
+        "bootloader_success": true,
+        "normal_account_and_password_form": true,
+        "autologin": false
+      },
+      "installed_acceptance": {
+        "status": "passed",
+        "source_and_public_key_exact": true,
+        "packages": [
+          "karyo-archive-keyring=2026.11.29-1",
+          "karyo-linux-archive=0.1.0-1",
+          "karyo-linux-installer=0.1.0-10",
+          "karyo-profile-host=0.1.3-7"
+        ],
+        "https_update_passed": true,
+        "by_hash_observed": true,
+        "public_candidate_present": true,
+        "keyring_reinstalled_from_real_https_archive": true,
+        "installed_identity_not_live": true,
+        "system_health": "Result=success\nId=lightdm.service\nActiveState=active\n\nResult=success\nId=karyo-profile-host.service\nActiveState=active\n\nResult=success\nId=NetworkManager.service\nActiveState=active\n",
+        "failed_units": [],
+        "secure_boot_enforced": true
+      },
+      "ordinary_ui": {
+        "status": "partial",
+        "release_gate_passed": false,
+        "edition": "workstation",
+        "ordinary_login": {
+          "first_attempt": "returned to greeter",
+          "original_exception": "JournalRetained: The journal desktop account is changed or still has login/process owners",
+          "one_retry": "reached Home without a source, credential or authorization change",
+          "exact_initial_owner_identified": false,
+          "fix_claimed": false
+        },
+        "start_and_terminal_launch": {
+          "home_before_switch": "passed",
+          "work": "passed",
+          "home_after_return": "menu did not open after one click and a further 15-second settled observation; no extra click loop"
+        },
+        "home_work_home_switch_cycle": "completed through ordinary selector; first child list query failed, a later ordinary opening loaded both desktops",
+        "work_terminal_minimize_and_pin_restore": "passed",
+        "ordinary_networks": {
+          "home_namespace": "net:[4026532302]",
+          "work_namespace": "net:[4026532449]",
+          "distinct_namespaces": true,
+          "dns_and_https_200_in_both": true,
+          "scope": "Ordinary user terminals and public archive URL; no live VPN credentials or mixed-tunnel acceptance run"
+        },
+        "open_observations": [
+          "First main PAM preparation rejected the account offline precondition; the exact owner was not captured.",
+          "First Work selector list request failed; a subsequent opening loaded the list.",
+          "Start did not open after returning Home and waiting; cause not attributed."
+        ],
+        "evidence_frames": {
+          "retry-result": "eb1fbe29396d0670145f4d4f3d4de9cdcbeeda9987e8ec89f46b1b505c9322ea",
+          "home-start": "258d054adef8de4215b5b79d006a4ff7b2e8a1c31174627e8ef1e017343ff234",
+          "home-terminal": "c76845d550a4c49a58c8d23a20f32d01cdda1266a3b674a092d68164730d607b",
+          "home-network": "6ee0e0f9e6103d90dbda0bf5d1075923da2304f49ce596d91440dd9bd3e6b5c3",
+          "desktop-selector": "630603f098bfb037597b18865dded10bec88680c3eeb21723c1bc831dfbd6489",
+          "work-ready": "c5ead6c0ee5784416ff2256ed2c217301adff270989f224c5a3aa9873b3f717a",
+          "work-start": "ae2986063e85a09160539abd97fc2cc4e8e8b195b81d1fc454385b881c80d623",
+          "work-terminal": "56b4331e5d474f944a4708fc1c6d8bf1fa1895708e8d08c8bfeaaaf457172584",
+          "work-network": "be0e460e969972b7fcd85081dbeb59df8722f6f40fe1f2624ba6fab97b256057",
+          "work-minimized": "528c7f7030332f18bd7d0733837b0656c72331d252f4e96f3a6eb94de925ee65",
+          "work-restored": "be0e460e969972b7fcd85081dbeb59df8722f6f40fe1f2624ba6fab97b256057",
+          "work-list-cli-result": "378259e6eaf940cba37637064f98ebdcd5afab186ceea2bcc1122de485df8c00",
+          "return-home-settled": "22e8844fbfb72786db675cc3957bce4ce213c10f2eb6a4bd006dce8b687d17d8",
+          "home-start-after-cycle-settled": "8d7cf73aee03ae78d8335b3a7804c48dc6f6df46aa29897f5f3253fc701b7bbe"
+        }
+      },
+      "shutdown": {
+        "method": "ordinary QMP ACPI powerdown of own test guest",
+        "exit_code": 0,
+        "oom_killed": false,
+        "finished_utc": "2026-11-29T23:35:27.345602199Z"
+      }
+    }
+  ],
+  "source_correspondence": [
+    {
+      "file": "karyo-linux-0.1.0-dev.20261129.3-sources.tar.zst",
+      "bytes": 5376708085,
+      "sha256": "048be230e37a7afb6bc71a3228c9bf72093b26c2c4496f923b338905f6c2ff09"
+    },
+    {
+      "file": "karyo-linux-0.1.0-dev.20261129.4-source-additions.tar.gz",
+      "bytes": 4383985,
+      "sha256": "0935a46839e60c830dd1f09a8bb75eaada0c5b08ccbe9aed684a8ba116067c96"
+    }
+  ],
+  "qa_signature": {
+    "status": "passed",
+    "fingerprint": "46501CCF60FE4A99DD5080A68BB95B601EB19146",
+    "scope": "Independent empty-home verification of the exact exported QA checksum signature; payload hashes were freshly verified before final hardlink preparation",
+    "private_keys_present": false
+  },
+  "public_archive": {
+    "url": "https://openkaryon.github.io/karyo-packages/apt/",
+    "online_publication_unchanged": true,
+    "package_count": 86,
+    "image_source_package": "karyo-linux-archive=0.1.0-1",
+    "new_source_package_published_online": false
+  },
+  "limits": [
+    "Post-splash black interval previously observed under QEMU TCG remains unresolved; this image-composition change does not claim to fix it.",
+    "Fresh installations cover Standard BIOS and Workstation UEFI with stock firmware Secure Boot; not every edition/firmware cross-product or real VMware/hardware.",
+    "No user VPN credentials, private profiles or production signing secrets were used for these installations.",
+    "External IDE readiness and existing vendor-source reproduction limits remain unchanged."
+  ],
+  "uploaded_iso_assets": false,
+  "source_additions_readback": {
+    "status": "passed",
+    "regular_files_read_back_and_sha256_matched": 9,
+    "archive_sha256": "0935a46839e60c830dd1f09a8bb75eaada0c5b08ccbe9aed684a8ba116067c96",
+    "scope": "Independent decompressed member readback against captured original package sources, build receipts and exact public orchestration snapshots; unchanged base companion retains its prior readback evidence"
+  },
+  "status": "both images built and installed; archive acceptance passed; Workstation UI acceptance remains partial",
+  "full_runtime_release_gate_passed": false,
+  "workstation_initial_login_owner_not_identified": true,
+  "apt_test_context": {
+    "standard": "ordinary Home terminal with sudo",
+    "workstation": "ordinary diagnostic TTY with sudo after preserving the initial GUI failure"
+  }
+}

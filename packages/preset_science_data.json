@@ -5,7 +5,7 @@
   },
   "package": {
     "name": "karyo-preset-science-data",
-    "version": "0.1.0-1",
+    "version": "0.1.0-2",
     "architecture": "amd64",
     "maintainer": "Karyo Developers <developers@karyo.invalid>",
     "description": "Karyo Linux science data capabilities",

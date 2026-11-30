@@ -5,7 +5,7 @@
   },
   "package": {
     "name": "karyo-linux-session-policy",
-    "version": "0.1.0-3",
+    "version": "0.1.0-4",
     "architecture": "amd64",
     "maintainer": "Karyo Developers <developers@karyo.invalid>",
     "description": "Initial Karyo Linux owner and main desktop policy",

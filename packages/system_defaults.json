@@ -5,7 +5,7 @@
   },
   "package": {
     "name": "karyo-linux-system-defaults",
-    "version": "0.1.0-1",
+    "version": "0.1.0-2",
     "architecture": "amd64",
     "maintainer": "Karyo Developers <developers@karyo.invalid>",
     "description": "Editable Karyo Linux resolver and compositor selection defaults",

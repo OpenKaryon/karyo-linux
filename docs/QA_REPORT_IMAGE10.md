@@ -1,5 +1,11 @@
 # Image10 development QA checkpoint
 
+> Archived integration notes: third-party names and identifiers have been
+> anonymized. These placeholders are not installable package names, commands
+> or a supported adapter contract. Current generic integration uses private
+> NetworkManager and registered desktop workers.
+
+
 This is local development acceptance, not a production release or channel.
 The current images are version 0.1.0-dev.20261128.2. The prior image8 report is
 retained unchanged in QA_REPORT_IMAGE8.md; its results are not reassigned to

@@ -61,5 +61,6 @@
     "only_owned_route_deleted_and_peer_forwarding_baseline_restored": true,
     "geographical_public_IP_claim": false,
     "private_root_bundle_sha256": "394dc76a218488733b05fb7ae91d739500bbee7e0343994864365004a3b787f3"
-  }
+  },
+  "archive_notice": "Historical observation with anonymized third-party identifiers; not a build input or acceptance of the revised public developer edition"
 }

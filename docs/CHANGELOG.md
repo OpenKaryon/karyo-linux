@@ -1,5 +1,11 @@
 # Development change notes
 
+> Archived integration notes: third-party names and identifiers have been
+> anonymized. These placeholders are not installable package names, commands
+> or a supported adapter contract. Current generic integration uses private
+> NetworkManager and registered desktop workers.
+
+
 These notes describe the current implementation, not an accepted release. The
 final Standard/Workstation virtual matrix has scoped observations; external
 gates and known limits remain explicit. Consult QA_REPORT.md and the resolved

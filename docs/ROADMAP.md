@@ -1,5 +1,11 @@
 # Distribution milestones
 
+> Archived integration notes: third-party names and identifiers have been
+> anonymized. These placeholders are not installable package names, commands
+> or a supported adapter contract. Current generic integration uses private
+> NetworkManager and registered desktop workers.
+
+
 This is a development acceptance map, not a production release declaration.
 The table retains the complete version4 image12 QA matrix and its exact source,
 signature, firmware and installed-session receipts. The later local
@@ -15,7 +21,7 @@ been built or accepted. Recipe selection does not relabel any previous evidence.
 | P2 | Both final image12 hybrid ISOs passed exact contents/source checks and actual BIOS/UEFI live Home; enforced live Secure Boot and automatic virtio DHCP/DNS/HTTPS on UEFI | Real VMware host integration remains an external gate |
 | P3 | Both final editions completed fresh offline BIOS/MBR and UEFI/GPT installs, ISO-free password Home/Terminal, one reboot, retained files and normal shutdown per disk; earlier copied-disk manual cases remain separately bound | Automatic adjacent-OS detection, Windows dual boot and encryption are not accepted |
 | P4 | Packaged defaults, opaque branded installer, GRUB/Plymouth, compact 640x480 help, finite palettes, owner-theme and browser user-choice observations | Long shared-TCG live handoff and intermittent panel/startup issues remain; physical devices require their own evidence |
-| P5 | Final Workstation Home/Work, both Bitwarden empty forms, example_client first setup, kubectl/rootless and stock WireGuard/OpenVPN/external_provider; separate DNS/traffic, disconnect/reconnect, Work exit, late carrier/cycle and saved-client reboot observations | Physical network roaming, unsampled instants and broader provider/account scenarios remain separate; IDE explicitly deferred |
+| P5 | Final Workstation Home/Work, both Bitwarden empty forms, external_provider first setup, kubectl/rootless and stock WireGuard/OpenVPN/external_provider; separate DNS/traffic, disconnect/reconnect, Work exit, late carrier/cycle and saved-client reboot observations | Physical network roaming, unsampled instants and broader provider/account scenarios remain separate; IDE explicitly deferred |
 | P6 | Signed preset install/removal preserves shared dependencies/data; installed signed updates and reboot preserve accounts/configuration/files | Keep each update receipt attached to its actual previous installation and selected package cohort |
 | P7 | Both final image12 ISOs, exact source/notices companion, independent source readback, detached QA signatures and complete stated VM matrix | Final local delivery inventory/export checks are a separate handoff operation; unavailable hardware/Windows gates remain documented |
 

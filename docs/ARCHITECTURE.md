@@ -1,5 +1,11 @@
 # Distribution architecture
 
+> Archived integration notes: third-party names and identifiers have been
+> anonymized. These placeholders are not installable package names, commands
+> or a supported adapter contract. Current generic integration uses private
+> NetworkManager and registered desktop workers.
+
+
 ## Product and mechanism
 
 Debian 13/trixie amd64 is the initial image base. The ordinary Debian kernel,

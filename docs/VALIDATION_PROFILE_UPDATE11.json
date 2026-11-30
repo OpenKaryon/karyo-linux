@@ -73,5 +73,6 @@
     "No NIC; this checks signed file-repository updates and preservation, not automatic DHCP, DNS recovery or VPN traffic",
     "A Work panel Terminal click yielded no observed window; ordinary Start search/Open launched it. The existing panel-launch issue remains open.",
     "New candidate images, physical hardware and Windows host integration retain their own gates"
-  ]
+  ],
+  "archive_notice": "Historical observation with anonymized third-party identifiers; not a build input or acceptance of the revised public developer edition"
 }

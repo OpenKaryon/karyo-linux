@@ -78,7 +78,7 @@
         "bytes": 129552832
       },
       {
-        "file": "apt/pool/main/m/example_client-desktop/example_client-desktop_6.4.0_amd64.deb",
+        "file": "apt/pool/main/m/external_provider-desktop/external_provider-desktop_6.4.0_amd64.deb",
         "bytes": 106454256
       },
       {
@@ -92,5 +92,6 @@
       "https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github",
       "https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages"
     ]
-  }
+  },
+  "archive_notice": "Historical observation with anonymized third-party identifiers; not a build input or acceptance of the revised public developer edition"
 }

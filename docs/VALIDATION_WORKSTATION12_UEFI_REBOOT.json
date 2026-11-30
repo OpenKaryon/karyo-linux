@@ -64,8 +64,8 @@
     "cluster_credentials_or_connection": false,
     "scope": "Actual installed kubectl --client after normal reboot"
   },
-  "example_client": {
-    "package": "example_client-desktop",
+  "external_provider": {
+    "package": "external_provider-desktop",
     "package_version": "6.4.0",
     "ordinary_Work_menu_entry_observed": true,
     "menu_opened_by": "normal Super+S after pointer Start did not show menu",
@@ -74,9 +74,9 @@
     "account_or_server_supplied": false,
     "server_authentication_or_messaging_tested": false,
     "frame_sha256": {
-      "work12sb-uefi-final-work-example_client-search.png": "e7d40c45b4b4c0d7725973ccf00afe36c4c89d684d2bca1fac9dd563d8cbd02d",
-      "work12sb-uefi-final-work-example_client-startup.png": "9aaabd4e1c1fc0bfba292f734a34c31166c94596feda0e48c3a971c9ecc673b7",
-      "work12sb-uefi-final-work-example_client-unconfigured.png": "44f43419b50ba87a139220111d60fdbc6b7260d49c2a00daac557276a11f9f44"
+      "work12sb-uefi-final-work-external_provider-search.png": "e7d40c45b4b4c0d7725973ccf00afe36c4c89d684d2bca1fac9dd563d8cbd02d",
+      "work12sb-uefi-final-work-external_provider-startup.png": "9aaabd4e1c1fc0bfba292f734a34c31166c94596feda0e48c3a971c9ecc673b7",
+      "work12sb-uefi-final-work-external_provider-unconfigured.png": "44f43419b50ba87a139220111d60fdbc6b7260d49c2a00daac557276a11f9f44"
     }
   },
   "normal_shutdown": {
@@ -103,5 +103,6 @@
     "Current installed IPv4 QA only; no physical or Windows-host acceptance",
     "Unconfigured application startup is not an account/server authentication test",
     "Temporary QA signing is not production publisher trust; separate IDE input deferred"
-  ]
+  ],
+  "archive_notice": "Historical observation with anonymized third-party identifiers; not a build input or acceptance of the revised public developer edition"
 }

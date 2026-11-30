@@ -20,11 +20,7 @@
     }
   ],
   "external_inputs": [
-    "development-ide",
-    "work-messaging",
-    "work-mesh-client",
-    "rootless-container-tools",
-    "kubernetes-cli"
+    "development-ide"
   ],
   "output_pattern": "karyo-linux-workstation-<version>-amd64.iso",
   "application_visibility": {

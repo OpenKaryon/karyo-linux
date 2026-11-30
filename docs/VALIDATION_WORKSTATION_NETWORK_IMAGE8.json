@@ -30,5 +30,6 @@
     "QA_route_and_group_removed_and_forwarding_baseline_restored": true
   },
   "raw_endpoint_realm_account_and_network_records": "Retained privately; intentionally absent here",
-  "physical_hardware_and_geographical_public_IP_claims": false
+  "physical_hardware_and_geographical_public_IP_claims": false,
+  "archive_notice": "Historical observation with anonymized third-party identifiers; not a build input or acceptance of the revised public developer edition"
 }

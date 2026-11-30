@@ -1,10 +1,16 @@
 # Source and notice companion inputs
 
+> Archived integration notes: third-party names and identifiers have been
+> anonymized. These placeholders are not installable package names, commands
+> or a supported adapter contract. Current generic integration uses private
+> NetworkManager and registered desktop workers.
+
+
 source_inputs/upstream_companion.json binds the unchanged external binary inputs
 to exact original public source revisions, recursive snapshot archive hashes,
 original packaged notices and complete license-file inventories. It includes
 the Docker engine/CLI, containerd/runc, Buildx/Compose, RootlessKit, bundled tini,
-example_client, Kubernetes and the mesh client. Embedded Go identities, ordinary
+external_provider, Kubernetes and the mesh client. Embedded Go identities, ordinary
 isolated version output and official tag resolution provide the recorded links.
 This does not claim reproduction of a publisher's binary.
 

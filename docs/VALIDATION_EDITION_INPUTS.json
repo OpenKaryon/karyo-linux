@@ -679,7 +679,7 @@
         "bytes": 10653944
       },
       {
-        "file": "example_client-desktop_6.4.0_amd64.deb",
+        "file": "external_provider-desktop_6.4.0_amd64.deb",
         "sha256": "41a3b081deb5756a18b7b8083ddf735219bd4434573f2573a932fc2ce58500e2",
         "bytes": 106454256
       },
@@ -708,5 +708,6 @@
     "Workstation ordinary rootless payload, desktop network/DNS and logout/reboot",
     "Deferred independently maintained IDE package",
     "Release source/notice publication and physical/real-host acceptance"
-  ]
+  ],
+  "archive_notice": "Historical observation with anonymized third-party identifiers; not a build input or acceptance of the revised public developer edition"
 }

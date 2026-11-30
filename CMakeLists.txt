@@ -113,26 +113,6 @@ install(FILES identity/os_release DESTINATION lib
 install(FILES LICENSE docs/RELEASE_IDENTITY.md
     DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-release COMPONENT release-identity)
 
-# Work-only first-login setup uses the original vendor installer as the user.
-install(PROGRAMS platform/karyo-workstation-containers DESTINATION ${CMAKE_INSTALL_BINDIR} COMPONENT workstation-defaults)
-install(FILES platform/rootless_setup.py DESTINATION lib/karyo-linux COMPONENT workstation-defaults)
-install(FILES platform/karyo-workstation-containers.desktop DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/xdg/autostart COMPONENT workstation-defaults)
-install(FILES platform/workstation_rootless_only DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/karyo
-    RENAME workstation-rootless COMPONENT workstation-defaults)
-foreach(unit docker.service docker.socket containerd.service)
-  install(FILES platform/workstation_container_guard.conf DESTINATION lib/systemd/system/${unit}.d
-      RENAME 60-karyo-workstation.conf COMPONENT workstation-defaults)
-endforeach()
-foreach(vendor docker example_client kubernetes)
-  install(FILES platform/workstation_sources/${vendor}.asc DESTINATION ${CMAKE_INSTALL_DATADIR}/keyrings
-      RENAME karyo-upstream-${vendor}.asc COMPONENT workstation-defaults)
-endforeach()
-install(FILES platform/workstation_sources/vendors.sources DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/apt/sources.list.d
-    RENAME karyo-workstation-vendors.sources COMPONENT workstation-defaults)
-if(BUILD_TESTING)
-  add_test(NAME distro-workstation-containers COMMAND ${Python3_EXECUTABLE} -B -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/tests -p test_rootless_setup.py)
-endif()
-
 # Presets are ordinary metapackages. Native APT owns planning and dependencies.
 foreach(preset everyday development science_data ml_ai bioinformatics)
   string(REPLACE "_" "-" preset_binary "${preset}")

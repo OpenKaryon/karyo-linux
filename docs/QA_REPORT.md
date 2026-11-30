@@ -1,5 +1,11 @@
 # Image12 development QA checkpoint
 
+> Archived integration notes: third-party names and identifiers have been
+> anonymized. These placeholders are not installable package names, commands
+> or a supported adapter contract. Current generic integration uses private
+> NetworkManager and registered desktop workers.
+
+
 This is a local development checkpoint, not a production release or channel.
 Both final version4 artifacts and their source/signature set are complete.
 Standard installed observations and Workstation live observations have separate
@@ -155,7 +161,7 @@ expectation is retained alongside the successful private payload and ordinary
 disconnect/public-DNS observations; it is not relabeled as a passing probe or
 called a new product resolver defect.
 
-example_client's ordinary Work menu entry reached Welcome and the empty server
+external_provider's ordinary Work menu entry reached Welcome and the empty server
 form without account/server provisioning. This is startup evidence only.
 The Work dock Terminal and pointer Start observations remain qualified: the
 menu Terminal and normal Super+S path worked, without claiming universal panel

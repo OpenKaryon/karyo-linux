@@ -124,23 +124,6 @@
       "notice_inventory_sha256": "41643c8375180a54dadc8a7d81d47a18434eae96a72b8653ec24c3e67069bf1c"
     },
     {
-      "project": "example_client",
-      "recipe": "source_inputs/upstream/example_client.json",
-      "url": "https://github.com/example_client/desktop.git",
-      "revision": "8bc5c9cad01007142b1a851f59a18508aec0e4e9",
-      "archive": {
-        "file": "source.tar.gz",
-        "sha256": "b7d07ac664ae7ff43f7c078dca26c60d04cef25594a5384351e4de0364402929",
-        "bytes": 3787750
-      },
-      "manifest_sha256": "7ea0675971f52f3aa7f6f6b1688d67694da5d08d0f849549d6037554ee5e1927",
-      "recursive_modules": 1,
-      "members": 844,
-      "unresolved_lfs": false,
-      "notice_files": 2,
-      "notice_inventory_sha256": "f83dd56d6da5cc2f7e4979475f36be54774e8c29dbc1a60a30c2954eca255efb"
-    },
-    {
       "project": "kubernetes",
       "recipe": "source_inputs/upstream/kubernetes.json",
       "url": "https://github.com/kubernetes/kubernetes.git",
@@ -156,23 +139,6 @@
       "unresolved_lfs": false,
       "notice_files": 471,
       "notice_inventory_sha256": "bc9c510ba81c06e9efcbf650530a7bdb2e726dd849d8ae0bc6cd69d5f3932093"
-    },
-    {
-      "project": "external_provider",
-      "recipe": "source_inputs/upstream/external_provider.json",
-      "url": "https://github.com/external_providerio/external_provider.git",
-      "revision": "a48050004588a5651a4191bfa4e363da5ee273a3",
-      "archive": {
-        "file": "source.tar.gz",
-        "sha256": "02c00055063062317f8c47ee55317cc5f694913f0d504009eb4863d3bcfb41c8",
-        "bytes": 9522486
-      },
-      "manifest_sha256": "0b946c2b7214d6a286aa0a3e9233be3017ae1d41cad93c37bc1679272eed112e",
-      "recursive_modules": 1,
-      "members": 3411,
-      "unresolved_lfs": false,
-      "notice_files": 8,
-      "notice_inventory_sha256": "8b01f99fea565a63c0476c32fb29dda4f5d6a2b3d948a89f65c84d9743e9c8ca"
     },
     {
       "project": "tini",
@@ -214,8 +180,8 @@
       "moby",
       "rootlesskit"
     ],
-    "example_client-desktop": [
-      "example_client"
+    "external_provider-desktop": [
+      "external_provider"
     ],
     "kubectl": [
       "kubernetes"
@@ -477,57 +443,57 @@
       ]
     },
     {
-      "package": "example_client-desktop",
-      "artifact": "example_client-desktop_6.4.0_amd64.deb",
+      "package": "external_provider-desktop",
+      "artifact": "external_provider-desktop_6.4.0_amd64.deb",
       "artifact_sha256": "41a3b081deb5756a18b7b8083ddf735219bd4434573f2573a932fc2ce58500e2",
       "notices": [
         {
-          "path": "opt/example_client/LICENSES.chromium.html",
+          "path": "opt/external_provider/LICENSES.chromium.html",
           "sha256": "214152f78cc0b611f63ff8faefcc6670c4605ffbff05f092bb671e6df80ce741",
           "bytes": 5598206
         },
         {
-          "path": "opt/example_client/LICENSE.txt",
+          "path": "opt/external_provider/LICENSE.txt",
           "sha256": "4d93ac3d52a176c37a82bd8366410c42e4af3e8ebd3f7386fb08c1cfbd926cb1",
           "bytes": 11459
         },
         {
-          "path": "opt/example_client/LICENSE.electron.txt",
+          "path": "opt/external_provider/LICENSE.electron.txt",
           "sha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d",
           "bytes": 1096
         },
         {
-          "path": "opt/example_client/resources/app.asar.unpacked/node_modules/cf-prefs/LICENSE",
+          "path": "opt/external_provider/resources/app.asar.unpacked/node_modules/cf-prefs/LICENSE",
           "sha256": "9bd4c33ca6ddc6430aa20b4f6307ab1358b7879e88710730f008152a3f21c4a8",
           "bytes": 1070
         },
         {
-          "path": "opt/example_client/resources/app.asar.unpacked/node_modules/macos-notification-state/node_modules/node-addon-api/LICENSE.md",
+          "path": "opt/external_provider/resources/app.asar.unpacked/node_modules/macos-notification-state/node_modules/node-addon-api/LICENSE.md",
           "sha256": "4fcf69bbecb999ec8fa0ece62bc8934b7cdd45061ac1a8b1939a09be64cd4352",
           "bytes": 1245
         },
         {
-          "path": "opt/example_client/resources/app.asar.unpacked/node_modules/macos-notification-state/LICENSE",
+          "path": "opt/external_provider/resources/app.asar.unpacked/node_modules/macos-notification-state/LICENSE",
           "sha256": "c371ad5f6bed0faf04eda3b45bf3ddb569adef1569c2f0d42b33844ad161a716",
           "bytes": 1081
         },
         {
-          "path": "opt/example_client/resources/app.asar.unpacked/node_modules/registry-js/LICENSE",
+          "path": "opt/external_provider/resources/app.asar.unpacked/node_modules/registry-js/LICENSE",
           "sha256": "371fcc6c09ada2d6103115f65cbe5e892893086c3abe837859753150fcfb808e",
           "bytes": 1092
         },
         {
-          "path": "opt/example_client/resources/app.asar.unpacked/node_modules/windows-focus-assist/node_modules/node-addon-api/LICENSE.md",
+          "path": "opt/external_provider/resources/app.asar.unpacked/node_modules/windows-focus-assist/node_modules/node-addon-api/LICENSE.md",
           "sha256": "4fcf69bbecb999ec8fa0ece62bc8934b7cdd45061ac1a8b1939a09be64cd4352",
           "bytes": 1245
         },
         {
-          "path": "opt/example_client/resources/app.asar.unpacked/node_modules/windows-focus-assist/LICENSE",
+          "path": "opt/external_provider/resources/app.asar.unpacked/node_modules/windows-focus-assist/LICENSE",
           "sha256": "4737f1ceb451b2ccf438941ed02bd9333a4ba3794033023d185837d239555f64",
           "bytes": 1091
         },
         {
-          "path": "opt/example_client/NOTICE.txt",
+          "path": "opt/external_provider/NOTICE.txt",
           "sha256": "78621d952be2c2c4bd44456fea11193e96408bdb0dcc5f7494fb9e8de4249804",
           "bytes": 127120
         }

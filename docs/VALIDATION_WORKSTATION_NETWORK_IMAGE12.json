@@ -175,5 +175,6 @@
     "Reconnect continuity at every instant is not established by sampled observations",
     "Carrier-cycle recovery, UEFI reboot/data and final shutdown remain separate",
     "No physical, Windows-host or production publisher trust qualification"
-  ]
+  ],
+  "archive_notice": "Historical observation with anonymized third-party identifiers; not a build input or acceptance of the revised public developer edition"
 }

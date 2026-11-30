@@ -3,20 +3,26 @@
   "status": "not-resolved",
   "debian_packages": [
     "git",
+    "gcc",
+    "g++",
+    "make",
+    "cmake",
+    "ninja-build",
+    "gdb",
+    "pkg-config",
+    "python3-dev",
     "python3-venv",
-    "uidmap",
-    "slirp4netns"
+    "git-cola",
+    "meld",
+    "sqlite3",
+    "jq"
   ],
   "karyo_inputs": [
     "family-clipboard",
     "work-layout"
   ],
   "external_inputs": [
-    "development-ide",
-    "work-messaging",
-    "work-mesh-client",
-    "rootless-container-tools",
-    "kubernetes-cli"
+    "development-ide"
   ],
   "host_daemons": "do-not-enable-edition-vpn-or-root-container-daemons"
 }

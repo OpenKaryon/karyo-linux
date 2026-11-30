@@ -3,7 +3,7 @@
   "distribution": "trixie",
   "architecture": "amd64",
   "edition": "standard-preview",
-  "version": "0.1.0",
+  "version": "0.1.0-dev.20261130.1",
   "configuration_directory": "live/preview",
   "archive_areas": [
     "main",

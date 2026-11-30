@@ -1,5 +1,11 @@
 # Installing a development image
 
+> Archived integration notes: third-party names and identifiers have been
+> anonymized. These placeholders are not installable package names, commands
+> or a supported adapter contract. Current generic integration uses private
+> NetworkManager and registered desktop workers.
+
+
 This guide describes the intended installation flow. Consult the QA report for
 its exact image hash, edition and observed firmware/install results. An image
 recipe or a successful build is not evidence that its live session or installer
@@ -158,7 +164,7 @@ with SecureBoot1, SetupMode0 and integrity lockdown. Consult QA_REPORT.md for
 the exact hashes and independent Standard/Workstation paths.
 
 Workstation adds Home/Work, one shared application payload with separate state,
-unconfigured Bitwarden in both menus and example_client in Work, kubectl and
+unconfigured Bitwarden in both menus and external_provider in Work, kubectl and
 rootless containers. Its stock WireGuard/OpenVPN/external_provider IPv4 observations cover
 private DNS, actual traffic, selected Work exit, disconnect/reconnect, automatic
 public DNS restoration, one virtual cable cycle and saved-client reboot.

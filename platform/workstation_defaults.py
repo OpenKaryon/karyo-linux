@@ -79,7 +79,7 @@ def initialize(owner, store, provisioner, state):
             raise ValueError('Captured Work account identity changed')
         settings = store.settings(child_name)
         if settings == DesktopSettings():
-            store.save_settings(child_name, replace(settings, workstation=True, vpn='external_provider'))
+            store.save_settings(child_name, replace(settings, workstation=True))
         elif not settings.workstation:
             raise ValueError('Work settings changed before initial preset completion')
     previous['phase'] = 'complete';publish(state, previous)

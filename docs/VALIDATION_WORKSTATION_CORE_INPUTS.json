@@ -126,5 +126,6 @@
   "signed_archive_manifest_sha256": "1990611ec41e521c27e22c1fa678a16c455efd4dcded96c7074acbc8b17356a3",
   "binary_inputs": 55,
   "native_unit_invocation": "27d26f03421646099407e9fa103f6d6d",
-  "scope": "Exact core recipe with policy2 and no deferred IDE; dependency simulation, not actual install or graphical acceptance"
+  "scope": "Exact core recipe with policy2 and no deferred IDE; dependency simulation, not actual install or graphical acceptance",
+  "archive_notice": "Historical observation with anonymized third-party identifiers; not a build input or acceptance of the revised public developer edition"
 }

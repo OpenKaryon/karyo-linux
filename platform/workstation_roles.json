@@ -1,16 +1,12 @@
 {
   "version": 1,
   "applications": {
-    "org.wails.external_provider.desktop": [
+    "git-cola.desktop": [
       "work"
     ],
-    "com.example_client.Desktop.desktop": [
+    "org.gnome.Meld.desktop": [
       "work"
     ]
   },
-  "autostart": {
-    "karyo-workstation-containers.desktop": [
-      "work"
-    ]
-  }
+  "autostart": {}
 }

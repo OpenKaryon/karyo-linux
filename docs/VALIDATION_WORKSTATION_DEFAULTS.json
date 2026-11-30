@@ -22,5 +22,6 @@
     "Per-desktop DNS/exit and GUI on the edition",
     "Additional workstation app input identities",
     "IDE input deferred by user"
-  ]
+  ],
+  "archive_notice": "Historical observation with anonymized third-party identifiers; not a build input or acceptance of the revised public developer edition"
 }

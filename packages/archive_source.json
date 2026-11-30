@@ -5,7 +5,7 @@
   },
   "package": {
     "name": "karyo-linux-archive",
-    "version": "0.1.0-1",
+    "version": "0.1.0-2",
     "architecture": "amd64",
     "maintainer": "Karyo Developers <developers@karyo.invalid>",
     "description": "Editable signed development archive source for Karyo Linux",
@@ -13,7 +13,7 @@
     "depends": [
       "apt",
       "ca-certificates",
-      "karyo-archive-keyring (>= 2026.11.29-1)"
+      "karyo-archive-keyring (>= 2026.11.29-2)"
     ]
   },
   "build": {

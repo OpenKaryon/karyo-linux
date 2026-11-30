@@ -14,12 +14,19 @@ Builder's prepared `site/apt/` directory. The earlier preparation records below
 remain historical; the current deployment is recorded separately.
 
 The development channel is now deployed at
-`https://openkaryon.github.io/karyo-packages/apt/`. It contains 86 packages and
+`https://openkaryon.github.io/karyo-packages/apt/`. The replacement snapshot contains 80 packages and
 uses the permanent identity `Karyo Linux Archive Signing`, without email.
 [The deployment receipt](VALIDATION_APT_CHANNEL_DEPLOYMENT.json) records real
 HTTPS consumer acceptance, source availability and exact publication hashes.
 The [public site](https://openkaryon.github.io/karyo-packages/)
 provides the reviewed keyring bootstrap and opt-in source instructions.
+The current [replacement release](https://github.com/OpenKaryon/karyo-packages/releases/tag/apt-20261130.1)
+contains 60 rebuilt own packages and one complete corresponding-source companion.
+Its signed descriptor and source index identify the exact current hashes. The
+previous pool and source assets were withdrawn after native Debian and Ubuntu
+HTTPS acceptance; refresh cached package indexes before installation. The older
+deployment receipt below is retained as historical evidence, not the current
+cohort inventory.
 
 Actual vault retrieval and independent recovery passed, and signing uses a
 separate subkey-only home. No secret key is present in GitHub or CI. Existing

@@ -55,6 +55,16 @@ and original vendor inputs. Read the [QA checkpoint](docs/QA_REPORT.md),
 [installed profile update](docs/VALIDATION_PROFILE_UPDATE11.json) for their
 different inputs and verification scopes. None implies a production release.
 
+The next local recipes, `0.1.0-dev.20261202.1`, add `karyo-remote` to both
+editions with the matching temporary-desktop compositor and updated shell/session
+packages. The same candidate selects accounts 0.1.3-9 and its matched profile
+service cohort, which adds optional stock Tailscale service contexts and normal
+workspace CLI routing. Upstream client installation remains an independent
+administrator choice; no tailnet identity or credentials are provisioned.
+This prepares VNC presentation and no-login stock-service support; it is not an ISO build
+or an archive publication. The existing image observations above retain their
+original package cohorts.
+
 See also the [development change notes](docs/CHANGELOG.md) and the scoped
 [installer identity checks](docs/VALIDATION_INSTALLER_IDENTITY.json).
 

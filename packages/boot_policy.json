@@ -5,7 +5,7 @@
   },
   "package": {
     "name": "karyo-linux-boot-policy",
-    "version": "0.1.0-4",
+    "version": "0.1.0-5",
     "architecture": "amd64",
     "maintainer": "Karyo Developers <developers@karyo.invalid>",
     "description": "Karyo boot defaults with retained administrator choices",

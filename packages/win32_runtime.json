@@ -5,7 +5,7 @@
   },
   "package": {
     "name": "karyo-linux-win32-runtime",
-    "version": "0.1.0-2",
+    "version": "0.1.0-3",
     "architecture": "amd64",
     "maintainer": "Karyo Developers <developers@karyo.invalid>",
     "description": "Coordinated frozen 32-bit and 64-bit Windows application runtime",

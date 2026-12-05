@@ -5,7 +5,7 @@
   },
   "package": {
     "name": "karyo-preset-development",
-    "version": "0.1.0-2",
+    "version": "0.1.0-3",
     "architecture": "amd64",
     "maintainer": "Karyo Developers <developers@karyo.invalid>",
     "description": "Karyo Linux development capabilities",

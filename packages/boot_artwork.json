@@ -5,7 +5,7 @@
   },
   "package": {
     "name": "karyo-linux-boot-artwork",
-    "version": "0.1.0-5",
+    "version": "0.1.0-6",
     "architecture": "amd64",
     "maintainer": "Karyo Developers <developers@karyo.invalid>",
     "description": "Inactive Karyo GRUB and Plymouth artwork",

@@ -177,3 +177,14 @@ first Karyo graphical entry failed and automatic neighbor GRUB detection was
 absent. The installed Workstation Home/Work upgrade baseline is separate from
 final-image application and active VPN acceptance. Physical hardware, real Windows-host integration and Secure Boot have
 separate gates; ordinary headless VM results do not qualify them.
+
+## Local candidate 2026-12-05
+
+Select the matched workspace account, session, lock, Settings and profile-service
+cohort for encrypted-home lifecycle and unchanged declared native services.
+Encryption remains an optional administrator/distribution choice; the public
+recipes do not provision protected profiles or application credentials.
+
+These version selections are local build inputs. ISO installation and graphical
+acceptance for this candidate are still pending; earlier QA evidence describes
+its original cohorts.

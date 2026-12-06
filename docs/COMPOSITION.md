@@ -45,6 +45,10 @@ applies declared unit masks before first boot and selects the maintained passwor
 PAM profile when encrypted children are declared. It initializes missing global
 fscrypt configuration without replacing an existing administrator file. No command
 text comes from YAML. The runtime package itself performs no install-time action.
+The image stage validates the global v2 configuration and maintained PAM profile;
+it does not claim that the build chroot is an installed filesystem mountpoint.
+Filesystem metadata is initialized at protected workspace setup, including root
+metadata for login protectors when the home directory uses a separate mount.
 
 When Docker's upstream rootless setup tool is installed, an ordinary workstation
 session can perform its first user setup through the packaged autostart entry.

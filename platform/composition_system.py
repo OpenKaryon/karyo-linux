@@ -23,7 +23,8 @@ def masked_units(directory):
 
 def run(argv):
     result = subprocess.run(argv, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                            timeout=60, env={'PATH':'/usr/sbin:/usr/bin:/sbin:/bin','LANG':'C.UTF-8'})
+                            timeout=60, env={'PATH':'/usr/sbin:/usr/bin:/sbin:/bin','LANG':'C.UTF-8',
+                                             'DEBIAN_FRONTEND':'noninteractive'})
     if result.returncode:
         raise ValueError('Composition system prerequisite did not complete')
     return result.stdout
@@ -35,9 +36,16 @@ def image_policy(plan, directory):
     if units:
         run(['/usr/bin/systemctl', 'mask', '--', *units])
     if any(workspace['home_encryption'] == 'fscrypt' for user in plan['users'] for workspace in user['workspaces']):
-        from karyo_profiles.encrypted_home import EncryptedHomes
+        from karyo_profiles.encrypted_home import EncryptedHomes, HomeEncryptionError
         if not Path('/etc/fscrypt.conf').exists():
-            EncryptedHomes.run('setup', '--force', '--quiet')
+            try:
+                EncryptedHomes.run('setup', '--force', '--quiet')
+            except HomeEncryptionError:
+                # fscrypt can write the global configuration before rejecting
+                # a chroot root that is not a mountpoint. This stage needs only
+                # configuration, validated below; filesystem setup is deferred.
+                if not Path('/etc/fscrypt.conf').is_file():
+                    raise
         run(['/usr/sbin/pam-auth-update', '--package', '--disable', 'fscrypt', '--enable', 'karyo-workspace-fscrypt'])
         EncryptedHomes.preflight()
 
@@ -65,8 +73,10 @@ def prepare_storage():
         raise ValueError('Home storage device changed during inspection')
     if Path('/home').stat().st_dev != before.st_rdev or mount.stat().st_dev != before.st_rdev:
         raise ValueError('Home storage mount changed during inspection')
-    metadata = mount / '.fscrypt'
-    if not metadata.exists():
-        EncryptedHomes.run('setup', str(mount), '--force', '--quiet')
-    elif metadata.is_symlink() or not metadata.is_dir() or metadata.stat().st_uid != 0:
-        raise ValueError('Existing filesystem encryption metadata changed')
+    # Login protectors need root metadata even when homes use a separate mount.
+    for filesystem in dict.fromkeys((Path('/'), mount)):
+        metadata = filesystem / '.fscrypt'
+        if not metadata.exists():
+            EncryptedHomes.run('setup', str(filesystem), '--force', '--quiet')
+        elif metadata.is_symlink() or not metadata.is_dir() or metadata.stat().st_uid != 0:
+            raise ValueError('Existing filesystem encryption metadata changed')

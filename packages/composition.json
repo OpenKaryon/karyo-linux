@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "source": {"path": ".."},
+  "package": {
+    "name": "karyo-linux-composition",
+    "version": "0.1.0-2",
+    "architecture": "amd64",
+    "maintainer": "Karyo Developers <developers@karyo.invalid>",
+    "description": "Declarative user, workspace and application setup for Karyo Linux",
+    "section": "admin",
+    "depends": [
+      "python3 (>= 3.12)", "karyo-linux-session-policy (>= 0.1.0-5)",
+      "karyo-profile-runtime (>= 0.1.3-13)", "util-linux", "dpkg"
+    ]
+  },
+  "build": {"directory": ".", "component": "composition"}
+}

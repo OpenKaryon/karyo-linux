@@ -92,6 +92,12 @@ def main():
     parser.parse_args()
     if os.geteuid() != 0:
         parser.exit(1, 'Run initial workstation policy as root\n')
+    composition = Path('/etc/karyo-linux/composition/plan.json')
+    if composition.exists() or composition.is_symlink():
+        # A supplied composition owns account selection, including pending or
+        # interrupted setup. Never create an additional demonstration child.
+        print('Declarative composition selected; demonstration preset skipped')
+        return 0
     try:
         directory = Path('/var/lib/karyo-linux')
         directory.mkdir(mode=0o755, parents=True, exist_ok=True)

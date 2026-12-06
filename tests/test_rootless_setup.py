@@ -5,6 +5,7 @@ from pathlib import Path
 import socket
 import subprocess
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -13,6 +14,24 @@ setup = importlib.util.module_from_spec(spec);spec.loader.exec_module(setup)
 
 
 class ContainerDefaults(unittest.TestCase):
+    def test_opaque_catalog_role_does_not_disable_native_workstation_setup(self):
+        try:
+            from karyo_profiles.model import DesktopSettings
+        except ModuleNotFoundError:
+            self.skipTest('Installed DE profile library is required for eligibility checks')
+        account = SimpleNamespace(pw_name='example-user',pw_dir='/home/example-user')
+        for enabled in (True,False):
+            settings = DesktopSettings(workstation=enabled,application_role='w_example')
+            store = SimpleNamespace(settings=lambda name:settings)
+            with self.subTest(enabled=enabled), patch.object(setup.sys,'argv',['karyo-workstation-containers']), \
+                    patch.object(setup.os,'getuid',return_value=1000), patch.object(setup.os,'geteuid',return_value=1000), \
+                    patch.object(setup.pwd,'getpwuid',return_value=account), patch.object(Path,'is_file',return_value=True), \
+                    patch('karyo_profiles.storage.ConfigStore',return_value=store), \
+                    patch.dict(setup.os.environ,{'HOME':account.pw_dir,'XDG_RUNTIME_DIR':'/run/user/1000'},clear=True), \
+                    patch.object(setup,'initialize',return_value='initialized') as initialize:
+                self.assertEqual(setup.main(),0)
+                self.assertEqual(initialize.call_count,1 if enabled else 0)
+
     def test_existing_context_and_later_choices_are_preserved(self):
         with tempfile.TemporaryDirectory() as folder, patch.dict('os.environ', {}, clear=True):
             home = Path(folder);(home / '.docker').mkdir()

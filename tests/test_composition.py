@@ -1,0 +1,96 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'platform'))
+try:
+    from composition_files import encoded, install_file, private_read
+    from composition_policy import application_policy
+    from composition_runtime import Composition, read_plan
+    from karyo_profiles.credentials import LocalAccount
+except ModuleNotFoundError as error:
+    if error.name not in ('karyo_profiles', 'karyo_profiles.credentials'):
+        raise
+    raise unittest.SkipTest('Composition checks require the installed DE profile library')
+
+
+def workspace(identifier, *, child=False):
+    value = {'id': identifier, 'title': identifier.title(), 'password': 'separate' if child else 'none',
+             'home_encryption': 'fscrypt' if child else 'none', 'on_leave': 'close' if child else 'keep',
+             'workstation': False, 'applications': ['example-tool'], 'desktops': ['Main', 'Notes'],
+             'application_role': 'w_' + identifier}
+    if child:
+        value['account'] = 'example-child'
+    return value
+
+
+def plan():
+    return {'schema': 1, 'users': [{'id': 'owner', 'label': 'Owner', 'account': {'installer': True},
+            'workspaces': [workspace('primary'), workspace('research', child=True)]}],
+            'files': [{'user': 'owner', 'workspace': 'research', 'target': '.config/example/input', 'payload': 'file-0'}],
+            'extensions': []}
+
+
+@unittest.skipUnless(os.name == 'posix' and os.geteuid() == 0, 'Root-owned native composition files')
+class CompositionTest(unittest.TestCase):
+    def test_plan_protection_and_payload_scope_round_trip(self):
+        with tempfile.TemporaryDirectory(dir='/root') as temporary:
+            root = Path(temporary)
+            path = root / 'plan.json'
+            path.write_bytes(encoded(plan()));path.chmod(0o600)
+            self.assertEqual(read_plan(root)['users'][0]['workspaces'][1]['home_encryption'], 'fscrypt')
+            value = plan();value['files'][0]['workspace'] = 'unknown'
+            path.write_bytes(encoded(value))
+            with self.assertRaisesRegex(ValueError, 'file binding'):
+                read_plan(root)
+
+    def test_initial_home_seed_is_private_and_never_replaces_operator_data(self):
+        with tempfile.TemporaryDirectory(dir='/root') as temporary:
+            root = Path(temporary)
+            home = root / 'home';home.mkdir(mode=0o700)
+            account = LocalAccount('example-user', 1000, 1000, str(home), '/bin/bash')
+            os.chown(home, account.uid, account.gid)
+            install_file(account, '.config/example/input', b'initial')
+            target = home / '.config/example/input'
+            self.assertEqual(target.stat().st_mode & 0o777, 0o600)
+            install_file(account, '.config/example/input', b'initial')
+            target.write_bytes(b'operator data')
+            with self.assertRaisesRegex(ValueError, 'conflicts'):
+                install_file(account, '.config/example/input', b'initial')
+            self.assertEqual(target.read_bytes(), b'operator data')
+
+    def test_actual_package_desktop_ids_define_menu_roles(self):
+        value = plan()
+        value['users'][0]['workspaces'][1]['applications'] = ['second-tool']
+        current = {'version': 1, 'applications': {'common.desktop': ['home']}, 'autostart': {}}
+        files = lambda name: ['/usr/share/applications/' + name + '.desktop', '/usr/share/doc/' + name + '/README']
+        result = application_policy(value, current, files)
+        self.assertEqual(result['applications']['example-tool.desktop'], ['w_primary'])
+        self.assertEqual(result['applications']['second-tool.desktop'], ['w_research'])
+        self.assertEqual(result['applications']['common.desktop'], ['w_primary', 'w_research'])
+
+    def test_selected_catalog_and_explicit_hidden_launchers(self):
+        value = plan();value['users'][0]['workspaces'][1]['catalog'] = 'selected'
+        value['application_visibility'] = {'hidden_launchers':['upstream.desktop']}
+        files = lambda name: ['/usr/share/applications/example.desktop']
+        result = application_policy(value,None,files,{'applications':['unselected.desktop','example.desktop','upstream.desktop'], 'autostart':[]})
+        self.assertEqual(result['applications']['unselected.desktop'],['w_primary'])
+        self.assertEqual(result['applications']['example.desktop'],['w_primary','w_research'])
+        self.assertEqual(result['applications']['upstream.desktop'],[])
+
+    def test_pending_creation_is_retained_and_not_adopted(self):
+        with tempfile.TemporaryDirectory(dir='/root') as temporary:
+            root = Path(temporary);directory = root / 'plan';directory.mkdir()
+            (directory / 'plan.json').write_bytes(encoded(plan()));(directory / 'plan.json').chmod(0o600)
+            owner = LocalAccount('example-owner', 1000, 1000, '/home/example-owner', '/bin/bash')
+            engine = Composition(directory, root / 'state', owner, store=object(), accounts=object())
+            user = engine.plan['users'][0];child = user['workspaces'][1]
+            receipt = engine.path(user, child)
+            receipt.write_bytes(encoded({'schema': 1, 'plan': engine.digest, 'phase': 'pending'}));receipt.chmod(0o600)
+            with self.assertRaisesRegex(ValueError, 'administrator review'):
+                engine.child(user, child, owner, password='synthetic only')
+            self.assertEqual(json.loads(private_read(receipt))['phase'], 'pending')

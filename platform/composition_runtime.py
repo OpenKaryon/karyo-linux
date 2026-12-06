@@ -1,0 +1,363 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Apply a generated composition through the maintained DE account APIs."""
+import argparse
+from dataclasses import replace
+import fcntl
+import getpass
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import stat
+import subprocess
+import sys
+
+from karyo_profiles.credentials import LocalAccounts
+from karyo_profiles.management import UserProvisioner
+from karyo_profiles.model import DesktopSettings
+from karyo_profiles.provision import AccountProvisioner, CreationError, LocalBackend
+from karyo_profiles.storage import ConfigStore, trusted_directory
+from composition_files import encoded, install_file, private_read, publish, relative, run_handler
+
+PLAN = Path('/etc/karyo-linux/composition')
+STATE = Path('/var/lib/karyo-linux/composition')
+NAME = re.compile(r'[a-z][a-z0-9_-]{0,30}')
+
+
+def identifier(value):
+    if not isinstance(value, str) or not NAME.fullmatch(value):
+        raise ValueError('Invalid composition identifier')
+    return value
+
+
+def read_plan(directory):
+    value = json.loads(private_read(directory / 'plan.json'))
+    if (not isinstance(value, dict) or not {'schema', 'users', 'files', 'extensions'} <= set(value)
+            or set(value) - {'schema', 'users', 'files', 'extensions', 'application_visibility'} or value['schema'] != 1):
+        raise ValueError('Unsupported installed composition plan')
+    if not isinstance(value['users'], list) or not 1 <= len(value['users']) <= 16:
+        raise ValueError('Invalid composition user list')
+    scopes, users, accounts, installer = set(), set(), set(), 0
+    for user in value['users']:
+        if set(user) != {'id', 'label', 'account', 'workspaces'}:
+            raise ValueError('Invalid composition user')
+        identifier(user['id'])
+        if user['id'] in users:
+            raise ValueError('Duplicate composition user')
+        users.add(user['id'])
+        account = user['account']
+        if account == {'installer': True}:
+            installer += 1
+        elif set(account) != {'name', 'administrator'} or type(account['administrator']) is not bool:
+            raise ValueError('Invalid composition account')
+        else:
+            identifier(account['name'])
+            if account['name'] in accounts:
+                raise ValueError('Duplicate composition account')
+            accounts.add(account['name'])
+        if not isinstance(user['workspaces'], list) or not 1 <= len(user['workspaces']) <= 32:
+            raise ValueError('Invalid composition workspace list')
+        for index, workspace in enumerate(user['workspaces']):
+            required = {'id', 'title', 'password', 'home_encryption', 'on_leave', 'workstation',
+                        'applications', 'desktops', 'application_role'} | ({'account'} if index else set())
+            if set(workspace) - {'catalog'} != required:
+                raise ValueError('Invalid composition workspace')
+            if workspace.get('catalog','inherit') not in ('inherit','selected'):
+                raise ValueError('Invalid workspace application catalog')
+            identifier(workspace['id'])
+            key = (user['id'], workspace['id'])
+            if key in scopes:
+                raise ValueError('Duplicate composition workspace')
+            scopes.add(key)
+            if index:
+                identifier(workspace['account'])
+                if workspace['account'] in accounts:
+                    raise ValueError('Duplicate composition account')
+                accounts.add(workspace['account'])
+            if (workspace['password'] not in ('none', 'home', 'separate')
+                    or workspace['home_encryption'] not in ('none', 'fscrypt')
+                    or workspace['on_leave'] not in ('keep', 'close')
+                    or type(workspace['workstation']) is not bool
+                    or workspace['home_encryption'] == 'fscrypt' and workspace['password'] != 'separate'
+                    or not index and (workspace['password'], workspace['home_encryption'], workspace['on_leave'], workspace['workstation'])
+                    != ('none', 'none', 'keep', False)):
+                raise ValueError('Invalid composition protection policy')
+            DesktopSettings(application_role=workspace['application_role'])
+            desktops = workspace['desktops']
+            if not isinstance(desktops, list) or not 1 <= len(desktops) <= 32 or len(set(desktops)) != len(desktops):
+                raise ValueError('Invalid composition desktop list')
+            from karyo_profiles.model import label
+            label(workspace['title'])
+            for item in desktops:
+                label(item)
+    if installer != 1:
+        raise ValueError('Composition requires one installer account')
+    if len(scopes) > 32:
+        raise ValueError('Composition supports at most 32 workspace menu roles')
+    targets = set()
+    if not isinstance(value['files'], list) or len(value['files']) > 512:
+        raise ValueError('Invalid composition file list')
+    for entry in value['files']:
+        if set(entry) != {'user', 'workspace', 'target', 'payload'} or (entry['user'], entry['workspace']) not in scopes:
+            raise ValueError('Invalid composition file binding')
+        relative(entry['target'])
+        if not isinstance(entry['payload'], str) or not re.fullmatch(r'file-[0-9]{1,3}', entry['payload']):
+            raise ValueError('Invalid composition payload')
+        key = (entry['user'], entry['workspace'], entry['target'])
+        if key in targets:
+            raise ValueError('Duplicate composition file target')
+        targets.add(key)
+    if not isinstance(value['extensions'], list) or len(value['extensions']) > 128:
+        raise ValueError('Invalid composition extensions')
+    for entry in value['extensions']:
+        if (set(entry) != {'user', 'workspace', 'package', 'handler', 'input'}
+                or (entry['user'], entry['workspace'], entry['input']) not in targets):
+            raise ValueError('Extension requires an explicit workspace input')
+    return value
+
+
+def identity(account):
+    info = Path(account.home).lstat()
+    if (not stat.S_ISDIR(info.st_mode) or info.st_uid != account.uid or info.st_gid != account.gid
+            or info.st_mode & 0o077):
+        raise ValueError('Captured composition home ownership changed')
+    return {'name': account.name, 'uid': account.uid, 'gid': account.gid, 'home': account.home,
+            'device': info.st_dev, 'inode': info.st_ino}
+
+
+class PreparedUserBackend(LocalBackend):
+    def __init__(self, callback):
+        super().__init__()
+        self.callback = callback
+
+    def activate_user(self, pending, password):
+        self.callback(pending.account)
+        super().activate_user(pending, password)
+
+
+class Composition:
+    def __init__(self, directory, state, owner, *, store=None, accounts=None, handler=run_handler):
+        self.directory, self.state, self.owner = Path(directory), Path(state), owner
+        self.plan = read_plan(self.directory)
+        self.store = store if store is not None else ConfigStore()
+        self.accounts = accounts if accounts is not None else LocalAccounts()
+        self.handler = handler
+        self.digest = hashlib.sha256(encoded(self.plan)).hexdigest()
+        descriptor = trusted_directory(self.state, create=True)
+        os.fchmod(descriptor, 0o700)
+        os.close(descriptor)
+
+    def prepare_home(self, user, workspace, account):
+        key = user['id'], workspace['id']
+        # A fresh protected home reaches this callback while its fscrypt key is
+        # open. Do not write through the encrypted directory after add() returns.
+        for item in self.plan['files']:
+            if (item['user'], item['workspace']) == key:
+                install_file(account, item['target'], private_read(self.directory / 'payload' / item['payload']))
+        install_file(account, '.config/karyo/desktops.json', encoded(workspace['desktops']))
+        for item in self.plan['extensions']:
+            if (item['user'], item['workspace']) == key:
+                self.handler(item, account)
+
+    def path(self, user, workspace):
+        return self.state / (user['id'] + '.' + workspace['id'] + '.json')
+
+    def receipt(self, user, workspace):
+        path = self.path(user, workspace)
+        if not path.exists():
+            return None
+        value = json.loads(private_read(path))
+        if value.get('schema') != 1 or value.get('plan') != self.digest:
+            raise ValueError('Existing composition needs an explicit administrator migration')
+        return value
+
+    def verify_receipt(self, receipt, owner=None):
+        account = self.accounts.account(receipt['account']['name'])
+        if identity(account) != receipt['account']:
+            raise ValueError('Captured composition account identity changed')
+        with self.store.locked():
+            mapping = self.store.ownership()
+            if owner is None:
+                if mapping.owner(account.name) != account.name:
+                    raise ValueError('Independent person became a child workspace')
+            elif mapping.owner(account.name) != owner.name or receipt.get('owner_uid') != owner.uid:
+                raise ValueError('Captured workspace family changed')
+        return account
+
+    def finish(self, user, workspace, account, receipt):
+        with self.store.locked():
+            before = self.store.settings(account.name)
+            expected = DesktopSettings(password=workspace['password'],
+                home_encryption=workspace['home_encryption'], on_leave=workspace['on_leave'],
+                application_role=workspace['application_role'], workstation=workspace['workstation'])
+            allowed = (expected, replace(expected, workstation=False))
+            if workspace is user['workspaces'][0]:
+                allowed += (DesktopSettings(),)
+            if before not in allowed:
+                raise ValueError('Workspace settings changed during initial composition')
+            self.store.save_settings(account.name, expected)
+            self.store.save_workspace_name(account.name, workspace['title'])
+        receipt.update(phase='complete', account=identity(account))
+        publish(self.path(user, workspace), receipt)
+        return account
+
+    def main_account(self, user, *, password=None):
+        workspace = user['workspaces'][0]
+        previous = self.receipt(user, workspace)
+        if previous:
+            if previous.get('phase') not in ('created', 'complete'):
+                raise ValueError('Interrupted user creation needs administrator review')
+            account = self.verify_receipt(previous)
+            if user['account'] == {'installer': True} and account != self.owner:
+                raise ValueError('Installer owner identity changed')
+            return account if previous['phase'] == 'complete' else self.finish(user, workspace, account, previous)
+        intent = {'schema': 1, 'plan': self.digest, 'phase': 'pending'}
+        if user['account'] == {'installer': True}:
+            account = self.owner
+            with self.store.locked():
+                if self.store.ownership().family(account.name) != (account.name,):
+                    raise ValueError('Existing owner family requires explicit migration')
+            descriptor = os.open(account.home, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+            try:
+                info = os.fstat(descriptor)
+                if info.st_uid != account.uid or info.st_gid != account.gid or info.st_mode & 0o022:
+                    raise ValueError('Initial owner home ownership changed')
+                os.fchmod(descriptor, 0o700)
+            finally:
+                os.close(descriptor)
+            identity(account)
+            publish(self.path(user, workspace), intent)
+            self.prepare_home(user, workspace, account)
+        else:
+            if password is None:
+                return None
+            publish(self.path(user, workspace), intent)
+            try:
+                account = UserProvisioner(self.store, PreparedUserBackend(
+                    lambda account: self.prepare_home(user, workspace, account))).add(
+                    self.owner.uid, user['label'], name=user['account']['name'], password=password,
+                    administrator=user['account']['administrator'])
+            except CreationError as error:
+                if not error.retained:
+                    self.path(user, workspace).unlink()
+                raise
+        intent.update(phase='created', account=identity(account))
+        publish(self.path(user, workspace), intent)
+        return self.finish(user, workspace, account, intent)
+
+    def child(self, user, workspace, owner, *, password=None):
+        previous = self.receipt(user, workspace)
+        if previous:
+            if previous.get('phase') not in ('created', 'complete'):
+                raise ValueError('Interrupted workspace creation needs administrator review')
+            account = self.verify_receipt(previous, owner)
+            return account if previous['phase'] == 'complete' else self.finish(user, workspace, account, previous)
+        if workspace['password'] == 'separate' and password is None:
+            return None
+        if workspace['home_encryption'] == 'fscrypt':
+            from composition_system import prepare_storage
+            prepare_storage()
+        intent = {'schema': 1, 'plan': self.digest, 'phase': 'pending', 'owner_uid': owner.uid}
+        publish(self.path(user, workspace), intent)
+        try:
+            account = AccountProvisioner(self.store, prepare_home=lambda account:
+                self.prepare_home(user, workspace, account)).add(owner.uid, workspace['title'],
+                name=workspace['account'], protection=workspace['password'], password=password,
+                home_encryption=workspace['home_encryption'], on_leave=workspace['on_leave'],
+                application_role=workspace['application_role'])
+        except CreationError as error:
+            if not error.retained:
+                self.path(user, workspace).unlink()
+            raise
+        intent.update(phase='created', account=identity(account))
+        publish(self.path(user, workspace), intent)
+        return self.finish(user, workspace, account, intent)
+
+    def initialize(self):
+        pending = 0
+        for user in self.plan['users']:
+            owner = self.main_account(user)
+            if owner is None:
+                pending += len(user['workspaces'])
+                continue
+            for workspace in user['workspaces'][1:]:
+                if self.child(user, workspace, owner) is None:
+                    pending += 1
+        from composition_policy import apply_policy
+        apply_policy(self.plan, self.directory, self.state, self.digest)
+        return {'status': 'initialized', 'pending_passwords': pending}
+
+    def configure(self, user_id, workspace_id, password):
+        user = next((item for item in self.plan['users'] if item['id'] == user_id), None)
+        if user is None:
+            raise ValueError('Unknown composition user')
+        workspace = next((item for item in user['workspaces'] if item['id'] == workspace_id), None)
+        if workspace is None:
+            raise ValueError('Unknown composition workspace')
+        if workspace is user['workspaces'][0]:
+            account = self.main_account(user, password=password)
+        else:
+            owner = self.main_account(user)
+            if owner is None:
+                raise ValueError('Configure the independent person before its child workspace')
+            account = self.child(user, workspace, owner, password=password)
+        self.initialize()
+        return {'status': 'configured', 'uid': account.uid}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument('operation', choices=('initialize', 'configure', 'apply-system'))
+    parser.add_argument('--user')
+    parser.add_argument('--workspace')
+    parser.add_argument('--password-stdin', action='store_true')
+    args = parser.parse_args()
+    if os.geteuid() != 0:
+        parser.exit(1, 'Run installed composition setup through sudo\n')
+    if not (PLAN / 'plan.json').exists():
+        if args.operation == 'initialize':
+            return 0
+        parser.exit(1, 'No installed composition plan\n')
+    try:
+        if args.operation == 'apply-system':
+            if args.user or args.workspace or args.password_stdin:
+                raise ValueError('System policy has no account arguments')
+            from composition_system import image_policy
+            image_policy(read_plan(PLAN), PLAN)
+            return 0
+        from owner_policy import CONFIG, account, read_owner
+        if CONFIG.exists() or CONFIG.is_symlink():
+            selected = account(read_owner())
+        else:
+            tokens = shlex.split(Path('/proc/cmdline').read_text())
+            if 'boot=live' not in tokens:
+                raise ValueError('Initial composition owner has not been configured')
+            names = [item.partition('=')[2] for item in tokens if item.startswith(('username=', 'live-config.username='))]
+            selected = account(names[-1] if names else 'user')
+        owner = LocalAccounts().by_uid(selected.pw_uid)
+        with open('/run/lock/karyo-composition.lock', 'a') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            engine = Composition(PLAN, STATE, owner)
+            if args.operation == 'configure':
+                if args.user is None or args.workspace is None:
+                    raise ValueError('Select the declared user and workspace')
+                if args.password_stdin:
+                    from karyo_profiles.entrypoints import read_password
+                    password = read_password()
+                else:
+                    password = getpass.getpass('New password (also unlocks encrypted files): ')
+                    if password != getpass.getpass('Repeat new password: '):
+                        raise ValueError('The passwords do not match')
+                result = engine.configure(args.user, args.workspace, password)
+                password = None
+            else:
+                if args.user or args.workspace or args.password_stdin:
+                    raise ValueError('Initialize has no password arguments')
+                result = engine.initialize()
+            print(json.dumps(result))
+        return 0
+    except (OSError, ValueError, RuntimeError, KeyError, TypeError, subprocess.SubprocessError):
+        print('Composition setup needs administrator review; existing data was retained. No password was logged.', file=sys.stderr)
+        return 1

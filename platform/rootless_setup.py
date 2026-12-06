@@ -59,10 +59,13 @@ def main():
         uid = os.getuid()
         if uid != os.geteuid() or not 1000 <= uid < 65534:
             raise ValueError('Container setup needs an ordinary Work account')
-        from karyo_profiles.application_catalog import role_for
         from karyo_profiles.storage import ConfigStore
         account = pwd.getpwuid(uid)
-        if role_for(ConfigStore(), account.pw_name) != 'work':
+        # A generated catalog has its own opaque role. The native workstation
+        # setting, rather than a cosmetic catalog name, selects container setup.
+        if not ConfigStore().settings(account.pw_name).workstation:
+            return 0
+        if not Path('/usr/bin/dockerd-rootless-setuptool.sh').is_file():
             return 0
         home = Path(account.pw_dir);runtime = Path('/run/user') / str(uid)
         if os.environ.get('HOME') != str(home) or os.environ.get('XDG_RUNTIME_DIR') != str(runtime):

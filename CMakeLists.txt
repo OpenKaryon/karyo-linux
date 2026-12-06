@@ -148,3 +148,21 @@ install(FILES archive/karyo.sources DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/apt/
     COMPONENT archive-source)
 install(FILES LICENSE docs/APT_CHANNEL.md docs/ARCHIVE_SIGNING_IDENTITY.md
     DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-archive COMPONENT archive-source)
+
+# Only generated root-owned plans activate this optional generic frontend.
+install(PROGRAMS platform/karyo-linux-composition DESTINATION ${CMAKE_INSTALL_SBINDIR} COMPONENT composition)
+install(FILES platform/composition_runtime.py platform/composition_files.py platform/composition_policy.py platform/composition_system.py
+    DESTINATION lib/karyo-linux COMPONENT composition)
+install(PROGRAMS platform/karyo-workstation-containers DESTINATION ${CMAKE_INSTALL_BINDIR} COMPONENT composition)
+install(FILES platform/rootless_setup.py DESTINATION lib/karyo-linux COMPONENT composition)
+install(FILES platform/karyo-workstation-containers.desktop DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/xdg/autostart COMPONENT composition)
+foreach(unit karyo-linux-prepare.service karyo-live-prepare.service)
+  install(FILES platform/composition_prepare.conf DESTINATION lib/systemd/system/${unit}.d
+      RENAME 30-composition.conf COMPONENT composition)
+endforeach()
+install(FILES LICENSE docs/COMPOSITION.md
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-composition COMPONENT composition)
+if(BUILD_TESTING)
+  add_test(NAME distro-composition COMMAND ${Python3_EXECUTABLE} -B -m unittest discover
+      -s ${CMAKE_CURRENT_SOURCE_DIR}/tests -p test_composition.py)
+endif()

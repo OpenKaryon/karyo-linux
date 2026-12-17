@@ -106,8 +106,11 @@ def read_plan(directory):
         if not isinstance(entry['payload'], str) or not re.fullmatch(r'file-[0-9]{1,3}', entry['payload']):
             raise ValueError('Invalid composition payload')
         key = (entry['user'], entry['workspace'], entry['target'])
-        if key in targets:
-            raise ValueError('Duplicate composition file target')
+        target = key[2]
+        existing = [path for user, workspace, path in targets if (user, workspace) == key[:2]]
+        for other in ['.config/karyo/desktops.json', *existing]:
+            if target == other or target.startswith(other + '/') or other.startswith(target + '/'):
+                raise ValueError('Conflicting composition file tree')
         targets.add(key)
     if not isinstance(value['extensions'], list) or len(value['extensions']) > 128:
         raise ValueError('Invalid composition extensions')
@@ -206,6 +209,16 @@ class Composition:
     def main_account(self, user, *, password=None):
         workspace = user['workspaces'][0]
         previous = self.receipt(user, workspace)
+        if previous and previous.get('phase') == 'seeding' and user['account'] == {'installer': True}:
+            # Only the installer owner existed before this operation. Recheck
+            # identity and replay exact files, never a package handler.
+            account = self.verify_receipt(previous)
+            if account != self.owner or any((item['user'], item['workspace']) == (user['id'], workspace['id'])
+                                            for item in self.plan['extensions']):
+                raise ValueError('Interrupted owner setup needs administrator review')
+            self.prepare_home(user, workspace, account)
+            previous['phase'] = 'created'
+            publish(self.path(user, workspace), previous)
         if previous:
             if previous.get('phase') not in ('created', 'complete'):
                 raise ValueError('Interrupted user creation needs administrator review')
@@ -227,7 +240,7 @@ class Composition:
                 os.fchmod(descriptor, 0o700)
             finally:
                 os.close(descriptor)
-            identity(account)
+            intent.update(phase='seeding', account=identity(account))
             publish(self.path(user, workspace), intent)
             self.prepare_home(user, workspace, account)
         else:

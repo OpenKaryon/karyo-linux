@@ -82,6 +82,42 @@ class CompositionTest(unittest.TestCase):
         self.assertEqual(result['applications']['example.desktop'],['w_primary','w_research'])
         self.assertEqual(result['applications']['upstream.desktop'],[])
 
+    def test_conflicts_stop_before_state_creation(self):
+        with tempfile.TemporaryDirectory(dir='/root') as temporary:
+            root = Path(temporary)
+            path = root/'plan.json'
+            for names in (('.config',), ('a/b','a'), ('a','a/b'), ('.config/karyo/desktops.json',)):
+                value = plan()
+                value['files'] = [dict(value['files'][0], target=name) for name in names]
+                path.write_bytes(encoded(value));path.chmod(0o600)
+                with self.assertRaisesRegex(ValueError, 'file tree'):
+                    Composition(root, root/'state', None)
+                self.assertFalse((root/'state').exists())
+
+    def test_owner_file_retry_is_bound_to_original_account(self):
+        from unittest.mock import Mock, patch
+        from contextlib import nullcontext
+        from karyo_profiles.model import Ownership, DesktopSettings
+        with tempfile.TemporaryDirectory(dir='/root') as temporary:
+            root = Path(temporary)
+            value = plan();value['files'] = []
+            path = root/'plan.json'
+            path.write_bytes(encoded(value));path.chmod(0o600)
+            home = root/'home';home.mkdir(mode=0o700);os.chown(home, 1000, 1000)
+            owner = LocalAccount('example-owner', 1000, 1000, str(home), '/bin/bash')
+            store, accounts = Mock(), Mock()
+            store.locked.side_effect = nullcontext
+            store.ownership.return_value = Ownership()
+            store.settings.return_value = DesktopSettings()
+            accounts.account.return_value = owner
+            engine = Composition(root, root/'state', owner, store=store, accounts=accounts)
+            user = engine.plan['users'][0]
+            with patch.object(engine, 'prepare_home', side_effect=OSError('interrupted')):
+                with self.assertRaises(OSError):engine.main_account(user)
+            self.assertEqual(engine.main_account(user), owner)
+            self.assertTrue((home/'.config/karyo/desktops.json').is_file())
+            self.assertEqual(engine.receipt(user,user['workspaces'][0])['phase'], 'complete')
+
     def test_pending_creation_is_retained_and_not_adopted(self):
         with tempfile.TemporaryDirectory(dir='/root') as temporary:
             root = Path(temporary);directory = root / 'plan';directory.mkdir()

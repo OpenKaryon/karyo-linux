@@ -131,6 +131,41 @@ class CompositionTest(unittest.TestCase):
             self.assertTrue((home/'.config/karyo/desktops.json').is_file())
             self.assertEqual(engine.receipt(user,user['workspaces'][0])['phase'], 'complete')
 
+    def test_external_files_wait_for_matching_export_and_open_home(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory(dir='/root') as temporary:
+            root = Path(temporary)
+            directory, state, seeds, home = [root/name for name in ('media','state','external','home')]
+            for folder in (directory, seeds, home):
+                folder.mkdir(mode=0o700)
+            os.chown(home, 1000, 1000)
+            value = plan()
+            value['files'][0]['external'] = True
+            path = directory/'plan.json'
+            path.write_bytes(encoded(value));path.chmod(0o600)
+            owner = LocalAccount('example-owner', 1000, 1000, str(home), '/bin/bash')
+            engine = Composition(directory, state, owner)
+            user = engine.plan['users'][0];child = user['workspaces'][1]
+            self.assertIsNone(engine.child(user, child, owner, password='fixture'))
+            self.assertFalse(engine.path(user, child).exists())
+            seed = seeds/'file-0'
+            seed.write_bytes(b'EXTERNAL_FIXTURE');seed.chmod(0o600)
+            binding = seeds/'binding.json'
+            receipt = {'schema':1, 'files':['file-0'], 'plan':'wrong'}
+            binding.write_bytes(encoded(receipt));binding.chmod(0o600)
+            with self.assertRaisesRegex(ValueError, 'match'):
+                Composition(directory, state, owner, seed_directory=seeds)
+            receipt['plan'] = engine.digest
+            binding.write_bytes(encoded(receipt))
+            with patch('composition_runtime.private_read', wraps=private_read) as reads:
+                engine = Composition(directory, state, owner, seed_directory=seeds)
+                self.assertNotIn(seed, [call.args[0] for call in reads.call_args_list])
+                engine.prepare_home(user, child, owner)
+                self.assertIn(seed, [call.args[0] for call in reads.call_args_list])
+            self.assertEqual((home/'.config/example/input').read_bytes(), b'EXTERNAL_FIXTURE')
+            for tree in (state, directory):
+                self.assertFalse(any(b'EXTERNAL_FIXTURE' in p.read_bytes() for p in tree.rglob('*') if p.is_file()))
+
     def test_pending_creation_is_retained_and_not_adopted(self):
         with tempfile.TemporaryDirectory(dir='/root') as temporary:
             root = Path(temporary);directory = root / 'plan';directory.mkdir()

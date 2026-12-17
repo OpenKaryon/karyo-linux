@@ -3,7 +3,7 @@
   "source": {"path": ".."},
   "package": {
     "name": "karyo-linux-composition",
-    "version": "0.1.0-2",
+    "version": "0.1.0-3",
     "architecture": "amd64",
     "maintainer": "Karyo Developers <developers@karyo.invalid>",
     "description": "Declarative user, workspace and application setup for Karyo Linux",

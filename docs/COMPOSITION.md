@@ -86,3 +86,20 @@ Account initialization and application visibility are installed-system operation
 Only the installed preparation service requests them. A live boot skips even
 a retained legacy initialization request, preserving the installer launcher and
 temporary home. The fixed image policy hook still runs during image creation.
+
+## External files
+
+A plan with external slots requires the separate Builder export. Keep the
+plaintext export off the installation medium and outside build artifacts.
+Use a trusted root-only directory on temporary memory-backed storage with
+mode 0700 and root-owned files with mode 0600. The binding is a consistency
+check, not a signature. Discard the export after the final setup.
+
+    sudo karyo-linux-composition initialize --seed-directory /run/seeds
+    sudo karyo-linux-composition configure --user owner --workspace research --seed-directory /run/seeds
+
+Without the matching export the runtime defers affected new accounts and
+workspaces. File data is read at the home preparation callback. For encrypted
+workspaces this occurs while the new home is unlocked. Completed receipts
+do not need the export on later boots. Older images that already contained
+plaintext payloads require replacement. This does not erase historical copies.

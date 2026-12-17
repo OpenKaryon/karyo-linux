@@ -100,7 +100,9 @@ def read_plan(directory):
     if not isinstance(value['files'], list) or len(value['files']) > 512:
         raise ValueError('Invalid composition file list')
     for entry in value['files']:
-        if set(entry) != {'user', 'workspace', 'target', 'payload'} or (entry['user'], entry['workspace']) not in scopes:
+        if (set(entry) - {'external'} != {'user', 'workspace', 'target', 'payload'}
+                or ('external' in entry and entry['external'] is not True)
+                or (entry['user'], entry['workspace']) not in scopes):
             raise ValueError('Invalid composition file binding')
         relative(entry['target'])
         if not isinstance(entry['payload'], str) or not re.fullmatch(r'file-[0-9]{1,3}', entry['payload']):
@@ -141,16 +143,44 @@ class PreparedUserBackend(LocalBackend):
 
 
 class Composition:
-    def __init__(self, directory, state, owner, *, store=None, accounts=None, handler=run_handler):
+    def __init__(self, directory, state, owner, *, store=None, accounts=None, handler=run_handler, seed_directory=None):
         self.directory, self.state, self.owner = Path(directory), Path(state), owner
         self.plan = read_plan(self.directory)
         self.store = store if store is not None else ConfigStore()
         self.accounts = accounts if accounts is not None else LocalAccounts()
         self.handler = handler
         self.digest = hashlib.sha256(encoded(self.plan)).hexdigest()
+        self.seeds = None
+        self.external = {(entry['user'], entry['workspace']) for entry in self.plan['files']
+                         if entry.get('external')}
+        if seed_directory is not None:
+            self.seeds = Path(seed_directory)
+            self.check_export()
         descriptor = trusted_directory(self.state, create=True)
         os.fchmod(descriptor, 0o700)
         os.close(descriptor)
+
+    def check_export(self):
+        names = [entry['payload'] for entry in self.plan['files'] if entry.get('external')]
+        if not names or not self.seeds.is_absolute() or len(set(names)) != len(names):
+            raise ValueError('Expected an explicit external file collection')
+        fd = trusted_directory(self.seeds)
+        try:
+            if stat.S_IMODE(os.fstat(fd).st_mode) != 0o700:
+                raise ValueError('External file directory must be private')
+            for name in names:
+                info = os.stat(name, dir_fd=fd, follow_symlinks=False)
+                if (not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_nlink != 1
+                        or stat.S_IMODE(info.st_mode) != 0o600 or info.st_size > 1024 * 1024):
+                    raise ValueError('External files must be private and bounded')
+        finally:
+            os.close(fd)
+        expected = {'schema': 1, 'plan': self.digest, 'files': names}
+        if json.loads(private_read(self.seeds / 'binding.json')) != expected:
+            raise ValueError('External files do not match this installation plan')
+
+    def needs_export(self, user, workspace):
+        return self.seeds is None and (user['id'], workspace['id']) in self.external
 
     def prepare_home(self, user, workspace, account):
         key = user['id'], workspace['id']
@@ -158,7 +188,12 @@ class Composition:
         # open. Do not write through the encrypted directory after add() returns.
         for item in self.plan['files']:
             if (item['user'], item['workspace']) == key:
-                install_file(account, item['target'], private_read(self.directory / 'payload' / item['payload']))
+                source = self.directory / 'payload'
+                if item.get('external'):
+                    if self.seeds is None:
+                        raise ValueError('Supply external files before provisioning this workspace')
+                    source = self.seeds
+                install_file(account, item['target'], private_read(source / item['payload']))
         install_file(account, '.config/karyo/desktops.json', encoded(workspace['desktops']))
         for item in self.plan['extensions']:
             if (item['user'], item['workspace']) == key:
@@ -209,6 +244,8 @@ class Composition:
     def main_account(self, user, *, password=None):
         workspace = user['workspaces'][0]
         previous = self.receipt(user, workspace)
+        if self.needs_export(user, workspace) and (not previous or previous.get('phase') == 'seeding'):
+            return None
         if previous and previous.get('phase') == 'seeding' and user['account'] == {'installer': True}:
             # Only the installer owner existed before this operation. Recheck
             # identity and replay exact files, never a package handler.
@@ -267,6 +304,8 @@ class Composition:
                 raise ValueError('Interrupted workspace creation needs administrator review')
             account = self.verify_receipt(previous, owner)
             return account if previous['phase'] == 'complete' else self.finish(user, workspace, account, previous)
+        if self.needs_export(user, workspace):
+            return None
         if workspace['password'] == 'separate' and password is None:
             return None
         if workspace['home_encryption'] == 'fscrypt':
@@ -289,18 +328,24 @@ class Composition:
         return self.finish(user, workspace, account, intent)
 
     def initialize(self):
-        pending = 0
+        pending = external = 0
         for user in self.plan['users']:
             owner = self.main_account(user)
             if owner is None:
-                pending += len(user['workspaces'])
+                if self.needs_export(user, user['workspaces'][0]):
+                    external += len(user['workspaces'])
+                else:
+                    pending += len(user['workspaces'])
                 continue
             for workspace in user['workspaces'][1:]:
                 if self.child(user, workspace, owner) is None:
-                    pending += 1
+                    if self.needs_export(user, workspace):
+                        external += 1
+                    else:
+                        pending += 1
         from composition_policy import apply_policy
         apply_policy(self.plan, self.directory, self.state, self.digest)
-        return {'status': 'initialized', 'pending_passwords': pending}
+        return {'status': 'initialized', 'pending_passwords': pending, 'pending_external': external}
 
     def configure(self, user_id, workspace_id, password):
         user = next((item for item in self.plan['users'] if item['id'] == user_id), None)
@@ -316,6 +361,8 @@ class Composition:
             if owner is None:
                 raise ValueError('Configure the independent person before its child workspace')
             account = self.child(user, workspace, owner, password=password)
+        if account is None:
+            raise ValueError('Supply the external file collection for this workspace')
         self.initialize()
         return {'status': 'configured', 'uid': account.uid}
 
@@ -325,6 +372,7 @@ def main():
     parser.add_argument('operation', choices=('initialize', 'configure', 'apply-system'))
     parser.add_argument('--user')
     parser.add_argument('--workspace')
+    parser.add_argument('--seed-directory', type=Path)
     parser.add_argument('--password-stdin', action='store_true')
     args = parser.parse_args()
     if os.geteuid() != 0:
@@ -335,7 +383,7 @@ def main():
         parser.exit(1, 'No installed composition plan\n')
     try:
         if args.operation == 'apply-system':
-            if args.user or args.workspace or args.password_stdin:
+            if args.user or args.workspace or args.password_stdin or args.seed_directory:
                 raise ValueError('System policy has no account arguments')
             from composition_system import image_policy
             image_policy(read_plan(PLAN), PLAN)
@@ -350,7 +398,7 @@ def main():
         owner = LocalAccounts().by_uid(selected.pw_uid)
         with open('/run/lock/karyo-composition.lock', 'a') as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            engine = Composition(PLAN, STATE, owner)
+            engine = Composition(PLAN, STATE, owner, seed_directory=args.seed_directory)
             if args.operation == 'configure':
                 if args.user is None or args.workspace is None:
                     raise ValueError('Select the declared user and workspace')

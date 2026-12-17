@@ -34,7 +34,7 @@ def configure(firmware, device=None):
         raise ValueError('The installed GRUB payload version is unavailable')
     selections = (
         'grub-efi-amd64 grub2/update_nvram boolean true\n'
-        'grub-efi-amd64 grub2/force_efi_extra_removable boolean true\n'
+        'grub-efi-amd64 grub2/force_efi_extra_removable boolean false\n'
     ) if firmware == 'efi' else (
         'grub-pc grub-pc/install_devices multiselect ' + device + '\n'
         'grub-pc grub-pc/install_devices_empty boolean false\n'

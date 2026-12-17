@@ -1,5 +1,15 @@
 # Offline installer integration preview
 
+## Current beta restriction
+
+Use only a dedicated disposable disk. Erasing a disk destroys all of its data.
+The layout check runs before the partition jobs and rejects alongside, replace,
+manual and unknown choices. No erase operation is preselected. Existing EFI/BOOT
+trees are preserved. On a fresh ESP the installer seeds a fallback once. Package
+maintenance updates the normal bootloader without requesting extra fallback
+writes. Recheck fallback boot after signed bootloader updates. Shared-disk
+support requires independent boot tests on a disposable disk copy.
+
 The installer component supplies its own fixed Calamares configuration,
 branding and target job. It does not fork Calamares or copy the prototype's
 mount discovery or online bootloader helpers. Configuration lives under

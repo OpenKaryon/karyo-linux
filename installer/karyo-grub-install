@@ -4,8 +4,20 @@
 # signed shim/GRUB installation and its matching removable-media chain.
 set -eu
 target=
+esp=/boot/efi
+next_esp=false
 for argument do
+    if [ "$next_esp" = true ]; then
+        esp=$argument
+        next_esp=false
+        continue
+    fi
     case "$argument" in
+        --efi-directory=*) esp=${argument#*=} ;;
+        --efi-directory) next_esp=true ;;
+        --removable|--force-extra-removable)
+            echo "The installer owns fallback selection" >&2
+            exit 1 ;;
         --target=*) target=${argument#--target=} ;;
     esac
 done
@@ -16,6 +28,14 @@ if [ "$target" = x86_64-efi ]; then
             exit 1
         fi
     done
-    exec /usr/sbin/grub-install --uefi-secure-boot --force-extra-removable "$@"
+    if [ "$next_esp" = true ] || [ "$esp" != /boot/efi ] || ! mountpoint -q "$esp"; then
+        echo "Expected the mounted installation ESP at /boot/efi" >&2
+        exit 1
+    fi
+    # FAT lookup is case-insensitive. Only seed a missing fallback tree.
+    if [ ! -e "$esp/EFI/BOOT" ] && [ ! -L "$esp/EFI/BOOT" ]; then
+        set -- --force-extra-removable "$@"
+    fi
+    exec /usr/sbin/grub-install --uefi-secure-boot "$@"
 fi
 exec /usr/sbin/grub-install "$@"

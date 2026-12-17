@@ -4,8 +4,10 @@
 
 Use only a dedicated disposable disk. Erasing a disk destroys all of its data.
 The layout check runs before the partition jobs and rejects alongside, replace,
-manual and unknown choices. No erase operation is preselected. Existing EFI/BOOT
-trees are preserved. On a fresh ESP the installer seeds a fallback once. Package
+manual and unknown choices. No erase operation is preselected. Erasing a disk
+replaces its EFI system partition too. When installing the loader on an already
+mounted ESP, the wrapper skips the extra fallback copy if EFI/BOOT exists.
+On a fresh ESP the installer seeds a fallback once. Package
 maintenance updates the normal bootloader without requesting extra fallback
 writes. Recheck fallback boot after signed bootloader updates. Shared-disk
 support requires independent boot tests on a disposable disk copy.

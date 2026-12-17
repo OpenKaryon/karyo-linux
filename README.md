@@ -4,8 +4,15 @@ Karyo Linux is a Debian-based operating system with the independently packaged
 Karyo desktop. Standard and Workstation are two edition plans built by the same
 [Karyo Builder](https://github.com/OpenKaryon/karyo-builder).
 
-**Status: both archive-enabled development images `0.1.0-dev.20261129.4`
-are built and installed; Workstation UI acceptance remains partial.**
+**Development only.** Test the current installer on a dedicated empty virtual
+disk. Installation erases the entire selected disk. Manual layouts, partition
+replacement and installation beside another system are disabled. Read the
+[installation guide](docs/INSTALLATION.md) before booting a test image.
+
+## Previous image results
+
+The following observations apply to `0.1.0-dev.20261129.4`. Repeat installation,
+login, workspace switching and update checks on each new candidate.
 Both editions passed exact contents/source checks and fresh offline Calamares
 installation on disposable QEMU disks. Standard used BIOS/MBR; Workstation used
 UEFI/GPT and retained enforced stock-firmware Secure Boot. Both installed systems
@@ -20,7 +27,7 @@ network namespaces, restored a minimized application through its pin and
 completed a switch cycle. The first Work desktop-list request failed before a
 later opening loaded the list; Start also failed to open after returning Home.
 These observations remain open defects, with no root-cause or fix claim.
-Read the [exact new acceptance receipt](docs/VALIDATION_IMAGE16_INSTALLATIONS.json).
+Read the [archived acceptance receipt](docs/VALIDATION_IMAGE16_INSTALLATIONS.json).
 The matched ISO/source set has an independently verified local QA signature;
 this is not a production release or an approval of all runtime gates.
 
@@ -28,8 +35,10 @@ Earlier image12 VPN, reboot, retained-data, rootless and carrier observations
 retain their original inputs and scopes in
 [the network receipt](docs/VALIDATION_WORKSTATION_NETWORK_IMAGE12.json) and
 [the reboot receipt](docs/VALIDATION_WORKSTATION12_UEFI_REBOOT.json).
-They do not replace the new images' partial UI result. Existing post-splash,
+UI acceptance for that build remains partial. Existing post-splash,
 physical-hardware and Windows-host validation limits remain open.
+
+## Project scope
 
 The first base is Debian 13 (trixie), amd64, with the ordinary
 Debian kernel, APT and Debian Live tooling.

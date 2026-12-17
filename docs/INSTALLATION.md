@@ -45,13 +45,22 @@ that failure and calling the original image accepted.
 
 ## Use the installer
 
-Open the installer from the live application menu. It uses the normal privilege
-authorization flow; do not launch a second copy while the first is starting.
-Choose the language, location and keyboard, then inspect the selected disk and
-partition summary before confirming changes. Erase-disk installation removes
-the selected disk contents. Manual partitioning and installation beside an
-existing OS have their own QA gates; consult the report before relying on them.
-Automatic encryption is not enabled in the current configuration.
+Use a new empty virtual disk dedicated to this test. Detach other disks and
+disable physical disk passthrough before booting. The current installer allows
+only **Erase disk**. It deletes every partition on the selected disk, including
+any EFI system partition. Manual partitioning, replacement and installation
+beside another system are disabled.
+
+Open the installer once from the live application menu. Choose the language,
+location and keyboard. Compare the disk model, capacity and layout in the
+summary with the empty disk you created. Cancel if any detail is unexpected.
+
+Ordinary installations do not automatically encrypt homes. A
+[composition](COMPOSITION.md) that requests encrypted workspace homes requires
+a newly formatted ext4 filesystem with encryption support. The workspace
+password also unlocks its files. Keep a separate backup of important data.
+Resetting an account password without the previous password cannot recover
+the encrypted files.
 
 Create the initial account and choose its password. Autologin is a separate
 choice: it does not remove the account password or sudo authorization. The

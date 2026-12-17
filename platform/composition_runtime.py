@@ -340,15 +340,13 @@ def main():
             from composition_system import image_policy
             image_policy(read_plan(PLAN), PLAN)
             return 0
-        from owner_policy import CONFIG, account, read_owner
-        if CONFIG.exists() or CONFIG.is_symlink():
-            selected = account(read_owner())
-        else:
-            tokens = shlex.split(Path('/proc/cmdline').read_text())
-            if 'boot=live' not in tokens:
-                raise ValueError('Initial composition owner has not been configured')
-            names = [item.partition('=')[2] for item in tokens if item.startswith(('username=', 'live-config.username='))]
-            selected = account(names[-1] if names else 'user')
+        if 'boot=live' in shlex.split(Path('/proc/cmdline').read_text()):
+            # Ignore a legacy service drop-in but never provision the live user.
+            if args.operation == 'initialize':
+                return 0
+            raise ValueError('Workspace setup requires the installed system')
+        from owner_policy import account, read_owner
+        selected = account(read_owner())
         owner = LocalAccounts().by_uid(selected.pw_uid)
         with open('/run/lock/karyo-composition.lock', 'a') as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

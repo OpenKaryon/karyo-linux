@@ -82,6 +82,19 @@ class CompositionTest(unittest.TestCase):
         self.assertEqual(result['applications']['example.desktop'],['w_primary','w_research'])
         self.assertEqual(result['applications']['upstream.desktop'],[])
 
+    def test_live_session_never_applies_installed_menu_or_account_policy(self):
+        from unittest.mock import patch
+        import composition_runtime as runtime
+        with tempfile.TemporaryDirectory(dir='/root') as temporary:
+            root = Path(temporary)
+            (root/'plan.json').write_bytes(encoded(plan()))
+            with patch.object(runtime, 'PLAN', root), patch.object(runtime, 'Composition') as engine, \
+                    patch.object(Path, 'read_text', return_value='quiet boot=live username=visitor'):
+                for operation, status in (('initialize', 0), ('configure', 1)):
+                    with patch.object(sys, 'argv', ['composition', operation]):
+                        self.assertEqual(runtime.main(), status)
+                engine.assert_not_called()
+
     def test_conflicts_stop_before_state_creation(self):
         with tempfile.TemporaryDirectory(dir='/root') as temporary:
             root = Path(temporary)

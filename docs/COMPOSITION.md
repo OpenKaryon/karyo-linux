@@ -79,3 +79,10 @@ offline, idempotent import; normal GUI/network activation happens later through 
 Installing this package alone creates no accounts and starts no VPN or importer.
 The prepare services call it only when a generated plan is present. Package and
 native functional checks do not imply an installer or ISO acceptance result.
+
+## Live session
+
+Account initialization and application visibility are installed-system operations.
+Only the installed preparation service requests them. A live boot skips even
+a retained legacy initialization request, preserving the installer launcher and
+temporary home. The fixed image policy hook still runs during image creation.

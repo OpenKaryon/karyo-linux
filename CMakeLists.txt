@@ -156,10 +156,8 @@ install(FILES platform/composition_runtime.py platform/composition_files.py plat
 install(PROGRAMS platform/karyo-workstation-containers DESTINATION ${CMAKE_INSTALL_BINDIR} COMPONENT composition)
 install(FILES platform/rootless_setup.py DESTINATION lib/karyo-linux COMPONENT composition)
 install(FILES platform/karyo-workstation-containers.desktop DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/xdg/autostart COMPONENT composition)
-foreach(unit karyo-linux-prepare.service karyo-live-prepare.service)
-  install(FILES platform/composition_prepare.conf DESTINATION lib/systemd/system/${unit}.d
-      RENAME 30-composition.conf COMPONENT composition)
-endforeach()
+install(FILES platform/composition_prepare.conf DESTINATION lib/systemd/system/karyo-linux-prepare.service.d
+    RENAME 30-composition.conf COMPONENT composition)
 install(FILES LICENSE docs/COMPOSITION.md
     DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-composition COMPONENT composition)
 if(BUILD_TESTING)

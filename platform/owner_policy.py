@@ -65,14 +65,18 @@ def set_owner(name, path=CONFIG, lookup=pwd.getpwnam, reader=read_owner):
 
 def prepare_login():
     tokens = shlex.split(Path('/proc/cmdline').read_text())
-    if 'boot=live' in tokens:
+    live = 'boot=live' in tokens
+    if live:
         choices = [token.partition('=')[2] for token in tokens if token.startswith(('username=', 'live-config.username='))]
         name = choices[-1] if choices else 'user'
     else:
         name = read_owner()
     account(name)
     subprocess.run(['/usr/bin/karyo-profile-runtime', 'enable'], check=True)
-    subprocess.run(['/usr/bin/karyo-main-login', 'enable', name], check=True)
+    login = ['/usr/bin/karyo-main-login', 'enable', name]
+    if not live:
+        login.append('--include-families')
+    subprocess.run(login, check=True)
 
 
 def main():

@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from owner_policy import account, set_owner
+from owner_policy import account, set_owner, prepare_login
 
 
 class OwnerPolicyTest(unittest.TestCase):
@@ -15,6 +15,15 @@ class OwnerPolicyTest(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory();self.addCleanup(temporary.cleanup)
         self.path = Path(temporary.name)/'policy/owner.json'
         self.lookup = lambda name: SimpleNamespace(pw_uid=1003, pw_name=name)
+
+    def test_only_installed_login_includes_registered_families(self):
+        for cmdline, expected in [('quiet', ['firstowner', '--include-families']),
+                                  ('boot=live username=visitor', ['visitor'])]:
+            with self.subTest(cmdline=cmdline), patch.object(Path, 'read_text', return_value=cmdline), \
+                    patch('owner_policy.account'), patch('owner_policy.read_owner', return_value='firstowner'), \
+                    patch('owner_policy.subprocess.run') as run:
+                prepare_login()
+                run.assert_called_with(['/usr/bin/karyo-main-login', 'enable', *expected], check=True)
 
     def initial(self, name):
         # Model the root-owned target on an ordinary test runner. Real package

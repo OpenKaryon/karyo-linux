@@ -5,7 +5,7 @@
   },
   "package": {
     "name": "karyo-linux-installer",
-    "version": "0.1.0-12",
+    "version": "0.1.0-13",
     "architecture": "amd64",
     "maintainer": "Karyo Developers <developers@karyo.invalid>",
     "description": "Offline Karyo Linux Calamares configuration and target handoff",
@@ -28,7 +28,7 @@
       "x11-xserver-utils",
       "xauth",
       "pkexec",
-      "karyo-linux-session-policy",
+      "karyo-linux-session-policy (>= 0.1.0-6)",
       "util-linux-extra",
       "karyo-style",
       "karyo-fonts",

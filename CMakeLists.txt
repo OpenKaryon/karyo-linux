@@ -19,7 +19,7 @@ if(BUILD_TESTING)
 endif()
 
 # Separate installer payload. Installing it performs no disk operation.
-install(DIRECTORY installer/modules/karyo_disk_policy installer/modules/karyo_target installer/modules/karyo_grub_platform DESTINATION lib/calamares/modules COMPONENT installer)
+install(DIRECTORY installer/modules/karyo_ext4 installer/modules/karyo_disk_policy installer/modules/karyo_target installer/modules/karyo_grub_platform DESTINATION lib/calamares/modules COMPONENT installer)
 install(DIRECTORY installer/config/ DESTINATION ${CMAKE_INSTALL_DATADIR}/karyo-linux/installer COMPONENT installer)
 # --config selects the entire Calamares application data directory. Reuse its
 # packaged QML modules without copying or overriding the upstream payload.

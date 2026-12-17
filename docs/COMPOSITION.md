@@ -32,8 +32,11 @@ fallback if fscrypt configuration or filesystem support is unavailable.
 
 The filesystem must already support fscrypt v2. Initial file seeding and handlers
 run while a newly encrypted home is open, before account activation and key lock.
-Runtime does not change encryption features of an existing filesystem. Creating
-installer filesystems with those features is a separate installer integration.
+Runtime does not change encryption features of an existing filesystem. For encrypted
+plans the installer checks that Calamares just formatted the root and any
+separate home partition on a dedicated disk. Before mounting, it checks block
+devices and filesystem UUIDs, enables the ext4 encrypt feature where needed
+and verifies the result. Unconfirmed or reused partitions are rejected.
 Before a new encrypted child is staged, runtime inspects the actual mounted ext4
 device and requires its encrypt feature. It can initialize missing filesystem
 metadata, but feature preparation remains explicit and there is no conversion of

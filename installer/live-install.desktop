@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Install
+Name[ru]=Установить
+Comment=Install Karyo Linux on a disk
+Comment[ru]=Установить Karyo Linux на диск
+Exec=karyo-linux-install
+TryExec=karyo-linux-install
+Icon=/usr/share/karyo-linux/installer/install.svg
+StartupWMClass=calamares
+Terminal=false
+StartupNotify=true

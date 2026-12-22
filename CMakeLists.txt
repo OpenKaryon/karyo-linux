@@ -13,6 +13,8 @@ if(BUILD_TESTING)
   find_package(Python3 3.12 REQUIRED COMPONENTS Interpreter)
   add_test(NAME distro-owner-policy COMMAND ${Python3_EXECUTABLE} -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/tests -p test_owner_policy.py)
   add_test(NAME distro-installer-target COMMAND ${Python3_EXECUTABLE} -B -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/tests -p test_installer_target.py)
+  add_test(NAME distro-live-launcher COMMAND ${Python3_EXECUTABLE} -B
+      ${CMAKE_CURRENT_SOURCE_DIR}/tests/live_launcher.py ${CMAKE_COMMAND} ${CMAKE_CURRENT_BINARY_DIR})
   add_test(NAME distro-boot-palettes COMMAND ${Python3_EXECUTABLE} -B -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/tests -p test_boot_palettes.py)
   add_test(NAME distro-boot-palette-policy COMMAND ${Python3_EXECUTABLE} -B -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/tests -p test_boot_palette_policy.py)
   set_tests_properties(distro-owner-policy PROPERTIES ENVIRONMENT "PYTHONPATH=${CMAKE_CURRENT_SOURCE_DIR}/platform")
@@ -31,6 +33,8 @@ install(PROGRAMS installer/karyo-grub-install DESTINATION libexec/karyo-linux
     RENAME grub-install COMPONENT installer)
 install(FILES installer/karyo-install.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications
     RENAME calamares.desktop COMPONENT installer)
+install(FILES installer/live-install.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/karyo/live-desktop COMPONENT installer)
+install(FILES installer/install.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/karyo-linux/installer COMPONENT installer)
 install(FILES LICENSE docs/OWNER_POLICY.md DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-session-policy COMPONENT session-policy)
 install(FILES LICENSE docs/INSTALLER_PREVIEW.md DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/karyo-linux-installer COMPONENT installer)
 

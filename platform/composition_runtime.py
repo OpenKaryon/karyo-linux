@@ -33,12 +33,15 @@ def identifier(value):
 
 
 def read_plan(directory):
-    value = json.loads(private_read(directory / 'plan.json'))
+    from karyo_profiles.journal import unique_object
+    value = json.loads(private_read(directory / 'plan.json'), object_pairs_hook=unique_object)
     if (not isinstance(value, dict) or not {'schema', 'users', 'files', 'extensions'} <= set(value)
-            or set(value) - {'schema', 'users', 'files', 'extensions', 'application_visibility'} or value['schema'] != 1):
+            or set(value) - {'schema', 'users', 'files', 'extensions', 'application_visibility'}
+            or type(value['schema']) is not int or value['schema'] not in (1, 2)):
         raise ValueError('Unsupported installed composition plan')
     if not isinstance(value['users'], list) or not 1 <= len(value['users']) <= 16:
         raise ValueError('Invalid composition user list')
+    protected = False
     scopes, users, accounts, installer = set(), set(), set(), 0
     for user in value['users']:
         if set(user) != {'id', 'label', 'account', 'workspaces'}:
@@ -62,6 +65,17 @@ def read_plan(directory):
         for index, workspace in enumerate(user['workspaces']):
             required = {'id', 'title', 'password', 'home_encryption', 'on_leave', 'workstation',
                         'applications', 'desktops', 'application_role'} | ({'account'} if index else set())
+            if 'vpn_chain' in workspace:
+                if not index or value['schema'] != 2:
+                    raise ValueError('Protected networks require a version 2 child workspace')
+                try:
+                    from karyo_profiles.chain_provision import ChainSeed
+                    from karyo_profiles.vpn_chain import ChainPolicy
+                except ImportError:
+                    raise ValueError('Install a desktop owner with protected provisioning support') from None
+                ChainPolicy.parse(workspace['vpn_chain'])
+                protected = True
+                required.add('vpn_chain')
             if set(workspace) - {'catalog'} != required:
                 raise ValueError('Invalid composition workspace')
             if workspace.get('catalog','inherit') not in ('inherit','selected'):
@@ -92,6 +106,8 @@ def read_plan(directory):
             label(workspace['title'])
             for item in desktops:
                 label(item)
+    if protected != (value['schema'] == 2):
+        raise ValueError('Composition version does not match the workspace policy')
     if installer != 1:
         raise ValueError('Composition requires one installer account')
     if len(scopes) > 32:
@@ -153,6 +169,10 @@ class Composition:
         self.seeds = None
         self.external = {(entry['user'], entry['workspace']) for entry in self.plan['files']
                          if entry.get('external')}
+        self.chains = {(user['id'], workspace['id']): workspace for user in self.plan['users']
+                       for workspace in user['workspaces'] if 'vpn_chain' in workspace}
+        self.external.update(self.chains)
+        self.launch = {}
         if seed_directory is not None:
             self.seeds = Path(seed_directory)
             self.check_export()
@@ -162,6 +182,8 @@ class Composition:
 
     def check_export(self):
         names = [entry['payload'] for entry in self.plan['files'] if entry.get('external')]
+        launches = {key: 'chain-' + '.'.join(key) + '.json' for key in self.chains}
+        names.extend(launches.values())
         if not names or not self.seeds.is_absolute() or len(set(names)) != len(names):
             raise ValueError('Expected an explicit external file collection')
         fd = trusted_directory(self.seeds)
@@ -176,8 +198,22 @@ class Composition:
         finally:
             os.close(fd)
         expected = {'schema': 1, 'plan': self.digest, 'files': names}
-        if json.loads(private_read(self.seeds / 'binding.json')) != expected:
+        from karyo_profiles.journal import unique_object
+        if json.loads(private_read(self.seeds / 'binding.json'), object_pairs_hook=unique_object) != expected:
             raise ValueError('External files do not match this installation plan')
+        if launches:
+            from karyo_profiles.chain_provision import ChainSeed
+            from karyo_profiles.vpn_chain import ChainPolicy
+            reserved = set()
+            for key, name in launches.items():
+                workspace = self.chains[key]
+                seed = ChainSeed.parse(private_read(self.seeds / name, limit=65536))
+                links = set(vars(seed.links).values())
+                if reserved & links:
+                    raise ValueError('Repeating a reserved network across workspaces')
+                reserved.update(links)
+                seed.check_packages(ChainPolicy.parse(workspace['vpn_chain']), workspace['workstation'])
+                self.launch[key] = seed
 
     def needs_export(self, user, workspace):
         return self.seeds is None and (user['id'], workspace['id']) in self.external
@@ -230,6 +266,12 @@ class Composition:
             expected = DesktopSettings(password=workspace['password'],
                 home_encryption=workspace['home_encryption'], on_leave=workspace['on_leave'],
                 application_role=workspace['application_role'], workstation=workspace['workstation'])
+            if 'vpn_chain' in workspace:
+                from karyo_profiles.chain_provision import verify_installed
+                from karyo_profiles.vpn_chain import ChainPolicy
+                policy = ChainPolicy.parse(workspace['vpn_chain'])
+                expected = replace(expected, vpn='chain', vpn_chain=policy, next_outer_loss=policy.outer_loss)
+                verify_installed(self.store, account, expected, self.launch.get((user['id'], workspace['id'])))
             allowed = (expected, replace(expected, workstation=False))
             if workspace is user['workspaces'][0]:
                 allowed += (DesktopSettings(),)
@@ -303,6 +345,17 @@ class Composition:
             if previous.get('phase') not in ('created', 'complete'):
                 raise ValueError('Interrupted workspace creation needs administrator review')
             account = self.verify_receipt(previous, owner)
+            if 'vpn_chain' in workspace and previous['phase'] == 'complete':
+                from karyo_profiles.chain_provision import verify_installed
+                from karyo_profiles.vpn_chain import ChainPolicy
+                policy = ChainPolicy.parse(workspace['vpn_chain'])
+                with self.store.locked():
+                    current = self.store.settings(account.name)
+                    # Preserve a later authenticated loss choice across initialization.
+                    if (not current.vpn_chain or current.workstation != workspace['workstation']
+                            or replace(current.vpn_chain, outer_loss=policy.outer_loss) != policy):
+                        raise ValueError('Installed workspace network changed')
+                    verify_installed(self.store, account, current, self.launch.get((user['id'], workspace['id'])))
             return account if previous['phase'] == 'complete' else self.finish(user, workspace, account, previous)
         if self.needs_export(user, workspace):
             return None
@@ -311,6 +364,12 @@ class Composition:
         if workspace['home_encryption'] == 'fscrypt':
             from composition_system import prepare_storage
             prepare_storage()
+        network = {}
+        if 'vpn_chain' in workspace:
+            from karyo_profiles.vpn_chain import ChainPolicy
+            network = dict(vpn_chain=ChainPolicy.parse(workspace['vpn_chain']),
+                           chain_seed=self.launch[(user['id'], workspace['id'])],
+                           workstation=workspace['workstation'])
         intent = {'schema': 1, 'plan': self.digest, 'phase': 'pending', 'owner_uid': owner.uid}
         publish(self.path(user, workspace), intent)
         try:
@@ -318,7 +377,7 @@ class Composition:
                 self.prepare_home(user, workspace, account)).add(owner.uid, workspace['title'],
                 name=workspace['account'], protection=workspace['password'], password=password,
                 home_encryption=workspace['home_encryption'], on_leave=workspace['on_leave'],
-                application_role=workspace['application_role'])
+                application_role=workspace['application_role'], **network)
         except CreationError as error:
             if not error.retained:
                 self.path(user, workspace).unlink()

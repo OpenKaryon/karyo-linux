@@ -48,6 +48,65 @@ class CompositionTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'file binding'):
                 read_plan(root)
 
+    def test_chain_policy_cannot_be_downgraded_or_applied_to_the_initial_login(self):
+        with tempfile.TemporaryDirectory(dir='/root') as temporary:
+            root = Path(temporary)
+            path = root/'plan.json'
+            for schema, index in [(1, 1), (2, 0), (2, None), (True, None), (2.0, 1)]:
+                value = plan()
+                value['schema'] = schema
+                if index is not None:
+                    value['users'][0]['workspaces'][index]['vpn_chain'] = dict(
+                        outer='org.example.Outer', inner='org.example.Inner', exit_group='egress-1')
+                path.write_bytes(encoded(value))
+                path.chmod(0o600)
+                with self.subTest(schema=schema, index=index), self.assertRaises(ValueError):
+                    Composition(root, root/'state', None)
+                self.assertFalse((root/'state').exists())
+
+    def test_network_seeds_never_appear_as_user_files(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory(dir='/root') as temporary:
+            root = Path(temporary)
+            seeds = root/'export'
+            seeds.mkdir(mode=0o700)
+            value = plan()
+            value.update(schema=2, files=[])
+            user = value['users'][0]
+            primary, child = user['workspaces']
+            child['vpn_chain'] = dict(outer='org.example.Outer', inner='org.example.Inner', exit_group='group')
+            path = root/'plan.json'
+            path.write_bytes(encoded(value))
+            path.chmod(0o600)
+            engine = Composition(root, root/'state', None)
+            self.assertFalse(engine.needs_export(user, primary))
+            self.assertTrue(engine.needs_export(user, child))
+            self.assertIsNone(engine.child(user, child, None))
+            self.assertFalse(engine.path(user, child).exists())
+            name = 'chain-owner.research.json'
+            binding = seeds/'binding.json'
+            binding.write_bytes(encoded(dict(schema=1, files=[name], plan=engine.digest)))
+            binding.chmod(0o600)
+            data = seeds/name
+            data.write_bytes(encoded({'schema': 1}))
+            data.chmod(0o600)
+            with self.assertRaises(ValueError):
+                Composition(root, root/'state', None, seed_directory=seeds)
+            seed = dict(schema=1, inner_sha256='a'*64, outer_sha256='b'*64,
+                        links=dict(physical='10.1.0.0/30', carrier='10.1.0.4/30',
+                                   applications='10.1.0.8/30', direct='10.1.0.12/30'),
+                        recovery=[['tcp', '192.0.2.1', 1234]],
+                        dns=dict(zone='group.test', upstream='198.51.100.4', records=[]))
+            data.write_bytes(encoded(seed))
+            with patch('karyo_profiles.chain_inventory.check_declarations') as packages:
+                engine = Composition(root, root/'state', None, seed_directory=seeds)
+                packages.assert_called_once()
+            self.assertFalse(engine.needs_export(user, child))
+            with patch('composition_runtime.install_file') as install:
+                engine.prepare_home(user, child, 'fixture')
+                install.assert_called_once_with('fixture', '.config/karyo/desktops.json', encoded(child['desktops']))
+            self.assertFalse(any(b'group.test' in p.read_bytes() for p in (root/'state').rglob('*') if p.is_file()))
+
     def test_initial_home_seed_is_private_and_never_replaces_operator_data(self):
         with tempfile.TemporaryDirectory(dir='/root') as temporary:
             root = Path(temporary)

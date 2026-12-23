@@ -171,4 +171,6 @@ if(BUILD_TESTING)
       -s ${CMAKE_CURRENT_SOURCE_DIR}/tests -p test_workstation_defaults.py)
   add_test(NAME distro-rootless-setup COMMAND ${Python3_EXECUTABLE} -B -m unittest discover
       -s ${CMAKE_CURRENT_SOURCE_DIR}/tests -p test_rootless_setup.py)
+  add_test(NAME distro-terminal-defaults COMMAND ${Python3_EXECUTABLE} -B -m unittest discover
+      -s ${CMAKE_CURRENT_SOURCE_DIR}/tests -p test_terminal_defaults.py)
 endif()

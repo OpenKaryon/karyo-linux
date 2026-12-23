@@ -14,6 +14,7 @@
       "karyo-session",
       "karyo-files",
       "karyo-terminal",
+      "bash-completion",
       "chromium",
       "bitwarden",
       "python3-pip",

@@ -13,6 +13,7 @@
   "packages": [
     "alsa-utils",
     "amd64-microcode",
+    "bash-completion",
     "bitwarden=2026.11.0",
     "ca-certificates",
     "calamares",

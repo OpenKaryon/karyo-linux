@@ -8,6 +8,7 @@
     "live-config-systemd",
     "systemd-sysv",
     "sudo",
+    "bash-completion",
     "locales",
     "dbus-user-session",
     "lightdm",

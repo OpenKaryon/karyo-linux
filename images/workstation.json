@@ -13,6 +13,7 @@
   "packages": [
     "alsa-utils",
     "amd64-microcode",
+    "bash-completion",
     "ca-certificates",
     "calamares",
     "chromium",

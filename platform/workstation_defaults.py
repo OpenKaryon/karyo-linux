@@ -49,7 +49,7 @@ def initialize(owner, store, provisioner, state):
             raise ValueError('Invalid workstation intent')
         if previous.get('schema') != 1 or previous.get('owner_uid') != owner.pw_uid:
             raise ValueError('Existing workstation intent needs administrator migration')
-        if previous.get('phase') == 'complete':
+        if previous.get('phase') in ('complete', 'skipped'):
             return 'Existing Workstation intent retained; no accounts or settings replaced'
         if previous.get('phase') != 'created':
             raise ValueError('Interrupted Work provisioning needs administrator review')
@@ -58,6 +58,8 @@ def initialize(owner, store, provisioner, state):
         with store.locked():
             family = store.ownership().family(owner.pw_name)
             if family != (owner.pw_name,):
+                # Removing these accounts later must not look like a fresh system.
+                publish(state, {'schema': 1, 'owner_uid': owner.pw_uid, 'phase': 'skipped'})
                 return 'Existing desktop family preserved; initial Work preset not applied'
         previous = {'schema': 1, 'owner_uid': owner.pw_uid, 'phase': 'pending'}
         publish(state, previous)

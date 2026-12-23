@@ -1,9 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
+from contextlib import redirect_stderr
 import importlib.util
+import io
 import json
 from pathlib import Path
 import socket
 import subprocess
+import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -64,6 +67,66 @@ class ContainerDefaults(unittest.TestCase):
                 return subprocess.CompletedProcess(argv, 1, b'ordinary setup failure')
             with self.assertRaises(RuntimeError):
                 setup.initialize(home, home / '.config', home / 'state', home / 'run', run=vendor)
-            setup.initialize(home, home / '.config', home / 'state', home / 'run', run=lambda *a, **k: self.fail('An incomplete operation needs review'))
+            with self.assertRaisesRegex(RuntimeError, 'earlier setup failed'):
+                setup.initialize(home, home / '.config', home / 'state', home / 'run', run=lambda *a, **k: self.fail('An incomplete operation needs review'))
             self.assertEqual((home / '.config/systemd/user/docker.service').read_text(), 'upstream partial unit')
             self.assertEqual(json.loads((home / 'state/rootless.json').read_text())['phase'], 'needs-review')
+
+    def test_timeout_keeps_bounded_partial_output_and_the_earlier_log(self):
+        for output in (b'x' * setup.PARTIAL_LIMIT + b'stalled step', b'short', None):
+            with self.subTest(size=len(output or b'')), tempfile.TemporaryDirectory() as folder, \
+                    patch.dict('os.environ', {}, clear=True):
+                home = Path(folder);state = home / 'state';state.mkdir()
+                log = state / 'rootless-setup.log';log.write_bytes(b'earlier attempt\n')
+                def vendor(argv, **kwargs):
+                    raise subprocess.TimeoutExpired(argv, kwargs['timeout'], output=output)
+                with self.assertRaises(subprocess.TimeoutExpired):
+                    setup.initialize(home, home / '.config', state, home / 'run', run=vendor)
+                self.assertEqual(log.read_bytes(), b'earlier attempt\n' + (output or b'')[-setup.PARTIAL_LIMIT:])
+                self.assertEqual(json.loads((state / 'rootless.json').read_text())['phase'], 'needs-review')
+
+    def test_finished_decisions_stay_idempotent(self):
+        for phase in ('complete', 'existing-configuration'):
+            with self.subTest(phase=phase), tempfile.TemporaryDirectory() as folder:
+                state = Path(folder);intent = state / 'rootless.json'
+                intent.write_text(json.dumps({'schema': 1, 'phase': phase}));before = intent.read_bytes()
+                result = setup.initialize(state, state, state, state, run=lambda *a, **k: self.fail('Setup must not repeat'))
+                self.assertIn('retained', result)
+                self.assertEqual(intent.read_bytes(), before)
+
+    def test_unfinished_or_malformed_intent_fails_later_runs_with_locations(self):
+        cases = ((b'{"schema": 1, "phase": "started"}', 'interrupted'),
+                 (b'{"schema": 1, "phase": "needs-review"}', 'setup failed'),
+                 (b'{"schema": 1, "phase": ["complete"]}', 'unsupported'),
+                 (b'{"schema": 2, "phase": "complete"}', 'unsupported'),
+                 (b'[]', 'unreadable'), (b'{"schema": 1,', 'unreadable'), (b'\xff', 'unreadable'), (b'', 'unreadable'))
+        for raw, reason in cases:
+            with self.subTest(raw=raw), tempfile.TemporaryDirectory() as folder:
+                state = Path(folder) / 'karyo-linux';state.mkdir()
+                intent = state / 'rootless.json';intent.write_bytes(raw)
+                log = state / 'rootless-setup.log';log.write_bytes(b'evidence')
+                status, message = self.run_main(folder)
+                self.assertEqual(status, 1)
+                for expected in (reason, str(intent), str(log)):
+                    self.assertIn(expected, message)
+                self.assertEqual((intent.read_bytes(), log.read_bytes()), (raw, b'evidence'))
+
+    def test_first_timeout_reports_the_log_location(self):
+        with tempfile.TemporaryDirectory() as folder, \
+                patch.object(setup, 'initialize', side_effect=subprocess.TimeoutExpired('setup', 120)):
+            status, message = self.run_main(folder)
+        self.assertEqual(status, 1)
+        self.assertIn(str(Path(folder) / 'karyo-linux/rootless-setup.log'), message)
+
+    def run_main(self, folder):
+        """Run the entry point as an eligible Work user without the DE library."""
+        account = SimpleNamespace(pw_name='example-user', pw_dir=folder)
+        store = SimpleNamespace(settings=lambda name: SimpleNamespace(workstation=True))
+        modules = {'karyo_profiles': SimpleNamespace(),
+                   'karyo_profiles.storage': SimpleNamespace(ConfigStore=lambda: store)}
+        environment = {'HOME': folder, 'XDG_RUNTIME_DIR': '/run/user/1000', 'XDG_STATE_HOME': folder}
+        with patch.dict(sys.modules, modules), patch.object(setup.sys, 'argv', ['karyo-workstation-containers']), \
+                patch.object(setup.os, 'getuid', return_value=1000), patch.object(setup.os, 'geteuid', return_value=1000), \
+                patch.object(setup.pwd, 'getpwuid', return_value=account), patch.object(Path, 'is_file', return_value=True), \
+                patch.dict(setup.os.environ, environment, clear=True), redirect_stderr(io.StringIO()) as errors:
+            return setup.main(), errors.getvalue()

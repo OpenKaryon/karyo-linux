@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Follow the main Home palette using ordinary Plymouth and initramfs tools."""
 import argparse
-from contextlib import ExitStack, contextmanager
+from contextlib import ExitStack, contextmanager, suppress
 from datetime import datetime
 import fcntl
 import json
@@ -20,6 +20,7 @@ DIRECTORY = Path('/var/lib/karyo-linux/boot')
 MARKER = DIRECTORY / 'plymouth-adopted'
 STATUS = DIRECTORY / 'palette.json'
 CHOOSER = '/usr/sbin/plymouth-set-default-theme'
+PROCESSES = Path('/proc')
 
 
 def automatic(text):
@@ -76,6 +77,16 @@ def run(argv, timeout=30):
     return subprocess.check_output(argv, text=True, stderr=subprocess.PIPE, timeout=timeout).strip()
 
 
+def owner_has_process(owner):
+    # The login precondition is process ownership, including background jobs.
+    for entry in PROCESSES.iterdir():
+        if entry.name.isdigit():
+            with suppress(FileNotFoundError):  # The process ended during this scan.
+                if entry.stat().st_uid == owner.pw_uid:
+                    return True
+    return False
+
+
 def owner_theme():
     if CONFIG.exists() or CONFIG.is_symlink():
         name = read_owner()
@@ -87,6 +98,10 @@ def owner_theme():
                    if token.startswith(('username=', 'live-config.username='))]
         name = choices[-1] if choices else 'user'
     owner = account(name)
+    # Main login preparation rejects an account that still owns a process. Never
+    # let the reader be that process while its owner is at the greeter.
+    if not owner_has_process(owner):
+        return None
     # Run the fixed package-owned reader without a privileged data-file read.
     p = subprocess.run(['/usr/bin/python3', '-I', '-B',
                         '/usr/lib/karyo-linux/boot_palette_reader.py'],
@@ -155,7 +170,7 @@ def synchronize(operation):
         return 'Selected palette is present in generated initramfs images'
     desired = theme_name('light', 'terracotta') if operation == 'factory' else owner_theme()
     if desired is None:
-        return 'Waiting for initial Home owner'
+        return 'Waiting for a Home owner process'
     live = 'boot=live' in shlex.split(Path('/proc/cmdline').read_text())
     if state.get('desired') == desired:
         if state.get('phase') == 'complete' and current == desired:

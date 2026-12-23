@@ -11,6 +11,11 @@ Auto uses the DE's local-time rule: light from 07:00 through 18:59, dark otherwi
 Changing appearance immediately before a reboot may precede synchronization. It
 does not postpone shutdown or run an interactive privileged prompt.
 
+The settings reader starts only while the Home account already owns a process.
+Main login preparation requires an account without processes, so a reader running
+at the greeter could make that login fail. A change made just before signing out,
+or an Auto change while signed out, is followed after the next sign-in.
+
 The synchronizer operates only when appearance is automatic and the actual
 Plymouth choice matches the root boot-policy adoption marker. Explicit native
 theme selections and disabled automatic appearance are preserved. Generated

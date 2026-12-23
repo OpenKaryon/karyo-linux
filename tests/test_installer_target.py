@@ -2,12 +2,18 @@
 import importlib.util
 import os
 from pathlib import Path
+import shutil
+import subprocess
 import tempfile
 import unittest
+from unittest.mock import Mock, patch
 
 source = Path(__file__).resolve().parents[1] / 'installer/modules/karyo_target/main.py'
 spec = importlib.util.spec_from_file_location('karyo_installer_target', source)
 module = importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+ext4_source = source.parents[1] / 'karyo_ext4/main.py'
+ext4_spec = importlib.util.spec_from_file_location('karyo_installer_ext4', ext4_source)
+ext4 = importlib.util.module_from_spec(ext4_spec);ext4_spec.loader.exec_module(ext4)
 
 
 class InstallerTargetTest(unittest.TestCase):
@@ -72,6 +78,83 @@ class InstallerTargetTest(unittest.TestCase):
             module.configure_identity(root)
             module.configure_identity(root)
             self.assertEqual(os.readlink(root/'etc/os-release'),'../usr/lib/os-release')
+
+    def test_absent_optional_live_directories_do_not_stop_installation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);self.target(root)
+            for relative in module.OPTIONAL_LIVE_DIRECTORIES:shutil.rmtree(root/relative)
+            calls=[];module.configure_target(root,'owner',lambda argv:calls.append(argv) or 0)
+            self.assertEqual(len(calls),2)
+            self.assertTrue(all(not (root / name).exists() for name in module.LIVE_FILES))
+            self.assertFalse((root/'etc/systemd/system/lightdm.service.d').exists())
+            self.assertTrue((root/'etc/lightdm/lightdm.conf.d/40-karyo-session.conf').is_file())
+
+    def test_existing_optional_live_directories_are_still_verified(self):
+        for relative in module.OPTIONAL_LIVE_DIRECTORIES:
+            for kind in ('link', 'dangling', 'file'):
+                with self.subTest(relative=relative,kind=kind), tempfile.TemporaryDirectory() as directory:
+                    root=Path(directory);self.target(root)
+                    path=root/relative;moved=root/'elsewhere';path.rename(moved)
+                    if kind == 'file':path.write_text('not a directory')
+                    else:path.symlink_to(moved if kind == 'link' else root/'absent')
+                    retained=sorted(moved.iterdir());calls=[]
+                    with self.assertRaisesRegex(ValueError,'Unexpected target directory: '+relative):
+                        module.configure_target(root,'owner',lambda argv:calls.append(argv) or 0)
+                    self.assertFalse(calls)
+                    self.assertEqual(sorted(moved.iterdir()),retained)
+
+    def test_absent_required_directories_still_stop_installation(self):
+        for relative in ('etc/systemd/system/graphical.target.wants', 'etc/lightdm', 'usr/libexec'):
+            with self.subTest(relative=relative), tempfile.TemporaryDirectory() as directory:
+                root=Path(directory);self.target(root);shutil.rmtree(root/relative);calls=[]
+                with self.assertRaisesRegex(ValueError,'Unexpected target directory: '+relative):
+                    module.configure_target(root,'owner',lambda argv:calls.append(argv) or 0)
+                self.assertFalse(calls)
+
+    def test_non_ascii_full_name_is_read_independently_of_locale(self):
+        read_text=Path.read_text
+        def ascii_locale(path, encoding=None, errors=None):
+            return read_text(path, encoding=encoding or 'ascii', errors=errors)
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);self.target(root)
+            (root/'etc/passwd').write_bytes('root:x:0:0:root:/root:/bin/bash\n'
+                'owner:x:1000:1000:Zo\u00eb \u0418\u0432\u0430\u043d\u043e\u0432\u0430:/home/owner:/bin/bash\n'.encode('utf-8'))
+            with patch.object(Path,'read_text',ascii_locale):
+                module.configured_account(root,'owner')
+
+
+class Ext4FailureTest(unittest.TestCase):
+    def failure(self, stdout, stderr):
+        """Run the module against a mocked tune2fs failure; no command executes."""
+        values={'partitionChoices':{'install':'erase'},
+                'partitions':[{'mountPoint':'/', 'device':'/dev/vda2', 'fs':'ext4', 'claimed':True,
+                               'uuid':'3456789a-1234-1234-1234-123456789abc'}]}
+        calamares=Mock();calamares.globalstorage.value.side_effect=values.get
+        argv=('/usr/sbin/tune2fs','-O','encrypt','/dev/vda2')
+        error=subprocess.CalledProcessError(1,argv,output=stdout,stderr=stderr)
+        with patch.dict('sys.modules',libcalamares=calamares), \
+                patch.object(ext4,'required',return_value=True), \
+                patch.object(ext4,'inspect',return_value=False), \
+                patch.object(ext4.subprocess,'check_output',side_effect=error) as check_output:
+            title,message=ext4.run()
+        check_output.assert_called_once()
+        self.assertEqual(check_output.call_args.args,(argv,))
+        self.assertEqual(title,'Cannot enable encrypted workspaces on this disk')
+        self.assertTrue(message.startswith('/usr/sbin/tune2fs failed on /dev/vda2 with exit status 1'))
+        return message
+
+    def test_both_output_streams_are_reported(self):
+        message=self.failure('\nPlease run e2fsck -f on the filesystem.\n\n','tune2fs 1.47.2 (1-Jan-2025)\n')
+        self.assertTrue(message.endswith(
+            ': Please run e2fsck -f on the filesystem. tune2fs 1.47.2 (1-Jan-2025)'))
+
+    def test_long_output_is_bounded_and_keeps_the_final_cause(self):
+        message=self.failure('o'*100000,'e'*100000+'\nBad magic number in super-block\n')
+        self.assertLess(len(message),ext4.DETAIL_LIMIT+100)
+        self.assertTrue(message.endswith('Bad magic number in super-block'))
+
+    def test_missing_output_still_reports_the_status(self):
+        self.assertTrue(self.failure(None,None).endswith('with exit status 1'))
 
 
 class KeyboardDefaultsTest(unittest.TestCase):

@@ -8,6 +8,8 @@ import subprocess
 import sys
 import uuid
 
+DETAIL_LIMIT = 500
+
 
 def pretty_name():
     return 'Preparing encrypted workspace storage'
@@ -47,8 +49,17 @@ def targets(choices, rows):
 
 
 def command(*args):
-    return subprocess.check_output(args, text=True, timeout=60, env={'LC_ALL':'C'},
-                                   stderr=subprocess.PIPE)
+    try:
+        return subprocess.check_output(args, text=True, errors='replace', timeout=60,
+                                       env={'LC_ALL':'C'}, stderr=subprocess.PIPE)
+    except subprocess.CalledProcessError as error:
+        # tune2fs explains some failures on stdout. Keep the tail of both
+        # streams, with stderr last so that it survives truncation.
+        detail = ' '.join(f'{error.stdout or ""} {error.stderr or ""}'.split())
+        if len(detail) > DETAIL_LIMIT:
+            detail = '...' + detail[-DETAIL_LIMIT:]
+        raise RuntimeError(f'{args[0]} failed on {args[-1]} with exit status {error.returncode}'
+                           + (': ' + detail if detail else '')) from error
 
 
 def inspect(path, expected):

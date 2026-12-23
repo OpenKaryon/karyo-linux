@@ -14,6 +14,11 @@ LIVE_FILES = (
     'etc/lightdm/lightdm.conf.d/50-karyo-live.conf',
     'usr/libexec/karyo-live-prepare',
 )
+# Drop-in directories that a target without live-only files need not contain.
+OPTIONAL_LIVE_DIRECTORIES = (
+    'etc/systemd/system/lightdm.service.d',
+    'etc/lightdm/lightdm.conf.d',
+)
 
 
 def configured_account(root, username):
@@ -23,7 +28,7 @@ def configured_account(root, username):
     if passwd.is_symlink() or not passwd.is_file():
         raise ValueError('The unpacked target account database is unavailable')
     ordinary = []
-    for line in passwd.read_text().splitlines():
+    for line in passwd.read_text(encoding='utf-8').splitlines():
         fields = line.split(':')
         if len(fields) != 7:raise ValueError('Invalid target account database')
         uid = int(fields[2])
@@ -127,8 +132,13 @@ def configure_target(root, username, call):
     # The squashfs source has no live account. Never delete arbitrary users or
     # homes to make a target look clean. Unexpected accounts stop installation.
     for relative in LIVE_FILES:
-        path = target_path(root, relative)
-        try:info = path.lstat()
+        parent = str(Path(relative).parent)
+        try:
+            # Only true absence is skipped; target_path still rejects links and
+            # non-directories in every existing component.
+            if parent in OPTIONAL_LIVE_DIRECTORIES:target_path(root, parent).lstat()
+            path = target_path(root, relative)
+            info = path.lstat()
         except FileNotFoundError:continue
         if not (stat.S_ISREG(info.st_mode) or stat.S_ISLNK(info.st_mode)):
             raise ValueError('Unexpected live-only target object: ' + relative)

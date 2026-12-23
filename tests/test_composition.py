@@ -8,9 +8,9 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'platform'))
 try:
-    from composition_files import encoded, install_file, private_read
-    from composition_policy import application_policy
-    from composition_runtime import Composition, read_plan
+    from composition_files import CompositionError, encoded, install_file, private_read, publish
+    from composition_policy import application_policy, apply_policy
+    from composition_runtime import Composition, identity, read_plan
     from karyo_profiles.credentials import LocalAccount
 except ModuleNotFoundError as error:
     if error.name not in ('karyo_profiles', 'karyo_profiles.credentials'):
@@ -237,3 +237,302 @@ class CompositionTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'administrator review'):
                 engine.child(user, child, owner, password='synthetic only')
             self.assertEqual(json.loads(private_read(receipt))['phase'], 'pending')
+
+    def family(self, root):
+        """An installer owner with a protected child and one independent person."""
+        from contextlib import nullcontext
+        from unittest.mock import Mock
+        from karyo_profiles.model import Ownership
+        value = plan()
+        value['files'] = []
+        value['users'].append({'id': 'guest', 'label': 'Guest', 'workspaces': [workspace('desk')],
+                               'account': {'name': 'example-guest', 'administrator': False}})
+        path = root / 'plan.json'
+        path.write_bytes(encoded(value))
+        path.chmod(0o600)
+        accounts = []
+        for uid, name in ((1000, 'example-owner'), (1001, 'example-child'), (1002, 'example-guest')):
+            home = root / name
+            home.mkdir(mode=0o700)
+            os.chown(home, uid, uid)
+            accounts.append(LocalAccount(name, uid, uid, str(home), '/bin/bash'))
+        store, lookup = Mock(), Mock()
+        store.locked.side_effect = nullcontext
+        store.ownership.return_value = Ownership()
+        lookup.account.side_effect = lambda name: next(item for item in accounts if item.name == name)
+        engine = Composition(root, root / 'state', accounts[0], store=store, accounts=lookup)
+        return engine, *accounts
+
+    def test_invalid_passwords_leave_no_state_and_corrected_input_succeeds(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory(dir='/root') as temporary:
+            engine, owner, child, guest = self.family(Path(temporary))
+            people, person = engine.plan['users']
+            create = {
+                'research': lambda password: engine.child(people, people['workspaces'][1], owner, password=password),
+                'desk': lambda password: engine.main_account(person, password=password)}
+            with patch('composition_runtime.AccountProvisioner') as children, \
+                    patch('composition_runtime.UserProvisioner') as users, \
+                    patch('composition_runtime.PreparedUserBackend'), \
+                    patch('composition_system.prepare_storage') as storage, \
+                    patch.object(engine, 'finish', side_effect=lambda user, space, account, receipt: account):
+                children.return_value.add.return_value = child
+                users.return_value.add.return_value = guest
+                for password in ('', 'a\nb', 'a\n', 'a\rb', 'a\0b', 'a'*1025, 'é'*512 + 'a', '\udcff'):
+                    for user_id, space in (('owner', 'research'), ('guest', 'desk')):
+                        with self.subTest(size=len(password), space=space):
+                            with self.assertRaisesRegex(CompositionError, 'password must'):
+                                create[space](password)
+                            with self.assertRaisesRegex(CompositionError, 'password must'):
+                                engine.configure(user_id, space, password)
+                            self.assertEqual(list(engine.state.iterdir()), [])
+                for mock in (children, users, storage):
+                    mock.assert_not_called()
+                password = 'é'*512
+                self.assertEqual(create['research'](password), child)
+                self.assertEqual(create['desk'](password), guest)
+                for mock in (children, users):
+                    self.assertEqual(mock.return_value.add.call_args.kwargs['password'], password)
+            self.assertFalse(any(password.encode() in path.read_bytes() for path in engine.state.iterdir()))
+
+    def test_only_a_definite_rollback_clears_the_pending_receipt(self):
+        from unittest.mock import patch
+
+        class Failure(Exception):
+            def __init__(self, retained):
+                self.retained = retained
+
+        for error, kept in ((Failure(True), True), (ValueError('late'), True), (Failure(False), False)):
+            with self.subTest(error=repr(error)), tempfile.TemporaryDirectory(dir='/root') as temporary:
+                engine, _, _, guest = self.family(Path(temporary))
+                person = engine.plan['users'][1]
+                receipt = engine.path(person, person['workspaces'][0])
+                with patch('composition_runtime.UserProvisioner') as users, \
+                        patch('composition_runtime.PreparedUserBackend'), \
+                        patch('composition_runtime.CreationError', Failure), \
+                        patch.object(engine, 'finish', return_value=guest):
+                    users.return_value.add.side_effect = error
+                    with self.assertRaises(type(error)):
+                        engine.main_account(person, password='fixture')
+                    self.assertEqual(receipt.exists(), kept)
+                    users.return_value.add.side_effect = None
+                    users.return_value.add.return_value = guest
+                    if kept:
+                        with self.assertRaisesRegex(ValueError, 'administrator review'):
+                            engine.main_account(person, password='fixture')
+                        self.assertEqual(json.loads(private_read(receipt))['phase'], 'pending')
+                        self.assertEqual(users.return_value.add.call_count, 1)
+                    else:
+                        self.assertEqual(engine.main_account(person, password='fixture'), guest)
+
+    def test_existing_account_needs_no_password_and_reports_no_change(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory(dir='/root') as temporary:
+            engine, _, _, guest = self.family(Path(temporary))
+            people, person = engine.plan['users']
+            desk = person['workspaces'][0]
+            self.assertTrue(engine.needs_password(person, desk))
+            self.assertTrue(engine.needs_password(people, people['workspaces'][1]))
+            self.assertFalse(engine.needs_password(people, people['workspaces'][0]))
+            publish(engine.path(person, desk), {'schema': 1, 'plan': engine.digest, 'phase': 'complete',
+                                                'account': identity(guest)})
+            self.assertFalse(engine.needs_password(person, desk))
+            with patch('composition_runtime.UserProvisioner') as users, patch.object(engine, 'initialize'):
+                self.assertEqual(engine.configure('guest', 'desk', None),
+                                 {'status': 'configured', 'uid': guest.uid, 'password_set': False})
+                users.assert_not_called()
+
+    def test_command_prompts_only_when_needed_and_hides_library_errors(self):
+        from contextlib import redirect_stderr, redirect_stdout
+        import io
+        from unittest.mock import Mock, mock_open, patch
+        import composition_runtime as runtime
+        with tempfile.TemporaryDirectory(dir='/root') as temporary:
+            root = Path(temporary)
+            (root / 'plan.json').write_bytes(encoded(plan()))
+            done = {'status': 'configured', 'uid': 1002}
+            for needed, stdin, answers, outcome, status, message in (
+                    (False, False, [], [{**done, 'password_set': False}], 0, 'not changed'),
+                    (False, True, [], [{**done, 'password_set': False}], 0, 'not changed'),
+                    (True, True, [], [{**done, 'password_set': True}], 0, ''),
+                    (True, False, ['fixture', 'fixture'], [{**done, 'password_set': True}], 0, ''),
+                    (True, False, ['fixture', 'other'], [], 1, 'do not match'),
+                    (False, False, [], CompositionError('home mode'), 1, 'stopped: home mode'),
+                    (False, False, [], ValueError('library detail'), 1, 'needs administrator review')):
+                argv = ['composition', 'configure', '--user', 'guest', '--workspace', 'desk']
+                if stdin:
+                    argv.append('--password-stdin')
+                engine = Mock()
+                engine.select.return_value = ('user', 'workspace')
+                engine.needs_password.return_value = needed
+                engine.configure.side_effect = outcome
+                output, errors = io.StringIO(), io.StringIO()
+                with self.subTest(message=message), patch.object(runtime, 'PLAN', root), \
+                        patch.object(runtime, 'Composition', return_value=engine), \
+                        patch.object(runtime, 'LocalAccounts'), patch.object(runtime.fcntl, 'flock'), \
+                        patch.object(runtime, 'open', mock_open(), create=True), \
+                        patch.dict(sys.modules, owner_policy=Mock()), \
+                        patch.object(Path, 'read_text', return_value='quiet'), \
+                        patch.object(runtime.getpass, 'getpass', side_effect=answers) as prompt, \
+                        patch('karyo_profiles.entrypoints.read_password', return_value='fixture') as read, \
+                        patch.object(sys, 'argv', argv), \
+                        redirect_stdout(output), redirect_stderr(errors):
+                    self.assertEqual(runtime.main(), status)
+                    self.assertEqual(prompt.call_count, len(answers))
+                    self.assertEqual(read.call_count, int(needed and stdin))
+                    self.assertIn(message, errors.getvalue())
+                    self.assertEqual('not changed' in errors.getvalue(), message == 'not changed')
+                    self.assertNotIn('library detail', errors.getvalue())
+                    self.assertNotIn('fixture', output.getvalue() + errors.getvalue())
+
+    def test_mode_owner_and_identity_failures_are_distinct(self):
+        with tempfile.TemporaryDirectory(dir='/root') as temporary:
+            root = Path(temporary)
+            engine, _, _, guest = self.family(root)
+            home, receipt = Path(guest.home), {'account': identity(guest)}
+
+            def rejected(message):
+                with self.assertRaisesRegex(CompositionError, message):
+                    engine.verify_receipt(receipt)
+
+            self.assertEqual(engine.verify_receipt(receipt), guest)
+            home.chmod(0o750)
+            rejected('home mode')
+            home.chmod(0o700)
+            os.chown(home, 2000, guest.gid)
+            rejected('home owner')
+            os.chown(home, guest.uid, guest.gid)
+            engine.accounts.account.side_effect = [LocalAccount(guest.name, 2000, guest.gid, guest.home, '/bin/bash')]
+            rejected('account identity')
+            engine.accounts.account.side_effect = None
+            engine.accounts.account.return_value = guest
+            home.rename(root / 'retained')
+            home.mkdir(mode=0o700)
+            os.chown(home, guest.uid, guest.gid)
+            rejected('home identity')
+            path = root / 'input'
+            path.write_bytes(b'{}')
+            path.chmod(0o640)
+            with self.assertRaisesRegex(CompositionError, 'mode'):
+                private_read(path)
+            path.chmod(0o600)
+            os.chown(path, 1000, 0)
+            with self.assertRaisesRegex(CompositionError, 'owner'):
+                private_read(path)
+
+
+@unittest.skipUnless(os.name == 'posix' and os.geteuid() == 0, 'Root-owned native composition files')
+class InterruptedPolicyTest(unittest.TestCase):
+    PREVIOUS = {'version': 1, 'applications': {'common.desktop': ['home']}, 'autostart': {}}
+    EDITED = {'version': 1, 'applications': {'common.desktop': []}, 'autostart': {}}
+
+    def setUp(self):
+        from unittest.mock import patch
+        temporary = tempfile.TemporaryDirectory(dir='/root')
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.policy = self.root / 'roles.json'
+        self.policy.write_bytes(encoded(self.PREVIOUS))
+        self.policy.chmod(0o644)
+        self.receipt = self.root / 'policy.json'
+        publish(self.root / 'system.json', {'schema': 1, 'masked_services': ['example.service']})
+        runner = patch('composition_policy.subprocess.run')
+        self.run_mask = runner.start()
+        self.addCleanup(runner.stop)
+
+    def apply(self, digest='plan', suffix=''):
+        apply_policy(plan(), self.root, self.root, digest, policy_path=self.policy,
+                     files_for_package=lambda name: ['/usr/share/applications/' + name + suffix + '.desktop'])
+
+    def interrupt_write(self):
+        from unittest.mock import patch
+        with patch('composition_policy.atomic_write', side_effect=OSError('interrupted')):
+            with self.assertRaises(OSError):
+                self.apply()
+        self.assertEqual(self.phase(), 'pending')
+        self.assertEqual(self.policy.read_bytes(), encoded(self.PREVIOUS))
+
+    def interrupt_mask(self):
+        self.run_mask.side_effect = OSError('interrupted')
+        with self.assertRaises(OSError):
+            self.apply()
+        self.run_mask.side_effect = None
+        self.run_mask.reset_mock()
+        self.assertEqual(self.phase(), 'written')
+
+    def phase(self):
+        return json.loads(private_read(self.receipt))['phase']
+
+    def assert_rejected(self, message, **changes):
+        policy, receipt = self.policy.read_bytes(), self.receipt.read_bytes()
+        with self.assertRaisesRegex(CompositionError, message):
+            self.apply(**changes)
+        self.assertEqual((self.policy.read_bytes(), self.receipt.read_bytes()), (policy, receipt))
+        self.run_mask.assert_not_called()
+
+    def test_missed_write_is_retried_and_completed_policy_keeps_edits(self):
+        self.interrupt_write()
+        self.apply()
+        self.assertEqual(self.phase(), 'complete')
+        value = json.loads(self.policy.read_bytes())
+        self.assertEqual(value['applications']['common.desktop'], ['w_primary', 'w_research'])
+        self.assertIn('example-tool.desktop', value['applications'])
+        self.policy.write_bytes(encoded(self.EDITED))
+        self.apply()
+        self.assertEqual(self.policy.read_bytes(), encoded(self.EDITED))
+
+    def test_written_policy_resumes_without_a_second_write(self):
+        from unittest.mock import patch
+        self.interrupt_mask()
+        written = json.loads(private_read(self.receipt))
+        for phase in ('written', 'pending'):
+            with self.subTest(phase=phase):
+                publish(self.receipt, {**written, 'phase': phase})
+                self.run_mask.reset_mock()
+                with patch('composition_policy.atomic_write') as write:
+                    self.apply()
+                    write.assert_not_called()
+                self.run_mask.assert_called_once()
+                self.assertEqual(self.phase(), 'complete')
+
+    def test_manual_edits_after_interruption_are_preserved(self):
+        self.interrupt_write()
+        self.policy.write_bytes(encoded(self.EDITED))
+        self.assert_rejected('edited')
+        replacement = self.root / 'restored.json'
+        replacement.write_bytes(encoded(self.PREVIOUS))
+        replacement.replace(self.policy)
+        self.assert_rejected('edited')
+
+    def test_restoring_previous_policy_after_write_requires_review(self):
+        self.interrupt_mask()
+        for value in (self.EDITED, self.PREVIOUS):
+            self.policy.write_bytes(encoded(value))
+            self.assert_rejected('edited')
+
+    def test_missing_original_or_invalid_receipt_cannot_authorize_overwrite(self):
+        from unittest.mock import patch
+        self.policy.unlink()
+        with patch('composition_policy.atomic_write', side_effect=OSError('interrupted')):
+            with self.assertRaises(OSError):
+                self.apply()
+        for value in (json.loads(private_read(self.receipt)), None, []):
+            publish(self.receipt, value)
+            before = self.receipt.read_bytes()
+            with self.assertRaisesRegex(CompositionError, 'administrator review'):
+                self.apply()
+            self.assertFalse(self.policy.exists())
+            self.assertEqual(self.receipt.read_bytes(), before)
+            self.run_mask.assert_not_called()
+
+    def test_changed_or_unrecorded_inputs_are_rejected(self):
+        self.interrupt_write()
+        self.assert_rejected('another plan', digest='other')
+        self.assert_rejected('cannot be verified', suffix='-updated')
+        publish(self.root / 'system.json', {'schema': 1, 'masked_services': []})
+        self.assert_rejected('cannot be verified')
+        publish(self.root / 'system.json', {'schema': 1, 'masked_services': ['example.service']})
+        value = json.loads(private_read(self.receipt))
+        del value['generated']
+        publish(self.receipt, value)
+        self.assert_rejected('cannot be verified')

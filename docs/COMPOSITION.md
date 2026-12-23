@@ -23,9 +23,15 @@ the administrator runs:
 sudo karyo-linux-composition configure --user owner --workspace research
 ```
 
-The command asks for the password twice without echo. Trusted automation can use
-`--password-stdin` with the maintained DE bounded input protocol; never put the
-password in argv, the generated plan, logs or installation media. The same chosen
+The command asks twice without echo only when creating an account that needs
+a password. Enter one nonempty line of up to 1024 UTF-8 bytes without NUL or
+carriage returns. Correct invalid input and run the command again. Validation
+happens before the creation receipt is written. For a verified existing account
+the command skips both the prompt and standard input, preserves the password
+and reports `"password_set": false` in the JSON result.
+
+Trusted automation can use `--password-stdin` with the DE bounded input protocol.
+Keep the password out of argv, the plan, logs and installation media. The same chosen
 workspace password protects fscrypt recovery/unlock. The plan selects `keep` or
 `close` on leaving through existing DE lifecycle handling. There is no plaintext
 fallback if fscrypt configuration or filesystem support is unavailable.
@@ -65,6 +71,14 @@ existing unrelated accounts are never adopted or reset. Completed setup verifies
 identity but preserves later password, label, file and application-policy edits.
 Provisioned files are not replaced. The generated plan takes precedence over the
 automatic demonstration Workstation preset, even when setup is incomplete.
+
+After an interrupted application policy update, retry initialization with the
+same plan and package set. Setup verifies the recorded inputs and unit masks.
+If the generated policy is already in place, setup resumes without rewriting
+it. An outstanding write requires the original file with unchanged identity,
+change time and content. A missing original, conflicting edit or incomplete
+record requires administrator review. Preserve the receipts and compare the
+policy with the plan before deciding how to recover.
 
 Package-specific offline imports use declarations installed by the package under
 `/usr/share/karyo-linux/composition-handlers/<reverse.dns.ID>.json`. A declaration

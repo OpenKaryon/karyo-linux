@@ -12,8 +12,23 @@ from karyo_profiles.model import root_file
 from karyo_profiles.storage import atomic_write, trusted_directory
 
 
+class CompositionError(ValueError):
+    """A fixed diagnostic without input data, safe to show to the administrator."""
+
+
 def encoded(value):
     return (json.dumps(value, sort_keys=True, ensure_ascii=False) + '\n').encode()
+
+
+def check_root_file(info, subject, limit):
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+        raise CompositionError(subject + ' must be a regular file with one link')
+    if info.st_uid != 0:
+        raise CompositionError(subject + ' owner must be root')
+    if stat.S_IMODE(info.st_mode) != 0o600:
+        raise CompositionError(subject + ' mode must be 0600')
+    if info.st_size > limit:
+        raise CompositionError(subject + ' exceeds its size limit')
 
 
 def private_read(path, limit=1024 * 1024):
@@ -24,10 +39,7 @@ def private_read(path, limit=1024 * 1024):
     finally:
         os.close(directory)
     with os.fdopen(descriptor, 'rb') as stream:
-        info = os.fstat(stream.fileno())
-        if (not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_nlink != 1
-                or stat.S_IMODE(info.st_mode) != 0o600 or info.st_size > limit):
-            raise ValueError('Composition input must be a bounded private root file')
+        check_root_file(os.fstat(stream.fileno()), 'Composition input', limit)
         data = stream.read(limit + 1)
     if len(data) > limit:
         raise ValueError('Composition input exceeds its limit')
@@ -67,8 +79,10 @@ def install_file(account, target, data):
                 os.close(parent)
                 parent = child
             info = os.fstat(parent)
-            if info.st_uid not in (0, account.uid) or info.st_mode & 0o022:
-                raise ValueError('Composition home directory ownership changed')
+            if info.st_uid not in (0, account.uid):
+                raise CompositionError('Composition home directory owner changed')
+            if info.st_mode & 0o022:
+                raise CompositionError('Composition home directory mode allows group or other writes')
         try:
             previous = os.open(parts[-1], os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)
         except FileNotFoundError:
@@ -76,10 +90,14 @@ def install_file(account, target, data):
         else:
             with os.fdopen(previous, 'rb') as stream:
                 info = os.fstat(stream.fileno())
-                if (not stat.S_ISREG(info.st_mode) or info.st_uid != account.uid or info.st_gid != account.gid
-                        or stat.S_IMODE(info.st_mode) != 0o600 or info.st_nlink != 1
-                        or stream.read(len(data) + 1) != data):
-                    raise ValueError('Existing home data conflicts with initial composition')
+                if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+                    raise CompositionError('Existing home file type conflicts with initial composition')
+                if info.st_uid != account.uid or info.st_gid != account.gid:
+                    raise CompositionError('Existing home file owner conflicts with initial composition')
+                if stat.S_IMODE(info.st_mode) != 0o600:
+                    raise CompositionError('Existing home file mode conflicts with initial composition')
+                if stream.read(len(data) + 1) != data:
+                    raise CompositionError('Existing home data conflicts with initial composition')
             return
         temporary = '.karyo-composition-' + uuid.uuid4().hex
         descriptor = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=parent)
@@ -129,8 +147,10 @@ def run_handler(entry, account, directory=Path('/usr/share/karyo-linux/compositi
     parent = trusted_directory(executable.parent)
     os.close(parent)
     info = executable.lstat()
-    if not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o6022 or not info.st_mode & 0o111:
-        raise ValueError('Handler executable ownership changed')
+    if not stat.S_ISREG(info.st_mode) or info.st_uid != 0:
+        raise CompositionError('Handler executable must be a regular file owned by root')
+    if info.st_mode & 0o6022 or not info.st_mode & 0o111:
+        raise CompositionError('Handler executable mode is unsafe or not executable')
     package_owner(executable, entry['package'])
     arguments = value['arguments']
     if (not isinstance(arguments, list) or not 1 <= len(arguments) <= 16

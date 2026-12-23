@@ -7,8 +7,9 @@ import re
 import subprocess
 
 from karyo_profiles.application_catalog import load, parse
+from karyo_profiles.journal import unique_object
 from karyo_profiles.storage import atomic_write, trusted_directory
-from composition_files import encoded, private_read, publish
+from composition_files import CompositionError, encoded, private_read, publish
 from composition_system import masked_units
 
 
@@ -76,23 +77,57 @@ def package_files(package):
     return result.stdout.splitlines()
 
 
+def policy_identity(path):
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        return None
+    return [info.st_dev, info.st_ino, info.st_ctime_ns]
+
+
 def apply_policy(plan, directory, state, digest, *, policy_path=Path('/etc/karyo/application-roles.json'),
                  files_for_package=package_files, mask=True):
     receipt = state / 'policy.json'
-    if receipt.exists():
-        previous = json.loads(private_read(receipt))
-        if previous.get('plan') != digest or previous.get('phase') != 'complete':
-            raise ValueError('Interrupted composition policy needs administrator review')
-        return
+    interrupted = None
+    if os.path.lexists(receipt):
+        interrupted = json.loads(private_read(receipt), object_pairs_hook=unique_object)
+        if not isinstance(interrupted, dict) or interrupted.get('schema') != 1:
+            raise CompositionError('Invalid composition policy receipt needs administrator review')
+        if interrupted.get('plan') != digest:
+            raise CompositionError('Composition policy belongs to another plan and needs administrator review')
+        if interrupted.get('phase') == 'complete':
+            return
+        if interrupted.get('phase') not in ('pending', 'written') or 'previous' not in interrupted:
+            raise CompositionError('Interrupted composition policy needs administrator review')
+    observed = policy_identity(policy_path)
     current = load(policy_path)
-    generated = application_policy(plan, current, files_for_package)
+    previous = current if interrupted is None else interrupted['previous']
+    generated = application_policy(plan, previous, files_for_package)
     units = masked_units(directory)
-    publish(receipt, {'schema': 1, 'plan': digest, 'phase': 'pending', 'previous': current})
-    descriptor = trusted_directory(policy_path.parent, create=True)
-    try:
-        atomic_write(descriptor, policy_path.name, encoded(generated), mode=0o644)
-    finally:
-        os.close(descriptor)
+    original = observed if interrupted is None else interrupted.get('original')
+    intent = {'schema': 1, 'plan': digest, 'phase': 'pending', 'previous': previous,
+              'original': original, 'generated': generated, 'units': units, 'mask': mask}
+    if policy_identity(policy_path) != observed:
+        raise CompositionError('Application policy changed during setup and needs administrator review')
+    written = False
+    if interrupted is None:
+        publish(receipt, intent)
+    else:
+        # Resume only when every recorded input reproduces the same intent.
+        if encoded({**intent, 'phase': interrupted['phase']}) != encoded(interrupted):
+            raise CompositionError('Interrupted composition policy inputs cannot be verified; administrator review needed')
+        written = encoded(current) == encoded(generated)
+        # Previous content after a recorded write is a manual restore, not a missed write.
+        if not written and (interrupted['phase'] == 'written' or encoded(current) != encoded(previous)
+                            or original is None or original != observed):
+            raise CompositionError('Application policy may have been edited after interruption and needs administrator review')
+    if not written:
+        descriptor = trusted_directory(policy_path.parent, create=True)
+        try:
+            atomic_write(descriptor, policy_path.name, encoded(generated), mode=0o644)
+        finally:
+            os.close(descriptor)
+    publish(receipt, {**intent, 'phase': 'written'})
     if units and mask:
         subprocess.run(['/usr/bin/systemctl', 'mask', '--', *units], check=True,
                        stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=30)

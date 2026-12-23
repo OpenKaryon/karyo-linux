@@ -19,11 +19,13 @@ from karyo_profiles.management import UserProvisioner
 from karyo_profiles.model import DesktopSettings
 from karyo_profiles.provision import AccountProvisioner, CreationError, LocalBackend
 from karyo_profiles.storage import ConfigStore, trusted_directory
-from composition_files import encoded, install_file, private_read, publish, relative, run_handler
+from composition_files import (CompositionError, check_root_file, encoded, install_file, private_read,
+                               publish, relative, run_handler)
 
 PLAN = Path('/etc/karyo-linux/composition')
 STATE = Path('/var/lib/karyo-linux/composition')
 NAME = re.compile(r'[a-z][a-z0-9_-]{0,30}')
+PASSWORD_LIMIT = 1024
 
 
 def identifier(value):
@@ -139,11 +141,28 @@ def read_plan(directory):
     return value
 
 
+def check_password(password):
+    """Reject input the account tools cannot accept before any state is published."""
+    if not isinstance(password, str) or not password:
+        raise CompositionError('The password must not be empty')
+    if any(char in password for char in '\0\r\n'):
+        raise CompositionError('The password must be a single line without NUL')
+    try:
+        size = len(password.encode())
+    except UnicodeEncodeError:
+        raise CompositionError('The password must be valid UTF-8 text') from None
+    if size > PASSWORD_LIMIT:
+        raise CompositionError('The password must not exceed 1024 UTF-8 bytes')
+
+
 def identity(account):
     info = Path(account.home).lstat()
-    if (not stat.S_ISDIR(info.st_mode) or info.st_uid != account.uid or info.st_gid != account.gid
-            or info.st_mode & 0o077):
-        raise ValueError('Captured composition home ownership changed')
+    if not stat.S_ISDIR(info.st_mode):
+        raise CompositionError('Captured composition home is not a directory')
+    if info.st_uid != account.uid or info.st_gid != account.gid:
+        raise CompositionError('Captured composition home owner changed')
+    if info.st_mode & 0o077:
+        raise CompositionError('Captured composition home mode allows group or other access')
     return {'name': account.name, 'uid': account.uid, 'gid': account.gid, 'home': account.home,
             'device': info.st_dev, 'inode': info.st_ino}
 
@@ -189,12 +208,9 @@ class Composition:
         fd = trusted_directory(self.seeds)
         try:
             if stat.S_IMODE(os.fstat(fd).st_mode) != 0o700:
-                raise ValueError('External file directory must be private')
+                raise CompositionError('External file directory mode must be 0700')
             for name in names:
-                info = os.stat(name, dir_fd=fd, follow_symlinks=False)
-                if (not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_nlink != 1
-                        or stat.S_IMODE(info.st_mode) != 0o600 or info.st_size > 1024 * 1024):
-                    raise ValueError('External files must be private and bounded')
+                check_root_file(os.stat(name, dir_fd=fd, follow_symlinks=False), 'External file', 1024 * 1024)
         finally:
             os.close(fd)
         expected = {'schema': 1, 'plan': self.digest, 'files': names}
@@ -244,20 +260,36 @@ class Composition:
             return None
         value = json.loads(private_read(path))
         if value.get('schema') != 1 or value.get('plan') != self.digest:
-            raise ValueError('Existing composition needs an explicit administrator migration')
+            raise CompositionError('Existing composition needs an explicit administrator migration')
         return value
 
+    def needs_password(self, user, workspace):
+        """Only the creation of a protected account consumes a password."""
+        if self.receipt(user, workspace) is not None or self.needs_export(user, workspace):
+            return False
+        main = user['workspaces'][0]
+        independent = user['account'] != {'installer': True}
+        if workspace is main:
+            return independent
+        if independent and self.receipt(user, main) is None:
+            return False
+        return workspace['password'] == 'separate'
+
     def verify_receipt(self, receipt, owner=None):
-        account = self.accounts.account(receipt['account']['name'])
-        if identity(account) != receipt['account']:
-            raise ValueError('Captured composition account identity changed')
+        captured = receipt['account']
+        account = self.accounts.account(captured['name'])
+        # Compare the account first: a changed UID also makes the home owner differ.
+        if any(getattr(account, key) != captured.get(key) for key in ('name', 'uid', 'gid', 'home')):
+            raise CompositionError('Captured composition account identity changed')
+        if identity(account) != captured:
+            raise CompositionError('Captured composition home identity changed')
         with self.store.locked():
             mapping = self.store.ownership()
             if owner is None:
                 if mapping.owner(account.name) != account.name:
-                    raise ValueError('Independent person became a child workspace')
+                    raise CompositionError('Independent person became a child workspace')
             elif mapping.owner(account.name) != owner.name or receipt.get('owner_uid') != owner.uid:
-                raise ValueError('Captured workspace family changed')
+                raise CompositionError('Captured workspace family changed')
         return account
 
     def finish(self, user, workspace, account, receipt):
@@ -294,16 +326,16 @@ class Composition:
             account = self.verify_receipt(previous)
             if account != self.owner or any((item['user'], item['workspace']) == (user['id'], workspace['id'])
                                             for item in self.plan['extensions']):
-                raise ValueError('Interrupted owner setup needs administrator review')
+                raise CompositionError('Interrupted owner setup needs administrator review')
             self.prepare_home(user, workspace, account)
             previous['phase'] = 'created'
             publish(self.path(user, workspace), previous)
         if previous:
             if previous.get('phase') not in ('created', 'complete'):
-                raise ValueError('Interrupted user creation needs administrator review')
+                raise CompositionError('Interrupted user creation needs administrator review')
             account = self.verify_receipt(previous)
             if user['account'] == {'installer': True} and account != self.owner:
-                raise ValueError('Installer owner identity changed')
+                raise CompositionError('Installer owner identity changed')
             return account if previous['phase'] == 'complete' else self.finish(user, workspace, account, previous)
         intent = {'schema': 1, 'plan': self.digest, 'phase': 'pending'}
         if user['account'] == {'installer': True}:
@@ -314,8 +346,10 @@ class Composition:
             descriptor = os.open(account.home, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
             try:
                 info = os.fstat(descriptor)
-                if info.st_uid != account.uid or info.st_gid != account.gid or info.st_mode & 0o022:
-                    raise ValueError('Initial owner home ownership changed')
+                if info.st_uid != account.uid or info.st_gid != account.gid:
+                    raise CompositionError('Initial owner home owner changed')
+                if info.st_mode & 0o022:
+                    raise CompositionError('Initial owner home mode allows group or other writes')
                 os.fchmod(descriptor, 0o700)
             finally:
                 os.close(descriptor)
@@ -325,6 +359,7 @@ class Composition:
         else:
             if password is None:
                 return None
+            check_password(password)
             publish(self.path(user, workspace), intent)
             try:
                 account = UserProvisioner(self.store, PreparedUserBackend(
@@ -343,7 +378,7 @@ class Composition:
         previous = self.receipt(user, workspace)
         if previous:
             if previous.get('phase') not in ('created', 'complete'):
-                raise ValueError('Interrupted workspace creation needs administrator review')
+                raise CompositionError('Interrupted workspace creation needs administrator review')
             account = self.verify_receipt(previous, owner)
             if 'vpn_chain' in workspace and previous['phase'] == 'complete':
                 from karyo_profiles.chain_provision import verify_installed
@@ -359,8 +394,12 @@ class Composition:
             return account if previous['phase'] == 'complete' else self.finish(user, workspace, account, previous)
         if self.needs_export(user, workspace):
             return None
-        if workspace['password'] == 'separate' and password is None:
-            return None
+        if workspace['password'] == 'separate':
+            if password is None:
+                return None
+            check_password(password)
+        else:
+            password = None
         if workspace['home_encryption'] == 'fscrypt':
             from composition_system import prepare_storage
             prepare_storage()
@@ -406,24 +445,31 @@ class Composition:
         apply_policy(self.plan, self.directory, self.state, self.digest)
         return {'status': 'initialized', 'pending_passwords': pending, 'pending_external': external}
 
-    def configure(self, user_id, workspace_id, password):
+    def select(self, user_id, workspace_id):
         user = next((item for item in self.plan['users'] if item['id'] == user_id), None)
         if user is None:
-            raise ValueError('Unknown composition user')
+            raise CompositionError('Unknown composition user')
         workspace = next((item for item in user['workspaces'] if item['id'] == workspace_id), None)
         if workspace is None:
-            raise ValueError('Unknown composition workspace')
+            raise CompositionError('Unknown composition workspace')
+        return user, workspace
+
+    def configure(self, user_id, workspace_id, password):
+        user, workspace = self.select(user_id, workspace_id)
+        needed = self.needs_password(user, workspace)
+        if needed:
+            check_password(password)
         if workspace is user['workspaces'][0]:
             account = self.main_account(user, password=password)
         else:
             owner = self.main_account(user)
             if owner is None:
-                raise ValueError('Configure the independent person before its child workspace')
+                raise CompositionError('Configure the independent person before its child workspace')
             account = self.child(user, workspace, owner, password=password)
         if account is None:
-            raise ValueError('Supply the external file collection for this workspace')
+            raise CompositionError('Supply the external file collection for this workspace')
         self.initialize()
-        return {'status': 'configured', 'uid': account.uid}
+        return {'status': 'configured', 'uid': account.uid, 'password_set': needed}
 
 
 def main():
@@ -460,22 +506,30 @@ def main():
             engine = Composition(PLAN, STATE, owner, seed_directory=args.seed_directory)
             if args.operation == 'configure':
                 if args.user is None or args.workspace is None:
-                    raise ValueError('Select the declared user and workspace')
-                if args.password_stdin:
+                    raise CompositionError('Select the declared user and workspace')
+                password = None
+                needed = engine.needs_password(*engine.select(args.user, args.workspace))
+                if needed and args.password_stdin:
                     from karyo_profiles.entrypoints import read_password
                     password = read_password()
-                else:
+                elif needed:
                     password = getpass.getpass('New password (also unlocks encrypted files): ')
                     if password != getpass.getpass('Repeat new password: '):
-                        raise ValueError('The passwords do not match')
+                        raise CompositionError('The passwords do not match')
                 result = engine.configure(args.user, args.workspace, password)
                 password = None
+                if not result['password_set']:
+                    print('No password was needed. Existing passwords were not changed.', file=sys.stderr)
             else:
                 if args.user or args.workspace or args.password_stdin:
                     raise ValueError('Initialize has no password arguments')
                 result = engine.initialize()
             print(json.dumps(result))
         return 0
-    except (OSError, ValueError, RuntimeError, KeyError, TypeError, subprocess.SubprocessError):
+    except (OSError, ValueError, RuntimeError, KeyError, TypeError, subprocess.SubprocessError) as error:
+        # Library messages may quote input; only fixed composition diagnostics are shown.
+        if isinstance(error, CompositionError):
+            print('Composition setup stopped: ' + str(error), file=sys.stderr)
+            return 1
         print('Composition setup needs administrator review; existing data was retained. No password was logged.', file=sys.stderr)
         return 1

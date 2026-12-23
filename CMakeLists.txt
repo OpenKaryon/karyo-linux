@@ -167,4 +167,8 @@ install(FILES LICENSE docs/COMPOSITION.md
 if(BUILD_TESTING)
   add_test(NAME distro-composition COMMAND ${Python3_EXECUTABLE} -B -m unittest discover
       -s ${CMAKE_CURRENT_SOURCE_DIR}/tests -p test_composition.py)
+  add_test(NAME distro-workstation-defaults COMMAND ${Python3_EXECUTABLE} -B -m unittest discover
+      -s ${CMAKE_CURRENT_SOURCE_DIR}/tests -p test_workstation_defaults.py)
+  add_test(NAME distro-rootless-setup COMMAND ${Python3_EXECUTABLE} -B -m unittest discover
+      -s ${CMAKE_CURRENT_SOURCE_DIR}/tests -p test_rootless_setup.py)
 endif()

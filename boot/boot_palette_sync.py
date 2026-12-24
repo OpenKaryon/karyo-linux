@@ -16,6 +16,7 @@ import tempfile
 from boot_palettes import all_themes, theme_name
 from owner_policy import CONFIG, account, read_owner
 
+POLICY = Path('/etc/default/karyo-boot')
 DIRECTORY = Path('/var/lib/karyo-linux/boot')
 MARKER = DIRECTORY / 'plymouth-adopted'
 STATUS = DIRECTORY / 'palette.json'
@@ -26,11 +27,14 @@ PROCESSES = Path('/proc')
 def automatic(text):
     selected = 'auto'
     for line in text.splitlines():
-        if line.lstrip().startswith('KARYO_BOOT_APPEARANCE='):
-            words = shlex.split(line.split('=', 1)[1], comments=True)
+        line = line.lstrip()
+        if line.startswith(('export ', 'export\t')):
+            line = line[6:].lstrip()
+        if line.startswith('KARYO_BOOT_APPEARANCE='):
+            words = shlex.split(line, comments=True)
             if len(words) != 1:
-                return False
-            selected = words[0]
+                raise ValueError('Unsupported KARYO_BOOT_APPEARANCE assignment')
+            selected = words[0].partition('=')[2]
     return selected == 'auto'
 
 
@@ -138,8 +142,12 @@ def confirm(theme):
                 raise ValueError('Generated initramfs does not contain the selected palette')
 
 
-def synchronize(operation):
-    if not automatic(private_read(Path('/etc/default/karyo-boot'))):
+def synchronize(operation, check=False):
+    try:
+        policy = private_read(POLICY)
+    except FileNotFoundError:
+        policy = ''  # The installed boot policy is automatic without this file.
+    if not automatic(policy):
         if operation != 'sync':
             raise ValueError('Factory palette requires automatic boot appearance')
         return 'Administrator disabled automatic appearance'
@@ -184,6 +192,8 @@ def synchronize(operation):
         attempts = 0
     if not Path('/usr/share/plymouth/themes', desired, desired + '.plymouth').is_file():
         raise ValueError('Selected packaged palette is unavailable')
+    if check:
+        return None  # A change is due; the caller locks and repeats every check.
     state = {'phase': 'pending', 'previous': marker, 'desired': desired, 'attempts': attempts + 1}
     publish(STATUS, json.dumps(state) + '\n')
     run([CHOOSER, desired])
@@ -207,8 +217,12 @@ def main():
     if os.geteuid() != 0:
         parser.exit(1, 'Run the palette synchronizer as root\n')
     try:
-        with transaction():
-            print(synchronize(args.operation))
+        # Most timer runs change nothing; settle those without the package locks.
+        outcome = synchronize('sync', check=True) if args.operation == 'sync' else None
+        if outcome is None:
+            with transaction():
+                outcome = synchronize(args.operation)
+        print(outcome)
         return 0
     except BlockingIOError:
         print('Boot palette deferred while another package or palette transaction runs')

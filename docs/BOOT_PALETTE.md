@@ -26,7 +26,11 @@ An installed change uses native update-initramfs and confirms both selected
 descriptor and script in every generated image. Root-owned pending state bounds
 retries to three for an unchanged selection. A failed run retains pending state
 and reports failure; it does not report an unconfirmed rebuild as complete.
-The timer defers while APT/dpkg or another palette transaction holds its lock.
+The timer first checks whether the palette needs to change without taking
+package locks. A missing `/etc/default/karyo-boot` selects automatic appearance.
+Set `KARYO_BOOT_APPEARANCE=manual` to opt out. When a change is due, the timer
+acquires the palette and package locks and repeats the checks before writing.
+If another transaction holds a lock, it defers the change until a later run.
 The live overlay selects its shutdown theme without rewriting the boot medium or
 performing an expensive initramfs rebuild.
 

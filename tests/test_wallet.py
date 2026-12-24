@@ -90,6 +90,40 @@ class WalletTest(unittest.TestCase):
         obj.Unlock.assert_not_called()
         obj.Prompt.assert_not_called()
 
+    def test_greeter_is_installed_without_changing_authentication_or_autologin(self):
+        import json
+        conf = (PLATFORM / '40-karyo-greeter.conf').read_text()
+        self.assertEqual([line for line in conf.splitlines() if '=' in line],
+                         ['greeter-session=karyo-lightdm-greeter'])
+        root = PLATFORM.parent
+        policy = json.loads((root / 'packages/session_policy.json').read_text())['package']
+        self.assertTrue(any(x.startswith('karyo-lightdm-greeter (') for x in policy['depends']))
+        for edition in ('standard', 'workstation'):
+            packages = json.loads((root / 'images' / (edition + '.json')).read_text())['packages']
+            self.assertIn('karyo-linux-session-policy=' + policy['version'], packages)
+            self.assertEqual(sum(p.startswith('karyo-lightdm-greeter=') for p in packages), 1)
+            self.assertIn('lightdm-gtk-greeter', packages)
+
+    def test_installer_alias_tracks_install_and_removal(self):
+        import subprocess
+        import tempfile
+        with tempfile.TemporaryDirectory() as path:
+            def invoke(script, action):
+                return subprocess.check_output(
+                    ['/bin/sh', str(PLATFORM / script), action],
+                    env={'PATH': path}, text=True).strip()
+
+            for name, body in [('systemctl', 'exit 0'), ('update-alternatives', 'echo "$@"')]:
+                tool = Path(path) / name
+                tool.write_text('#!/bin/sh\n' + body + '\n')
+                tool.chmod(0o755)
+            alias = '/usr/share/xgreeters/lightdm-greeter.desktop'
+            entry = '/usr/share/xgreeters/karyo-lightdm-greeter.desktop'
+            self.assertEqual(invoke('postinst', 'configure'),
+                             f'--install {alias} lightdm-greeter {entry} 70')
+            self.assertEqual(invoke('postrm', 'upgrade'), '')
+            self.assertEqual(invoke('postrm', 'remove'), f'--remove lightdm-greeter {entry}')
+
     def test_only_regular_lightdm_login_uses_wallet(self):
         conf = (PLATFORM / '40-karyo-wallet.conf').read_text()
         self.assertEqual([line for line in conf.splitlines() if '=' in line],

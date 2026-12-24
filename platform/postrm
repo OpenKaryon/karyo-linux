@@ -1,6 +1,11 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-or-later
 set -eu
+case "$1" in
+    remove|disappear)
+        update-alternatives --remove lightdm-greeter /usr/share/xgreeters/karyo-lightdm-greeter.desktop
+        ;;
+esac
 if [ -d /run/systemd/system ]; then
     systemctl daemon-reload
 fi

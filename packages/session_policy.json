@@ -5,7 +5,7 @@
   },
   "package": {
     "name": "karyo-linux-session-policy",
-    "version": "0.1.0-7",
+    "version": "0.1.0-8",
     "architecture": "amd64",
     "maintainer": "Karyo Developers <developers@karyo.invalid>",
     "description": "Initial Karyo Linux owner and main desktop policy",
@@ -24,6 +24,7 @@
       "karyo-profile-login",
       "network-manager",
       "systemd-resolved",
+      "karyo-lightdm-greeter (>= 0.1.0-1)",
       "lightdm"
     ],
     "maintainer_scripts": {

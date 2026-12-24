@@ -54,13 +54,27 @@ the bounded native fixture described in [the receipt](VALIDATION_BOOT_PREPARATIO
 Actual PID1/OS boot with the changed inputs remains a separate gate before a
 new image is claimed accepted.
 
+## Login screen
+
+The session policy installs `40-karyo-greeter.conf` and depends on
+`karyo-lightdm-greeter`. LightDM continues to own authentication. The
+Standard and Workstation images retain the GTK fallback. If the installer
+sets the generic `lightdm-greeter` in `/etc/lightdm/lightdm.conf`, the policy
+registers Karyo at priority 70 above GTK at 60. A manual selection for that
+alias is preserved. Check it with `update-alternatives --query lightdm-greeter`.
+
+To select GTK explicitly, set `greeter-session=lightdm-gtk-greeter` under
+`[Seat:*]` in the main configuration or in a local drop-in if the main file
+does not set it. Check the effective configuration with
+`lightdm --show-config` and test after a normal reboot.
+
 ## Wallet at password login
 
 Standard and Workstation use the session policy package to select
 `karyo-lightdm` for interactive LightDM logins. Its PAM stack includes
 Debian's existing `lightdm` stack, including the managed network handoff,
 then adds optional KWallet authentication and session hooks. The package
-leaves the common PAM files, greeter, autologin, workspace entry and screen
+leaves the common PAM files, autologin, workspace entry and screen
 lock unchanged. Install the matching session and profile packages together
 and reboot before testing a login. The running profile host must understand
 the new service name.

@@ -1,6 +1,11 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-or-later
 set -eu
+# Installed systems may select Debian's generic greeter in lightdm.conf.
+if [ "$1" = configure ]; then
+    update-alternatives --install /usr/share/xgreeters/lightdm-greeter.desktop \
+        lightdm-greeter /usr/share/xgreeters/karyo-lightdm-greeter.desktop 70
+fi
 if [ -d /run/systemd/system ]; then
     systemctl daemon-reload
 fi

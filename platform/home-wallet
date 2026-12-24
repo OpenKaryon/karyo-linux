@@ -1,0 +1,94 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Finish the LightDM wallet handoff in the authenticated Wayland session."""
+import os
+from pathlib import Path
+import stat
+import subprocess
+import sys
+import time
+
+import dbus
+
+SERVICE = 'org.freedesktop.secrets'
+API = 'org.freedesktop.Secret.Service'
+DEFAULT = '/org/freedesktop/secrets/collection/kdewallet'
+INIT = '/usr/share/libpam-kwallet-common/pam_kwallet_init'
+SESSION_KEYS = (
+    'HOME', 'USER', 'LOGNAME', 'LANG', 'LANGUAGE', 'LC_ALL', 'LC_CTYPE',
+    'WAYLAND_DISPLAY', 'DISPLAY', 'XAUTHORITY', 'DBUS_SESSION_BUS_ADDRESS',
+    'XDG_RUNTIME_DIR', 'XDG_CURRENT_DESKTOP', 'XDG_SESSION_TYPE',
+    'XDG_SESSION_DESKTOP', 'QT_QPA_PLATFORM', 'PAM_KWALLET5_LOGIN',
+)
+
+
+def handoff_environment(env, uid):
+    runtime = Path('/run/user') / str(uid)
+    if not uid or env.get('XDG_RUNTIME_DIR') != str(runtime):
+        return None
+    endpoint = runtime / 'kwallet5.socket'
+    if env.get('PAM_KWALLET5_LOGIN') != str(endpoint):
+        return None
+    if not env.get('WAYLAND_DISPLAY') or not env.get('DBUS_SESSION_BUS_ADDRESS'):
+        return None
+    directory = runtime.lstat()
+    socket = endpoint.lstat()
+    if (not stat.S_ISDIR(directory.st_mode) or directory.st_uid != uid
+            or directory.st_mode & 0o077 or not stat.S_ISSOCK(socket.st_mode)
+            or socket.st_uid != uid):
+        return None
+    # The upstream helper sends its entire environment to the daemon.
+    clean = {key: env[key] for key in SESSION_KEYS if key in env}
+    if any('\n' in value or '\r' in value for value in clean.values()):
+        return None
+    return dict(clean, PATH='/usr/bin:/bin')
+
+
+def ready(bus):
+    # KWallet 6.13 can open kdewallet through PAM while its Secret Service
+    # collection still has no handle. Only attach that exact, already open
+    # wallet. Do not start providers or try to unlock a user's other wallets.
+    end = time.monotonic() + 2
+    requested = False
+    while time.monotonic() < end:
+        try:
+            owner = bus.get_name_owner(SERVICE)
+            if owner != bus.get_name_owner('org.kde.kwalletd6'):
+                return False
+            service = bus.get_object(owner, '/org/freedesktop/secrets', introspect=False)
+            path = service.ReadAlias('default', dbus_interface=API, timeout=0.25)
+            if path == DEFAULT:
+                collection = bus.get_object(owner, path, introspect=False)
+                if not collection.Get('org.freedesktop.Secret.Collection', 'Locked',
+                                      dbus_interface=dbus.PROPERTIES_IFACE, timeout=0.25):
+                    return True
+                native = bus.get_object(owner, '/modules/kwalletd6', introspect=False)
+                if not requested and native.isOpen(dbus.String('kdewallet'),
+                                                   dbus_interface='org.kde.KWallet', timeout=0.25):
+                    requested = True
+                    _, prompt = service.Unlock(dbus.Array([path], signature='o'),
+                                               dbus_interface=API, timeout=0.25)
+                    if prompt != '/':
+                        bus.get_object(owner, prompt, introspect=False).Prompt(
+                            '', dbus_interface='org.freedesktop.Secret.Prompt', timeout=0.25)
+            elif path != '/':
+                return False
+        except dbus.DBusException:
+            pass
+        time.sleep(0.05)
+    return False
+
+
+def main():
+    clean = handoff_environment(os.environ, os.getuid())
+    if not clean:
+        return 1
+    subprocess.run([INIT], env=clean, stdin=subprocess.DEVNULL, check=True, timeout=1)
+    return 0 if ready(dbus.SessionBus()) else 1
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except (OSError, subprocess.SubprocessError, dbus.DBusException):
+        sys.exit(1)

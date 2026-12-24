@@ -1,0 +1,6 @@
+#%PAM-1.0
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Keep Debian's login checks and run after common-auth and common-session.
+@include lightdm
+-auth optional pam_kwallet5.so
+-session optional pam_kwallet5.so auto_start

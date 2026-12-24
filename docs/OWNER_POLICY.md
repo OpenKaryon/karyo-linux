@@ -53,3 +53,33 @@ The packaged service conditions and live/installed delegation workflow passed
 the bounded native fixture described in [the receipt](VALIDATION_BOOT_PREPARATION.md).
 Actual PID1/OS boot with the changed inputs remains a separate gate before a
 new image is claimed accepted.
+
+## Wallet at password login
+
+Standard and Workstation use the session policy package to select
+`karyo-lightdm` for interactive LightDM logins. Its PAM stack includes
+Debian's existing `lightdm` stack, including the managed network handoff,
+then adds optional KWallet authentication and session hooks. The package
+leaves the common PAM files, greeter, autologin, workspace entry and screen
+lock unchanged. Install the matching session and profile packages together
+and reboot before testing a login. The running profile host must understand
+the new service name.
+
+PAM starts KWallet 6 using the login password. The ordinary session helper
+passes a limited graphical environment through the vendor initializer.
+The helper only requests the default Secret Service collection when it
+corresponds to an already open native `kdewallet` on the same bus owner.
+The Qt 6 QCA plugins provide the backend needed by libsecret clients.
+No application credentials or wallet passwords belong in the image.
+
+Test a fresh password login by storing a disposable value through libsecret.
+After powering off and signing in again, check the collection is unlocked
+and read back the same value. Remove the test entry. A custom wallet, a
+different password, a disabled provider or a stale default alias can still
+require manual attention. Existing wallets and configuration are never
+reset by the session helper.
+
+To return to the Debian login stack, set `pam-service=lightdm` in the
+administrator's `[Seat:*]` section and verify the effective setting with
+`lightdm --show-config`. Reboot before downgrading the profile host.
+This keeps the user's wallet files intact.

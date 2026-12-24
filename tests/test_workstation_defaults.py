@@ -17,10 +17,15 @@ PLATFORM = Path(__file__).parents[1] / 'platform'
 @dataclass(frozen=True)
 class Settings:
     workstation: bool = False
+    password: str = 'none'
 
 
 class CreationError(RuntimeError):
     retained = False
+
+
+class PowerLoss(BaseException):
+    """End a run where no error handler can react."""
 
 
 # Model only the DE interfaces used here; the installed library is not required.
@@ -55,8 +60,10 @@ class FakeFamily:
     def save_settings(self, name, value):
         self.saved[name] = value
 
-    def add(self, uid, label, *, protection):
+    def add(self, uid, label, *, protection, workstation=False):
         self.added.append((uid, label, protection))
+        # The DE saves the new settings before it activates the account.
+        self.saved['work'] = Settings(workstation=workstation)
         self.members += ('work',)
         return SimpleNamespace(name='work', uid=1001)
 
@@ -69,6 +76,99 @@ class WorkstationDefaultsTest(unittest.TestCase):
 
     def initialize(self, family):
         return defaults.initialize(self.owner, family, family, self.state)
+
+    def write(self, **receipt):
+        self.state.write_text(json.dumps({'schema': 1, 'owner_uid': 1000, **receipt}))
+
+    def phase(self):
+        return json.loads(self.state.read_text())['phase']
+
+    def interrupt(self, family, phase):
+        """Lose power just before the receipt would reach this phase."""
+        publish = defaults.publish
+
+        def stop(path, value):
+            if value['phase'] == phase:
+                raise PowerLoss
+            publish(path, value)
+
+        with patch.object(defaults, 'publish', stop), self.assertRaises(PowerLoss):
+            self.initialize(family)
+
+    def assert_closed(self, family, message):
+        """A refused retry changes nothing, however often it is repeated."""
+        before = self.state.read_bytes(), family.members, dict(family.saved), list(family.added)
+        for _ in range(2):
+            with self.assertRaisesRegex(ValueError, message):
+                self.initialize(family)
+        self.assertEqual((self.state.read_bytes(), family.members, family.saved, family.added), before)
+
+    def test_interruption_before_the_created_receipt_keeps_the_preset(self):
+        family = FakeFamily('firstowner')
+        self.interrupt(family, 'created')
+        self.assertEqual(self.phase(), 'pending')
+        self.assertEqual(family.members, ('firstowner', 'work'))
+        self.assertEqual(family.saved, {'work': Settings(workstation=True)})
+        self.assert_closed(family, 'administrator review')
+        self.assertEqual(len(family.added), 1)
+
+    def test_pending_receipt_never_adds_adopts_or_resets_an_account(self):
+        for members in (('firstowner',), ('firstowner', 'work'), ('firstowner', 'personal')):
+            with self.subTest(members=members):
+                self.write(phase='pending')
+                family = FakeFamily(*members)
+                self.assert_closed(family, 'administrator review')
+                self.assertEqual((family.added, family.saved), ([], {}))
+
+    def test_first_run_respects_changes_made_immediately_after_activation(self):
+        family = FakeFamily('firstowner')
+        publish = defaults.publish
+
+        def change(path, value):
+            if value['phase'] == 'created':
+                family.saved['work'] = Settings()
+            publish(path, value)
+
+        with patch.object(defaults, 'publish', change):
+            self.initialize(family)
+        self.assertEqual(self.phase(), 'complete')
+        self.assertEqual(family.saved['work'], Settings())
+
+    def test_created_receipt_completes_once_and_keeps_later_choices(self):
+        for later in (Settings(workstation=True), Settings(), Settings(password='separate')):
+            with self.subTest(later=later):
+                self.state.unlink(missing_ok=True)
+                family = FakeFamily('firstowner')
+                self.interrupt(family, 'complete')
+                self.assertEqual(self.phase(), 'created')
+                family.saved['work'] = later
+                self.assertIn('initialized', self.initialize(family))
+                self.assertEqual(self.phase(), 'complete')
+                self.assertIn('retained', self.initialize(family))
+                self.assertEqual(family.saved, {'work': later})
+                self.assertEqual(len(family.added), 1)
+
+    def test_created_receipt_of_an_earlier_release_still_gets_the_preset(self):
+        earlier = {'phase': 'created', 'child': 'work', 'child_uid': 1001}
+        family = FakeFamily('firstowner', 'work')
+        self.write(**earlier)
+        self.assertIn('initialized', self.initialize(family))
+        self.assertEqual(self.phase(), 'complete')
+        self.assertEqual(family.saved, {'work': Settings(workstation=True)})
+        self.write(**earlier)
+        family.saved['work'] = Settings(password='separate')
+        self.assert_closed(family, 'settings changed')
+        self.assertEqual(family.added, [])
+
+    def test_unrelated_account_never_replaces_the_captured_one(self):
+        for members, message in ((('firstowner', 'work'), 'identity changed'),
+                                 (('firstowner', 'personal'), 'no longer')):
+            with self.subTest(members=members):
+                # The fake account database reports UID 1001 for every name.
+                self.write(phase='created', child='work', child_uid=1002, workstation=True)
+                family = FakeFamily(*members)
+                self.assert_closed(family, message)
+                self.assertEqual((family.added, family.saved), ([], {}))
 
     def test_populated_family_stays_skipped_after_admin_removal(self):
         family = FakeFamily('firstowner', 'existing')

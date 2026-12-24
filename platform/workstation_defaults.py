@@ -64,13 +64,15 @@ def initialize(owner, store, provisioner, state):
         previous = {'schema': 1, 'owner_uid': owner.pw_uid, 'phase': 'pending'}
         publish(state, previous)
         try:
-            child = provisioner.add(owner.pw_uid, 'Work', protection='none')
+            # The DE saves this before activating the account. An interruption
+            # cannot leave a usable Work without its preset.
+            child = provisioner.add(owner.pw_uid, 'Work', protection='none', workstation=True)
         except CreationError as error:
             if not error.retained:
                 state.unlink()
             raise
         child_name = child.name
-        previous.update(phase='created', child=child_name, child_uid=child.uid)
+        previous.update(phase='created', child=child_name, child_uid=child.uid, workstation=True)
         publish(state, previous)
     with store.locked():
         family = store.ownership().family(owner.pw_name)
@@ -79,11 +81,14 @@ def initialize(owner, store, provisioner, state):
         captured = provisioner.backend.accounts.account(child_name)
         if captured.uid != previous['child_uid']:
             raise ValueError('Captured Work account identity changed')
-        settings = store.settings(child_name)
-        if settings == DesktopSettings():
-            store.save_settings(child_name, replace(settings, workstation=True))
-        elif not settings.workstation:
-            raise ValueError('Work settings changed before initial preset completion')
+        if previous.get('workstation') is not True:
+            # Only older receipts predate the preset at activation. For new
+            # accounts, preserve any changes made since activation.
+            settings = store.settings(child_name)
+            if settings == DesktopSettings():
+                store.save_settings(child_name, replace(settings, workstation=True))
+            elif not settings.workstation:
+                raise ValueError('Work settings changed before initial preset completion')
     previous['phase'] = 'complete';publish(state, previous)
     return 'Fresh Home and Work preset initialized through the DE provisioner'
 

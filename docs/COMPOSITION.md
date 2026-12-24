@@ -14,6 +14,8 @@ sandbox. Installed desktop/autostart IDs are obtained from dpkg, never guessed
 from an application title. Declared roles extend the demonstration role policy.
 An optional selected catalog hides unlisted system applications in that workspace;
 explicit hidden launcher IDs or package launcher cohorts remain hidden everywhere.
+Workstation roles keep the runtime's rootless container setup in a selected
+catalog unless the role policy or an explicit hide excludes it.
 
 Automatic initialization creates the initial person's unprotected/shared-password
 workspaces. New people and separately protected workspaces remain pending until
@@ -29,6 +31,12 @@ carriage returns. Correct invalid input and run the command again. Validation
 happens before the creation receipt is written. For a verified existing account
 the command skips both the prompt and standard input, preserves the password
 and reports `"password_set": false` in the JSON result.
+
+If a different workspace has an unfinished creation receipt, a successful
+`configure` reports the number of affected workspaces in `pending_review`.
+An unfinished owner blocks its whole family. Inspect those receipts before
+retrying initialization. The selected workspace must always be settled, and
+unexpected account identities or invalid receipts still stop configuration.
 
 Trusted automation can use `--password-stdin` with the DE bounded input protocol.
 Keep the password out of argv, the plan, logs and installation media. The same chosen

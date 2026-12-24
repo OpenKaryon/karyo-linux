@@ -18,6 +18,9 @@ except ModuleNotFoundError as error:
     raise unittest.SkipTest('Composition checks require the installed DE profile library')
 
 
+CONTAINER_SETUP = 'karyo-workstation-containers.desktop'
+
+
 def workspace(identifier, *, child=False):
     value = {'id': identifier, 'title': identifier.title(), 'password': 'separate' if child else 'none',
              'home_encryption': 'fscrypt' if child else 'none', 'on_leave': 'close' if child else 'keep',
@@ -140,6 +143,34 @@ class CompositionTest(unittest.TestCase):
         self.assertEqual(result['applications']['unselected.desktop'],['w_primary'])
         self.assertEqual(result['applications']['example.desktop'],['w_primary','w_research'])
         self.assertEqual(result['applications']['upstream.desktop'],[])
+
+    def test_selected_workstation_keeps_container_setup_unless_hidden(self):
+        self.assertTrue((Path(__file__).resolve().parents[1] / 'platform' / CONTAINER_SETUP).is_file())
+        value = plan()
+        spaces = value['users'][0]['workspaces']
+        spaces[1].update(catalog='selected', workstation=True)
+        spaces.append({**workspace('games'), 'catalog': 'selected'})
+        installed = {'applications': [], 'autostart': [CONTAINER_SETUP, 'other.desktop']}
+        files = lambda name: ['/etc/xdg/autostart/' + CONTAINER_SETUP if name == 'setup-package'
+                              else '/usr/share/applications/' + name + '.desktop']
+
+        def autostart(roles=None, **visibility):
+            current = None if roles is None else {
+                'version': 1, 'applications': {}, 'autostart': {CONTAINER_SETUP: roles}}
+            return application_policy({**value, 'application_visibility': visibility},
+                                      current, files, installed)['autostart']
+
+        self.assertEqual(autostart(), {CONTAINER_SETUP: ['w_primary', 'w_research'], 'other.desktop': ['w_primary']})
+        self.assertEqual(autostart(['work'])[CONTAINER_SETUP], ['w_research'])
+        self.assertEqual(autostart(['home'])[CONTAINER_SETUP], ['w_primary'])
+        for hidden in (autostart([]), autostart(hidden_autostart=[CONTAINER_SETUP]),
+                       autostart(hidden_packages=['setup-package'])):
+            self.assertEqual(hidden[CONTAINER_SETUP], [])
+        spaces[1]['workstation'] = False
+        self.assertEqual(autostart()[CONTAINER_SETUP], ['w_primary'])
+        for space in spaces:
+            space.pop('catalog', None)
+        self.assertEqual(autostart(), {})
 
     def test_live_session_never_applies_installed_menu_or_account_policy(self):
         from unittest.mock import patch
@@ -342,6 +373,108 @@ class CompositionTest(unittest.TestCase):
                                  {'status': 'configured', 'uid': guest.uid, 'password_set': False})
                 users.assert_not_called()
 
+    def test_unrelated_interrupted_workspace_does_not_block_configuration_or_policy(self):
+        from functools import partial
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory(dir='/root') as temporary:
+            root = Path(temporary)
+            engine, owner, _, guest = self.family(root)
+            people, person = engine.plan['users']
+            primary, research = people['workspaces']
+            research.update(catalog='selected', workstation=True)
+            done = {'schema': 1, 'plan': engine.digest, 'phase': 'complete'}
+            publish(engine.path(people, primary), {**done, 'account': identity(owner)})
+            publish(engine.path(person, person['workspaces'][0]), {**done, 'account': identity(guest)})
+            retained = engine.path(people, research)
+            publish(retained, {**done, 'phase': 'pending', 'owner_uid': owner.uid})
+            receipt = retained.read_bytes()
+            publish(root / 'system.json', {'schema': 1, 'masked_services': []})
+            policy = root / 'roles.json'
+            original = encoded({'version': 1, 'applications': {'common.desktop': ['home']}, 'autostart': {}})
+            policy.write_bytes(original)
+            policy.chmod(0o644)
+            local_policy = partial(apply_policy, policy_path=policy,
+                                   files_for_package=lambda name: ['/usr/share/applications/' + name + '.desktop'])
+            with patch('composition_policy.apply_policy', local_policy), \
+                    patch('composition_policy.system_ids',
+                          return_value={'applications': [], 'autostart': [CONTAINER_SETUP]}), \
+                    patch('composition_runtime.AccountProvisioner') as children:
+                for refused in (engine.initialize, partial(engine.configure, 'owner', 'research', None)):
+                    with self.assertRaisesRegex(CompositionError, 'Interrupted workspace creation'):
+                        refused()
+                self.assertEqual(policy.read_bytes(), original)
+                self.assertEqual(engine.configure('guest', 'desk', None), {
+                    'status': 'configured', 'uid': guest.uid, 'password_set': False, 'pending_review': 1})
+                children.assert_not_called()
+            self.assertEqual(retained.read_bytes(), receipt)
+            self.assertEqual(json.loads(policy.read_bytes())['autostart'],
+                             {CONTAINER_SETUP: ['w_desk', 'w_primary', 'w_research']})
+
+    def test_interrupted_owner_holds_its_family_and_changed_identity_is_refused(self):
+        from functools import partial
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory(dir='/root') as temporary:
+            engine, owner, _, guest = self.family(Path(temporary))
+            people, person = engine.plan['users']
+            person['workspaces'].append({**workspace('lab', child=True), 'account': 'example-lab',
+                                         'password': 'none', 'home_encryption': 'none'})
+            primary, desk = [engine.path(user, user['workspaces'][0]) for user in (people, person)]
+            done = {'schema': 1, 'plan': engine.digest, 'phase': 'complete'}
+            publish(primary, {**done, 'account': identity(owner)})
+            publish(desk, {**done, 'phase': 'pending'})
+            with patch('composition_runtime.AccountProvisioner') as children, \
+                    patch('composition_policy.apply_policy') as policy:
+                for refused in (engine.initialize, partial(engine.configure, 'guest', 'desk', None),
+                                partial(engine.configure, 'guest', 'lab', None)):
+                    with self.assertRaisesRegex(CompositionError, 'Interrupted user creation'):
+                        refused()
+                policy.assert_not_called()
+                self.assertEqual(engine.configure('owner', 'primary', None)['pending_review'], 2)
+                policy.assert_called_once()
+                publish(desk, {**done, 'phase': 'unknown'})
+                with self.assertRaisesRegex(CompositionError, 'Invalid user creation phase'):
+                    engine.configure('owner', 'primary', None)
+                policy.assert_called_once()
+                publish(primary, {**done, 'account': {**identity(owner), 'inode': 0}})
+                publish(desk, {**done, 'account': identity(guest)})
+                with self.assertRaisesRegex(CompositionError, 'home identity'):
+                    engine.configure('guest', 'desk', None)
+                policy.assert_called_once()
+                children.assert_not_called()
+
+    def test_unsettled_installer_setup_is_passed_only_with_a_certain_owner(self):
+        from unittest.mock import patch
+        for case, phase in (('handler', 'seeding'), ('conflict', 'seeding'), ('settings', 'created'),
+                            ('replaced', 'seeding'), ('permissions', 'seeding')):
+            with self.subTest(case=case), tempfile.TemporaryDirectory(dir='/root') as temporary:
+                engine, owner, child, guest = self.family(Path(temporary))
+                people, person = engine.plan['users']
+                primary = people['workspaces'][0]
+                receipt = {'schema': 1, 'plan': engine.digest, 'phase': phase, 'account': identity(owner)}
+                publish(engine.path(people, primary), receipt)
+                publish(engine.path(person, person['workspaces'][0]),
+                        {**receipt, 'phase': 'complete', 'account': identity(guest)})
+                if case == 'handler':
+                    engine.plan['extensions'].append({'user': 'owner', 'workspace': 'primary'})
+                elif case == 'conflict':
+                    install_file(owner, '.config/karyo/desktops.json', b'operator data')
+                elif case == 'replaced':
+                    engine.owner = child
+                elif case == 'permissions':
+                    install_file(owner, '.config/karyo/desktops.json', b'operator data')
+                    (Path(owner.home) / '.config/karyo/desktops.json').chmod(0o644)
+                with patch('composition_policy.apply_policy') as policy:
+                    if case == 'replaced':
+                        with self.assertRaisesRegex(CompositionError, 'owner identity'):
+                            engine.configure('guest', 'desk', None)
+                    elif case == 'permissions':
+                        with self.assertRaisesRegex(CompositionError, 'file mode'):
+                            engine.configure('guest', 'desk', None)
+                    else:
+                        self.assertEqual(engine.configure('guest', 'desk', None)['pending_review'], 2)
+                    self.assertEqual(policy.called, case not in ('replaced', 'permissions'))
+                self.assertEqual(engine.receipt(people, primary), receipt)
+
     def test_command_prompts_only_when_needed_and_hides_library_errors(self):
         from contextlib import redirect_stderr, redirect_stdout
         import io
@@ -356,6 +489,7 @@ class CompositionTest(unittest.TestCase):
                     (False, True, [], [{**done, 'password_set': False}], 0, 'not changed'),
                     (True, True, [], [{**done, 'password_set': True}], 0, ''),
                     (True, False, ['fixture', 'fixture'], [{**done, 'password_set': True}], 0, ''),
+                    (True, True, [], [{**done, 'password_set': True, 'pending_review': 1}], 0, 'interrupted workspaces'),
                     (True, False, ['fixture', 'other'], [], 1, 'do not match'),
                     (False, False, [], CompositionError('home mode'), 1, 'stopped: home mode'),
                     (False, False, [], ValueError('library detail'), 1, 'needs administrator review')):
@@ -382,6 +516,7 @@ class CompositionTest(unittest.TestCase):
                     self.assertEqual(read.call_count, int(needed and stdin))
                     self.assertIn(message, errors.getvalue())
                     self.assertEqual('not changed' in errors.getvalue(), message == 'not changed')
+                    self.assertEqual('interrupted' in errors.getvalue(), 'interrupted' in message)
                     self.assertNotIn('library detail', errors.getvalue())
                     self.assertNotIn('fixture', output.getvalue() + errors.getvalue())
 

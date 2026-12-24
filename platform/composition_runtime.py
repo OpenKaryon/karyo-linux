@@ -19,13 +19,17 @@ from karyo_profiles.management import UserProvisioner
 from karyo_profiles.model import DesktopSettings
 from karyo_profiles.provision import AccountProvisioner, CreationError, LocalBackend
 from karyo_profiles.storage import ConfigStore, trusted_directory
-from composition_files import (CompositionError, check_root_file, encoded, install_file, private_read,
-                               publish, relative, run_handler)
+from composition_files import (CompositionError, InitialDataConflict, check_root_file, encoded,
+                               install_file, private_read, publish, relative, run_handler)
 
 PLAN = Path('/etc/karyo-linux/composition')
 STATE = Path('/var/lib/karyo-linux/composition')
 NAME = re.compile(r'[a-z][a-z0-9_-]{0,30}')
 PASSWORD_LIMIT = 1024
+
+
+class InterruptedWork(CompositionError):
+    """Retained incomplete work that needs an administrator, not another attempt."""
 
 
 def identifier(value):
@@ -308,7 +312,7 @@ class Composition:
             if workspace is user['workspaces'][0]:
                 allowed += (DesktopSettings(),)
             if before not in allowed:
-                raise ValueError('Workspace settings changed during initial composition')
+                raise InterruptedWork('Workspace settings changed during initial composition')
             self.store.save_settings(account.name, expected)
             self.store.save_workspace_name(account.name, workspace['title'])
         receipt.update(phase='complete', account=identity(account))
@@ -324,15 +328,23 @@ class Composition:
             # Only the installer owner existed before this operation. Recheck
             # identity and replay exact files, never a package handler.
             account = self.verify_receipt(previous)
-            if account != self.owner or any((item['user'], item['workspace']) == (user['id'], workspace['id'])
-                                            for item in self.plan['extensions']):
-                raise CompositionError('Interrupted owner setup needs administrator review')
-            self.prepare_home(user, workspace, account)
+            if account != self.owner:
+                raise CompositionError('Installer owner identity changed')
+            if any((item['user'], item['workspace']) == (user['id'], workspace['id'])
+                   for item in self.plan['extensions']):
+                raise InterruptedWork('Interrupted owner setup needs administrator review')
+            try:
+                self.prepare_home(user, workspace, account)
+            except InitialDataConflict as error:
+                # The same conflict stops every replay until it is reviewed.
+                raise InterruptedWork(str(error)) from error
             previous['phase'] = 'created'
             publish(self.path(user, workspace), previous)
         if previous:
+            if previous.get('phase') == 'pending':
+                raise InterruptedWork('Interrupted user creation needs administrator review')
             if previous.get('phase') not in ('created', 'complete'):
-                raise CompositionError('Interrupted user creation needs administrator review')
+                raise CompositionError('Invalid user creation phase')
             account = self.verify_receipt(previous)
             if user['account'] == {'installer': True} and account != self.owner:
                 raise CompositionError('Installer owner identity changed')
@@ -377,8 +389,10 @@ class Composition:
     def child(self, user, workspace, owner, *, password=None):
         previous = self.receipt(user, workspace)
         if previous:
+            if previous.get('phase') == 'pending':
+                raise InterruptedWork('Interrupted workspace creation needs administrator review')
             if previous.get('phase') not in ('created', 'complete'):
-                raise CompositionError('Interrupted workspace creation needs administrator review')
+                raise CompositionError('Invalid workspace creation phase')
             account = self.verify_receipt(previous, owner)
             if 'vpn_chain' in workspace and previous['phase'] == 'complete':
                 from karyo_profiles.chain_provision import verify_installed
@@ -425,10 +439,18 @@ class Composition:
         publish(self.path(user, workspace), intent)
         return self.finish(user, workspace, account, intent)
 
-    def initialize(self):
+    def initialize(self, interrupted=None):
+        """Stop at interrupted work, unless the caller supplies a list to collect it."""
         pending = external = 0
         for user in self.plan['users']:
-            owner = self.main_account(user)
+            try:
+                owner = self.main_account(user)
+            except InterruptedWork:
+                if interrupted is None:
+                    raise
+                # Without a settled owner none of these workspaces may continue.
+                interrupted.extend(user['workspaces'])
+                continue
             if owner is None:
                 if self.needs_export(user, user['workspaces'][0]):
                     external += len(user['workspaces'])
@@ -436,7 +458,14 @@ class Composition:
                     pending += len(user['workspaces'])
                 continue
             for workspace in user['workspaces'][1:]:
-                if self.child(user, workspace, owner) is None:
+                try:
+                    account = self.child(user, workspace, owner)
+                except InterruptedWork:
+                    if interrupted is None:
+                        raise
+                    interrupted.append(workspace)
+                    continue
+                if account is None:
                     if self.needs_export(user, workspace):
                         external += 1
                     else:
@@ -468,8 +497,14 @@ class Composition:
             account = self.child(user, workspace, owner, password=password)
         if account is None:
             raise CompositionError('Supply the external file collection for this workspace')
-        self.initialize()
-        return {'status': 'configured', 'uid': account.uid, 'password_set': needed}
+        # The selection is settled. Report interrupted work elsewhere instead of
+        # letting it withhold the menu policy and this result.
+        interrupted = []
+        self.initialize(interrupted)
+        result = {'status': 'configured', 'uid': account.uid, 'password_set': needed}
+        if interrupted:
+            result['pending_review'] = len(interrupted)
+        return result
 
 
 def main():
@@ -520,6 +555,8 @@ def main():
                 password = None
                 if not result['password_set']:
                     print('No password was needed. Existing passwords were not changed.', file=sys.stderr)
+                if result.get('pending_review'):
+                    print('Other interrupted workspaces still need administrator review.', file=sys.stderr)
             else:
                 if args.user or args.workspace or args.password_stdin:
                     raise ValueError('Initialize has no password arguments')

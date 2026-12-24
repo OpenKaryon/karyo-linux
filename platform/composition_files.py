@@ -16,6 +16,10 @@ class CompositionError(ValueError):
     """A fixed diagnostic without input data, safe to show to the administrator."""
 
 
+class InitialDataConflict(CompositionError):
+    """The account already has different data in a file we would seed."""
+
+
 def encoded(value):
     return (json.dumps(value, sort_keys=True, ensure_ascii=False) + '\n').encode()
 
@@ -97,7 +101,7 @@ def install_file(account, target, data):
                 if stat.S_IMODE(info.st_mode) != 0o600:
                     raise CompositionError('Existing home file mode conflicts with initial composition')
                 if stream.read(len(data) + 1) != data:
-                    raise CompositionError('Existing home data conflicts with initial composition')
+                    raise InitialDataConflict('Existing home data conflicts with initial composition')
             return
         temporary = '.karyo-composition-' + uuid.uuid4().hex
         descriptor = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=parent)

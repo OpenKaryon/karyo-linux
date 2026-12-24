@@ -12,6 +12,10 @@ from karyo_profiles.storage import atomic_write, trusted_directory
 from composition_files import CompositionError, encoded, private_read, publish
 from composition_system import masked_units
 
+# Rootless container setup ships with this runtime, not with a declared application.
+# The workstation setting selects it; explicit hides and narrower roles still apply.
+CONTAINER_SETUP = 'karyo-workstation-containers.desktop'
+
 
 def application_policy(plan, current, files_for_package, installed_ids=None):
     roles = {'home': [], 'work': []}
@@ -31,10 +35,13 @@ def application_policy(plan, current, files_for_package, installed_ids=None):
             for name, old_roles in current[section].items():
                 result[section][name] = sorted({item for role in old_roles for item in roles.get(role, [role])})
     if selected_roles:
-        inherited = set(roles['home'] + roles['work']) - selected_roles
+        everyone = set(roles['home'] + roles['work'])
         for section, entries in (installed_ids or system_ids()).items():
             for name in entries:
-                result[section][name] = sorted(set(result[section].get(name, inherited)) - selected_roles)
+                hidden = selected_roles
+                if (section, name) == ('autostart', CONTAINER_SETUP):
+                    hidden = selected_roles.difference(roles['work'])
+                result[section][name] = sorted(set(result[section].get(name, everyone)) - hidden)
     selected_ids = {'applications': {}, 'autostart': {}}
     for package, visible in selected.items():
         for filename in files_for_package(package):

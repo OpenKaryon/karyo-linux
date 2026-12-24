@@ -62,7 +62,8 @@ def keyboard_defaults(text):
             if not re.fullmatch(r'[A-Za-z0-9_+,:-]*', value):
                 raise ValueError('Unsupported target keyboard value')
             values[match[1]] = value
-    layouts = values.get('XKBLAYOUT', 'us').split(',')
+    # Empty means unset here, as it already does for variants and options.
+    layouts = (values.get('XKBLAYOUT') or 'us').split(',')
     if not all(layouts) or len(layouts) > 4:
         raise ValueError('The target keyboard must have one to four layouts')
     variants = values.get('XKBVARIANT', '').split(',')

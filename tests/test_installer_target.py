@@ -14,6 +14,9 @@ module = importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 ext4_source = source.parents[1] / 'karyo_ext4/main.py'
 ext4_spec = importlib.util.spec_from_file_location('karyo_installer_ext4', ext4_source)
 ext4 = importlib.util.module_from_spec(ext4_spec);ext4_spec.loader.exec_module(ext4)
+policy_source = source.parents[1] / 'karyo_disk_policy/main.py'
+policy_spec = importlib.util.spec_from_file_location('karyo_installer_disk_policy', policy_source)
+policy = importlib.util.module_from_spec(policy_spec);policy_spec.loader.exec_module(policy)
 
 
 class InstallerTargetTest(unittest.TestCase):
@@ -123,6 +126,32 @@ class InstallerTargetTest(unittest.TestCase):
                 module.configured_account(root,'owner')
 
 
+class EarlyAccountNameTest(unittest.TestCase):
+    def early(self, username, layout='erase'):
+        """Run the job that precedes partitioning against synthetic choices."""
+        values={'partitionChoices':{'install':layout},'username':username}
+        calamares=Mock();calamares.globalstorage.value.side_effect=values.get
+        with patch.dict('sys.modules',libcalamares=calamares):return policy.run()
+
+    def test_early_check_agrees_with_the_target_policy(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);(root/'etc').mkdir()
+            for name in ('owner','_owner','owner-2_b','a'*31):
+                with self.subTest(name=name):
+                    (root/'etc/passwd').write_text(name+':x:1000:1000::/home/'+name+':/bin/bash\n')
+                    module.configured_account(root,name)
+                    self.assertIsNone(self.early(name))
+            for name in ('owner$','Owner','2owner','-owner','owner\n','ow/ner','$(id)','','a'*32):
+                with self.subTest(name=name):
+                    with self.assertRaisesRegex(ValueError,'ordinary account name'):
+                        module.configured_account(root,name)
+                    self.assertEqual(self.early(name)[0],'Unsupported account name')
+
+    def test_absent_name_and_unsupported_layout_keep_their_outcomes(self):
+        self.assertIsNone(self.early(None))
+        self.assertEqual(self.early('owner$',layout='manual')[0],'Unsupported installation layout')
+
+
 class Ext4FailureTest(unittest.TestCase):
     def failure(self, stdout, stderr):
         """Run the module against a mocked tune2fs failure; no command executes."""
@@ -182,3 +211,22 @@ class KeyboardDefaultsTest(unittest.TestCase):
         result = module.keyboard_defaults('')
         self.assertIn('XKBLAYOUT="us,ru"', result)
         self.assertIn('grp:alt_shift_toggle', result)
+
+    def test_empty_layout_is_unset_and_other_settings_survive(self):
+        before = 'XKBMODEL="pc105"\nXKBLAYOUT=""\nXKBVARIANT=""\nXKBOPTIONS="compose:ralt"\n'
+        result = module.keyboard_defaults(before)
+        self.assertEqual(result, 'XKBMODEL="pc105"\nXKBLAYOUT="us,ru"\nXKBVARIANT=","\n'
+                                 'XKBOPTIONS="compose:ralt,grp:alt_shift_toggle"\n')
+        self.assertEqual(module.keyboard_defaults(result), result)
+
+    def test_rejected_values_leave_the_native_file_unchanged(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory);path = root/'etc/default/keyboard';path.parent.mkdir(parents=True)
+            for line in ('XKBLAYOUT=","', 'XKBLAYOUT="us,"', 'XKBLAYOUT="../us"', 'XKBLAYOUT="/etc/passwd"',
+                         'XKBLAYOUT="$(id)"', 'XKBLAYOUT=us ru', 'XKBLAYOUT="us',
+                         'XKBVARIANT="intl,dvorak"', 'XKBOPTIONS="grp:toggle;id"'):
+                with self.subTest(line=line):
+                    path.write_text(line + '\n')
+                    with self.assertRaises(ValueError):module.configure_keyboard(root)
+                    self.assertEqual(path.read_text(), line + '\n')
+                    self.assertEqual(list(path.parent.iterdir()), [path])

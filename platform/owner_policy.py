@@ -6,7 +6,6 @@ import os
 from pathlib import Path
 import pwd
 import re
-import shlex
 import stat
 import subprocess
 import sys
@@ -63,8 +62,15 @@ def set_owner(name, path=CONFIG, lookup=pwd.getpwnam, reader=read_owner):
     return True
 
 
+def kernel_arguments():
+    """Group double-quoted arguments and preserve literal apostrophes and backslashes."""
+    words = re.findall(r'(?:[^" \t\r\n]|"[^"]*"?)+', Path('/proc/cmdline').read_text())
+    # Remove quotes around a complete argument or value, never inside a name.
+    return [re.sub(r'(^|=)"([^"]*)"$', r'\1\2', word) for word in words]
+
+
 def prepare_login():
-    tokens = shlex.split(Path('/proc/cmdline').read_text())
+    tokens = kernel_arguments()
     live = 'boot=live' in tokens
     if live:
         choices = [token.partition('=')[2] for token in tokens if token.startswith(('username=', 'live-config.username='))]

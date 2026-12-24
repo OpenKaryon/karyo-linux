@@ -16,14 +16,34 @@ class OwnerPolicyTest(unittest.TestCase):
         self.path = Path(temporary.name)/'policy/owner.json'
         self.lookup = lambda name: SimpleNamespace(pw_uid=1003, pw_name=name)
 
-    def test_only_installed_login_includes_registered_families(self):
-        for cmdline, expected in [('quiet', ['firstowner', '--include-families']),
-                                  ('boot=live username=visitor', ['visitor'])]:
-            with self.subTest(cmdline=cmdline), patch.object(Path, 'read_text', return_value=cmdline), \
+    def check_login(self, cases):
+        for cmdline, expected in cases:
+            with self.subTest(cmdline=cmdline), patch.object(Path, 'read_text', return_value=cmdline + '\n'), \
                     patch('owner_policy.account'), patch('owner_policy.read_owner', return_value='firstowner'), \
                     patch('owner_policy.subprocess.run') as run:
                 prepare_login()
                 run.assert_called_with(['/usr/bin/karyo-main-login', 'enable', *expected], check=True)
+
+    def test_only_installed_login_includes_registered_families(self):
+        self.check_login([('quiet', ['firstowner', '--include-families']),
+                          ('boot=live username=visitor', ['visitor'])])
+
+    def test_label_punctuation_keeps_login_mode_and_live_username(self):
+        installed, visitor = ['firstowner', '--include-families'], ['visitor']
+        self.check_login([
+            ("root=LABEL=Owner's quiet", installed),
+            ("root=LABEL=Owner\\'s quiet", installed),
+            ('bo"ot"=live username=visitor', installed),
+            ('boot=li"ve" username=visitor', installed),
+            ('boot="live" username="visitor"', visitor),
+            ('label=15" quiet', installed),
+            ('label="Owner boot=live" quiet', installed),
+            ("boot=live username=visitor label=Owner's", visitor),
+            ("label=Owner's boot=live username=visitor backup=Guest's", visitor),
+            ('label=Data\\ boot=live username=visitor', visitor),
+            ('label="Data disk\\" "boot=live" username="visitor"', visitor),
+            ('boot=live username=first live-config.username=visitor', visitor),
+            ("boot=live label=Owner's", ['user'])])
 
     def initial(self, name):
         # Model the root-owned target on an ordinary test runner. Real package

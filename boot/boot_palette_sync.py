@@ -7,6 +7,7 @@ import fcntl
 import json
 import os
 from pathlib import Path
+import re
 import shlex
 import stat
 import subprocess
@@ -36,6 +37,14 @@ def automatic(text):
                 raise ValueError('Unsupported KARYO_BOOT_APPEARANCE assignment')
             selected = words[0].partition('=')[2]
     return selected == 'auto'
+
+
+def kernel_arguments():
+    """Group double-quoted arguments and preserve literal apostrophes and backslashes."""
+    # Older supported session packages lack this helper in owner_policy.
+    words = re.findall(r'(?:[^" \t\r\n]|"[^"]*"?)+', Path('/proc/cmdline').read_text())
+    # Remove quotes around a complete argument or value, never inside a name.
+    return [re.sub(r'(^|=)"([^"]*)"$', r'\1\2', word) for word in words]
 
 
 def selection(values, hour):
@@ -95,7 +104,7 @@ def owner_theme():
     if CONFIG.exists() or CONFIG.is_symlink():
         name = read_owner()
     else:
-        tokens = shlex.split(Path('/proc/cmdline').read_text())
+        tokens = kernel_arguments()
         if 'boot=live' not in tokens:
             return None
         choices = [token.partition('=')[2] for token in tokens
@@ -179,7 +188,7 @@ def synchronize(operation, check=False):
     desired = theme_name('light', 'terracotta') if operation == 'factory' else owner_theme()
     if desired is None:
         return 'Waiting for a Home owner process'
-    live = 'boot=live' in shlex.split(Path('/proc/cmdline').read_text())
+    live = 'boot=live' in kernel_arguments()
     if state.get('desired') == desired:
         if state.get('phase') == 'complete' and current == desired:
             return 'Palette is already synchronized'

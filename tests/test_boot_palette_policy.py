@@ -42,6 +42,7 @@ class BootPalettePolicy(unittest.TestCase):
                          {'scheme': 'light', 'accent': 'terracotta'})
 
     def test_administrator_can_disable_following(self):
+        self.assertTrue(automatic("KARYO_BOOT_APPEARANCE='auto' # shell syntax\n"))
         self.assertTrue(automatic('KARYO_BOOT_APPEARANCE=auto\n'))
         self.assertFalse(automatic('KARYO_BOOT_APPEARANCE=manual\n'))
         self.assertFalse(automatic('KARYO_BOOT_APPEARANCE="auto extra"\n'))
@@ -94,6 +95,25 @@ class OwnerSession(OwnerFixture):
                 self.assertIsNone(owner_theme())
                 self.account.assert_called_with(name)
                 self.reader.assert_not_called()
+
+    def test_label_punctuation_keeps_the_owner_and_boot_mode(self):
+        (self.processes / '41').mkdir()
+        for config, cmdline, name, live in (
+                (self.present, "root=LABEL=Owner's quiet", 'firstowner', False),
+                (self.present, 'label="Owner boot=live" quiet', 'firstowner', False),
+                (self.absent, "boot=live username=visitor label=Owner's", 'visitor', True),
+                (self.absent, "label=Owner's boot=live username=visitor backup=Guest's", 'visitor', True),
+                (self.absent, 'label=Data\\ boot=live username="visitor"', 'visitor', True)):
+            with self.subTest(cmdline=cmdline), patch('boot_palette_sync.CONFIG', config), \
+                    patch.object(Path, 'read_text', return_value=cmdline + '\n'), \
+                    patch.object(Path, 'is_file', return_value=True), \
+                    patch('boot_palette_sync.private_read', side_effect=('KARYO_BOOT_APPEARANCE=auto\n', 'karyo\n')), \
+                    patch('boot_palette_sync.MARKER', self.present), patch('boot_palette_sync.STATUS', self.absent), \
+                    patch('boot_palette_sync.run', side_effect=('karyo', '', 'karyo-dark-moss', '')) as run, \
+                    patch('boot_palette_sync.confirm') as confirm, patch('boot_palette_sync.publish'):
+                self.assertIn('live overlay' if live else 'initramfs confirmed', synchronize('sync'))
+                self.account.assert_called_with(name)
+                self.assertEqual((run.call_count, confirm.called), (3, False) if live else (4, True))
 
     def test_reader_runs_under_the_owner_identity(self):
         (self.processes / '41').mkdir()

@@ -9,7 +9,6 @@ import json
 import os
 from pathlib import Path
 import re
-import shlex
 import stat
 import subprocess
 import sys
@@ -507,6 +506,14 @@ class Composition:
         return result
 
 
+def kernel_arguments():
+    """Group double-quoted arguments and preserve literal apostrophes and backslashes."""
+    # Older supported session packages lack this helper in owner_policy.
+    words = re.findall(r'(?:[^" \t\r\n]|"[^"]*"?)+', Path('/proc/cmdline').read_text())
+    # Remove quotes around a complete argument or value, never inside a name.
+    return [re.sub(r'(^|=)"([^"]*)"$', r'\1\2', word) for word in words]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('operation', choices=('initialize', 'configure', 'apply-system'))
@@ -528,7 +535,7 @@ def main():
             from composition_system import image_policy
             image_policy(read_plan(PLAN), PLAN)
             return 0
-        if 'boot=live' in shlex.split(Path('/proc/cmdline').read_text()):
+        if 'boot=live' in kernel_arguments():
             # Ignore a legacy service drop-in but never provision the live user.
             if args.operation == 'initialize':
                 return 0

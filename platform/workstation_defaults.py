@@ -8,7 +8,7 @@ import stat
 import sys
 import os
 from pathlib import Path
-import shlex
+import re
 import tempfile
 
 from karyo_profiles.model import DesktopSettings, root_file
@@ -17,10 +17,18 @@ from karyo_profiles.storage import ConfigStore
 from owner_policy import CONFIG, account, read_owner
 
 
+def kernel_arguments():
+    """Group double-quoted arguments and preserve literal apostrophes and backslashes."""
+    # Older supported session packages lack this helper in owner_policy.
+    words = re.findall(r'(?:[^" \t\r\n]|"[^"]*"?)+', Path('/proc/cmdline').read_text())
+    # Remove quotes around a complete argument or value, never inside a name.
+    return [re.sub(r'(^|=)"([^"]*)"$', r'\1\2', word) for word in words]
+
+
 def owner_account():
     if CONFIG.exists() or CONFIG.is_symlink():
         return account(read_owner())
-    tokens = shlex.split(Path('/proc/cmdline').read_text())
+    tokens = kernel_arguments()
     if 'boot=live' not in tokens:
         raise ValueError('Initial workstation owner has not been configured')
     choices = [value.partition('=')[2] for value in tokens

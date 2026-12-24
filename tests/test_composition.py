@@ -178,12 +178,15 @@ class CompositionTest(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir='/root') as temporary:
             root = Path(temporary)
             (root/'plan.json').write_bytes(encoded(plan()))
-            with patch.object(runtime, 'PLAN', root), patch.object(runtime, 'Composition') as engine, \
-                    patch.object(Path, 'read_text', return_value='quiet boot=live username=visitor'):
-                for operation, status in (('initialize', 0), ('configure', 1)):
-                    with patch.object(sys, 'argv', ['composition', operation]):
-                        self.assertEqual(runtime.main(), status)
-                engine.assert_not_called()
+            for cmdline in ('quiet boot=live username=visitor', "boot=live label=Owner's",
+                            "label=Owner's boot=live backup=Guest's", 'label=Data\\ "boot=live"'):
+                with self.subTest(cmdline=cmdline), patch.object(runtime, 'PLAN', root), \
+                        patch.object(runtime, 'Composition') as engine, \
+                        patch.object(Path, 'read_text', return_value=cmdline + '\n'):
+                    for operation, status in (('initialize', 0), ('configure', 1)):
+                        with patch.object(sys, 'argv', ['composition', operation]):
+                            self.assertEqual(runtime.main(), status)
+                    engine.assert_not_called()
 
     def test_conflicts_stop_before_state_creation(self):
         with tempfile.TemporaryDirectory(dir='/root') as temporary:
@@ -506,7 +509,7 @@ class CompositionTest(unittest.TestCase):
                         patch.object(runtime, 'LocalAccounts'), patch.object(runtime.fcntl, 'flock'), \
                         patch.object(runtime, 'open', mock_open(), create=True), \
                         patch.dict(sys.modules, owner_policy=Mock()), \
-                        patch.object(Path, 'read_text', return_value='quiet'), \
+                        patch.object(Path, 'read_text', return_value="root=LABEL=Owner's quiet\n"), \
                         patch.object(runtime.getpass, 'getpass', side_effect=answers) as prompt, \
                         patch('karyo_profiles.entrypoints.read_password', return_value='fixture') as read, \
                         patch.object(sys, 'argv', argv), \

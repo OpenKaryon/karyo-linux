@@ -189,6 +189,27 @@ class WorkstationDefaultsTest(unittest.TestCase):
         self.assertIn('retained', self.initialize(family))
         self.assertEqual(family.added, [(1000, 'Work', 'none')])
 
+    def test_label_punctuation_keeps_boot_mode_and_live_username(self):
+        with patch.object(defaults, 'CONFIG', self.state), \
+                patch.object(defaults, 'account', side_effect=lambda name: name):
+            for cmdline, name in (("boot=live username=visitor label=Owner's", 'visitor'),
+                                  ('label=Data\\ boot=live username="visitor"', 'visitor'),
+                                  ("label=Owner's boot=live backup=Guest's", 'user')):
+                with self.subTest(cmdline=cmdline), patch.object(Path, 'read_text', return_value=cmdline + '\n'):
+                    self.assertEqual(defaults.owner_account(), name)
+            for cmdline in ("root=LABEL=Owner's quiet", 'label="Owner boot=live" quiet'):
+                with self.subTest(cmdline=cmdline), patch.object(Path, 'read_text', return_value=cmdline + '\n'), \
+                        self.assertRaisesRegex(ValueError, 'not been configured'):
+                    defaults.owner_account()
+
+    def test_configured_owner_precedes_live_arguments(self):
+        self.state.touch()
+        with patch.object(defaults, 'CONFIG', self.state), \
+                patch.object(defaults, 'account', side_effect=lambda name: name), \
+                patch.object(defaults, 'read_owner', return_value='firstowner'), \
+                patch.object(Path, 'read_text', return_value='boot=live username=visitor\n'):
+            self.assertEqual(defaults.owner_account(), 'firstowner')
+
     def test_declarative_plan_precedes_the_demonstration_preset(self):
         with patch.object(defaults.sys, 'argv', ['karyo-linux-workstation', 'initialize']), \
                 patch.object(defaults.os, 'geteuid', return_value=0), \

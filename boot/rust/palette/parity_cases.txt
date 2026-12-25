@@ -1,0 +1,456 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Synthetic cases for both implementations of the boot palette policy.
+# src/tests.rs must reproduce them with the Rust model, and test_parity.py with
+# the existing Python functions behind mocks. No line describes a real machine.
+#
+# Each line starts with a keyword. Blank lines and # lines are ignored.
+
+
+# Packaged palettes in their defined order.
+theme karyo-light-terracotta
+theme karyo-light-sage
+theme karyo-light-clay
+theme karyo-light-moss
+theme karyo-light-stone
+theme karyo-light-apricot
+theme karyo-dark-terracotta
+theme karyo-dark-sage
+theme karyo-dark-clay
+theme karyo-dark-moss
+theme karyo-dark-stone
+theme karyo-dark-apricot
+
+
+# Home theme, Home accent and local hour, then the boot palette. - is missing.
+select dark moss 12 karyo-dark-moss
+select light sage 23 karyo-light-sage
+select auto sage 0 karyo-dark-sage
+select auto sage 6 karyo-dark-sage
+select auto sage 7 karyo-light-sage
+select auto sage 18 karyo-light-sage
+select auto sage 19 karyo-dark-sage
+select auto sage 23 karyo-dark-sage
+select dark other 12 karyo-dark-terracotta
+select other moss 12 karyo-light-moss
+select Dark Moss 12 karyo-light-terracotta
+select - - 23 karyo-light-terracotta
+
+
+# Lines of the administrator's policy file, then how that file is read. The
+# names {tab}, {cr}, {ff}, {ls} and {us} stand for those control characters.
+
+# A missing file has no text.
+policy automatic
+
+text KARYO_BOOT_APPEARANCE=auto
+policy automatic
+text KARYO_BOOT_APPEARANCE='auto' # shell syntax
+policy automatic
+text KARYO_BOOT_APPEARANCE=a"ut"\o
+policy automatic
+text KARYO_BOOT_APPEARANCE=auto#note
+policy automatic
+text KARYO_BOOT_APPEARANCE=auto{cr}
+policy automatic
+
+# The last assignment wins, and other lines assign nothing.
+text KARYO_BOOT_APPEARANCE=manual
+text export KARYO_BOOT_APPEARANCE=auto
+policy automatic
+text KARYO_BOOT_APPEARANCE=manual{ff}KARYO_BOOT_APPEARANCE=auto
+policy automatic
+text KARYO_BOOT_APPEARANCE=manual{ls}KARYO_BOOT_APPEARANCE=auto
+policy automatic
+text # KARYO_BOOT_APPEARANCE=manual
+text KARYO_BOOT_QUIET=no
+policy automatic
+text exportKARYO_BOOT_APPEARANCE=manual
+policy automatic
+text readonly KARYO_BOOT_APPEARANCE=manual
+policy automatic
+
+# Any other value is an opt-out.
+text KARYO_BOOT_APPEARANCE=manual
+policy disabled
+text KARYO_BOOT_APPEARANCE=auto
+text KARYO_BOOT_APPEARANCE=manual
+policy disabled
+text {tab}export{tab}KARYO_BOOT_APPEARANCE="manual" # local choice
+policy disabled
+text {us}KARYO_BOOT_APPEARANCE=manual
+policy disabled
+text KARYO_BOOT_APPEARANCE=
+policy disabled
+text KARYO_BOOT_APPEARANCE=Auto
+policy disabled
+text KARYO_BOOT_APPEARANCE="auto extra"
+policy disabled
+text KARYO_BOOT_APPEARANCE="a\uto"
+policy disabled
+text KARYO_BOOT_APPEARANCE=auto;
+policy disabled
+
+# Text that cannot be read is an error, even if a later line is correct.
+text KARYO_BOOT_APPEARANCE=auto extra
+policy error Unsupported KARYO_BOOT_APPEARANCE assignment
+text KARYO_BOOT_APPEARANCE= auto
+policy error Unsupported KARYO_BOOT_APPEARANCE assignment
+text KARYO_BOOT_APPEARANCE=auto ''
+policy error Unsupported KARYO_BOOT_APPEARANCE assignment
+text KARYO_BOOT_APPEARANCE="auto
+text KARYO_BOOT_APPEARANCE=auto
+policy error No closing quotation
+text KARYO_BOOT_APPEARANCE=auto 'extra
+policy error No closing quotation
+text KARYO_BOOT_APPEARANCE=auto\
+policy error No escaped character
+text KARYO_BOOT_APPEARANCE="auto\
+policy error No escaped character
+
+
+# Runs. Each case starts from the baseline, which sets every value, and given
+# lists what differs.
+#
+#   marker, theme  adopted theme and the one Plymouth reports; marker=none is absent
+#   status         none, list (JSON that is not an object) or
+#                  phase:previous:desired:attempts[:initramfs], where - is missing
+#   owner          palette chosen in Home; none while the owner has no process
+#   fails          the step that fails; verify means an ignored selection
+#
+# idle is a success and refused an error without any step, so nothing changes.
+# Otherwise steps lists the attempted effects in order, ok or error the reported
+# ending, and after what differs from the state before the run. It may restate
+# other values. A long given or after continues on a second line.
+#
+# then runs the same machine again, which makes a trace. That run starts from the
+# state that the previous one really left, and given lists only what changed in
+# between. A failure ends with its run.
+baseline operation=sync policy=auto marker=karyo theme=karyo status=none
+baseline owner=karyo-dark-moss medium=installed packaged=yes fails=nothing
+
+
+# The administrator decides.
+
+case a disabled policy stops the timer
+  given policy=manual
+  idle Administrator disabled automatic appearance
+case a disabled policy is settled before any other state is judged
+  given policy=manual marker=other theme=text status=list
+  idle Administrator disabled automatic appearance
+case an image cannot select a palette against a disabled policy
+  given operation=factory policy=manual
+  refused Factory palette requires automatic boot appearance
+case an image cannot confirm a palette against a disabled policy
+  given operation=confirm policy=manual
+  refused Factory palette requires automatic boot appearance
+case a machine without an adopted theme is left alone
+  given marker=none
+  idle No adopted Plymouth selection
+case an image cannot select a palette without an adopted theme
+  given operation=factory marker=none
+  refused Factory palette requires an adopted Plymouth selection
+case an image cannot confirm a palette without an adopted theme
+  given operation=confirm marker=none
+  refused Factory palette requires an adopted Plymouth selection
+case another theme is the administrator's choice
+  given theme=text
+  idle Preserved administrator Plymouth selection
+case another Karyo palette is also the administrator's choice
+  given theme=karyo-light-sage
+  idle Preserved administrator Plymouth selection
+case an image cannot replace the administrator's choice
+  given operation=factory theme=text
+  refused Factory palette cannot replace an administrator selection
+case an image cannot confirm the administrator's choice
+  given operation=confirm theme=text
+  refused Factory palette cannot replace an administrator selection
+case a pending record does not cover a theme that it never announced
+  given theme=karyo-light-sage status=pending:karyo:karyo-dark-moss:1
+  idle Preserved administrator Plymouth selection
+case a pending record does not cover a change from another theme
+  given theme=karyo-dark-moss status=pending:karyo-light-sage:karyo-dark-moss:1
+  idle Preserved administrator Plymouth selection
+case a completed record does not cover a later selection
+  given theme=karyo-dark-moss status=complete:karyo:karyo-dark-moss:0
+  idle Preserved administrator Plymouth selection
+case a pending record cannot announce a theme outside the package
+  given theme=text status=pending:karyo:text:1
+  idle Preserved administrator Plymouth selection
+
+
+# Nothing is due.
+
+case an owner without a process is waited for
+  given owner=none
+  idle Waiting for a Home owner process
+case a confirmed palette needs neither its descriptor nor its retry count
+  given marker=karyo-dark-moss theme=karyo-dark-moss
+  given status=complete:-:karyo-dark-moss:true packaged=no
+  idle Palette is already synchronized
+
+
+# Damaged state is reported, not repaired.
+
+case an unknown adopted theme is an error
+  given marker=karyo-dark-blue
+  refused Unknown adopted selection
+case a record that is not an object is an error
+  given status=list
+  refused Unexpected boot palette state
+case a damaged record is reported before the administrator's choice
+  given theme=text status=list
+  refused Unexpected boot palette state
+case a palette that is not packaged is an error
+  given packaged=no
+  refused Selected packaged palette is unavailable
+case a retry count above the limit is an error
+  given status=pending:karyo:karyo-dark-moss:4
+  refused Invalid palette retry state
+case a negative retry count is an error
+  given status=pending:karyo:karyo-dark-moss:-1
+  refused Invalid palette retry state
+case a fractional retry count is an error
+  given status=pending:karyo:karyo-dark-moss:1.0
+  refused Invalid palette retry state
+case a boolean retry count is an error
+  given status=pending:karyo:karyo-dark-moss:true
+  refused Invalid palette retry state
+
+
+# Changes on an installed system.
+
+case a first change is recorded, selected, adopted, rebuilt and confirmed
+  steps pending select verify adopt rebuild confirm complete
+  ok Home palette synchronized and initramfs confirmed
+  after marker=karyo-dark-moss theme=karyo-dark-moss status=complete:-:karyo-dark-moss:0:confirmed
+then the confirmed palette stays as it is
+  idle Palette is already synchronized
+then another palette replaces it
+  given owner=karyo-light-apricot
+  steps pending select verify adopt rebuild confirm complete
+  ok Home palette synchronized and initramfs confirmed
+  after marker=karyo-light-apricot theme=karyo-light-apricot
+  after status=complete:-:karyo-light-apricot:0:confirmed
+case a selected palette without a record is rebuilt once
+  given marker=karyo-dark-moss theme=karyo-dark-moss
+  steps pending select verify adopt rebuild confirm complete
+  ok Home palette synchronized and initramfs confirmed
+  after status=complete:-:karyo-dark-moss:0:confirmed
+case a completed record does not excuse a theme that was put back
+  given status=complete:-:karyo-dark-moss:0:confirmed
+  steps pending select verify adopt rebuild confirm complete
+  ok Home palette synchronized and initramfs confirmed
+  after marker=karyo-dark-moss theme=karyo-dark-moss
+
+
+# Changes in a live overlay.
+
+case a live overlay is selected without an initramfs rebuild
+  given medium=live
+  steps pending select verify adopt complete
+  ok Home palette synchronized in the live overlay
+  after marker=karyo-dark-moss theme=karyo-dark-moss
+  after status=complete:-:karyo-dark-moss:0:live-overlay-skipped
+then the live overlay stays as it is
+  idle Palette is already synchronized
+case a live change stays pending until its completion is recorded
+  given medium=live fails=complete
+  steps pending select verify adopt complete
+  error Simulated failure: complete
+  after marker=karyo-dark-moss theme=karyo-dark-moss status=pending:karyo:karyo-dark-moss:1
+
+
+# One failed step, and how the next runs go on.
+
+case nothing is selected if the pending record cannot be written
+  given fails=pending
+  steps pending
+  error Simulated failure: pending
+  after unchanged
+case a failed selection leaves the adopted theme
+  given fails=select
+  steps pending select
+  error Simulated failure: select
+  after status=pending:karyo:karyo-dark-moss:1
+case an ignored selection is noticed
+  given fails=verify
+  steps pending select verify
+  error Plymouth did not select the requested palette
+  after status=pending:karyo:karyo-dark-moss:1
+case a selection that was not adopted has still been announced
+  given fails=adopt
+  steps pending select verify adopt
+  error Simulated failure: adopt
+  after theme=karyo-dark-moss status=pending:karyo:karyo-dark-moss:1
+then the next run adopts and completes it
+  steps pending select verify adopt rebuild confirm complete
+  ok Home palette synchronized and initramfs confirmed
+  after marker=karyo-dark-moss theme=karyo-dark-moss status=complete:-:karyo-dark-moss:0:confirmed
+case a failed rebuild is not reported as complete
+  given fails=rebuild
+  steps pending select verify adopt rebuild
+  error Simulated failure: rebuild
+  after marker=karyo-dark-moss theme=karyo-dark-moss status=pending:karyo:karyo-dark-moss:1
+then a retry completes it and clears the count
+  steps pending select verify adopt rebuild confirm complete
+  ok Home palette synchronized and initramfs confirmed
+  after marker=karyo-dark-moss theme=karyo-dark-moss status=complete:-:karyo-dark-moss:0:confirmed
+then nothing is left to do
+  idle Palette is already synchronized
+case an unconfirmed initramfs is not reported as complete
+  given fails=confirm
+  steps pending select verify adopt rebuild confirm
+  error Simulated failure: confirm
+  after marker=karyo-dark-moss theme=karyo-dark-moss status=pending:karyo:karyo-dark-moss:1
+then a second attempt continues the count
+  given fails=rebuild
+  steps pending select verify adopt rebuild
+  error Simulated failure: rebuild
+  after status=pending:karyo-dark-moss:karyo-dark-moss:2
+then a third attempt is the last one
+  given fails=confirm
+  steps pending select verify adopt rebuild confirm
+  error Simulated failure: confirm
+  after status=pending:karyo-dark-moss:karyo-dark-moss:3
+then three failed attempts end the retries
+  idle Unchanged palette retained after three failed attempts
+then another palette starts a new count
+  given owner=karyo-dark-sage fails=rebuild
+  steps pending select verify adopt rebuild
+  error Simulated failure: rebuild
+  after marker=karyo-dark-sage theme=karyo-dark-sage
+  after status=pending:karyo-dark-moss:karyo-dark-sage:1
+case a confirmed change stays pending until its completion is recorded
+  given fails=complete
+  steps pending select verify adopt rebuild confirm complete
+  error Simulated failure: complete
+  after marker=karyo-dark-moss theme=karyo-dark-moss status=pending:karyo:karyo-dark-moss:1
+
+
+# Unusual retry counts.
+
+case the retry limit is reported before a missing descriptor
+  given status=pending:karyo:karyo-dark-moss:3 packaged=no
+  idle Unchanged palette retained after three failed attempts
+case a damaged count of another palette does not matter
+  given status=pending:karyo:karyo-light-sage:true fails=select
+  steps pending select
+  error Simulated failure: select
+  after status=pending:karyo:karyo-dark-moss:1
+case a missing count starts with the first attempt
+  given status=pending:karyo:karyo-dark-moss:- fails=select
+  steps pending select
+  error Simulated failure: select
+  after status=pending:karyo:karyo-dark-moss:1
+case an unknown phase keeps its count
+  given status=other:karyo:karyo-dark-moss:2 fails=select
+  steps pending select
+  error Simulated failure: select
+  after status=pending:karyo:karyo-dark-moss:3
+
+
+# A run was interrupted between the selection and its adoption.
+
+case an interrupted selection still spends its attempts
+  given theme=karyo-dark-moss status=pending:karyo:karyo-dark-moss:2 fails=adopt
+  steps pending select verify adopt
+  error Simulated failure: adopt
+  after status=pending:karyo:karyo-dark-moss:3
+then it also stops at the limit
+  idle Unchanged palette retained after three failed attempts
+case an interrupted selection gives way to a newer choice
+  given theme=karyo-dark-moss status=pending:karyo:karyo-dark-moss:2 owner=karyo-light-sage
+  steps pending select verify adopt rebuild confirm complete
+  ok Home palette synchronized and initramfs confirmed
+  after marker=karyo-light-sage theme=karyo-light-sage
+  after status=complete:-:karyo-light-sage:0:confirmed
+
+# Parity observation, see README.md: two interruptions lose track of a palette.
+case an interrupted selection leaves the marker behind
+  given fails=adopt
+  steps pending select verify adopt
+  error Simulated failure: adopt
+  after marker=karyo theme=karyo-dark-moss status=pending:karyo:karyo-dark-moss:1
+then a newer choice is recorded but not selected
+  given owner=karyo-light-sage fails=select
+  steps pending select
+  error Simulated failure: select
+  after marker=karyo theme=karyo-dark-moss status=pending:karyo:karyo-light-sage:1
+then the first palette is taken for the administrator's choice
+  idle Preserved administrator Plymouth selection
+then choosing the first palette again does not help
+  given owner=karyo-dark-moss
+  idle Preserved administrator Plymouth selection
+  after marker=karyo theme=karyo-dark-moss status=pending:karyo:karyo-light-sage:1
+
+
+# Image builds. The caller rebuilds the initramfs between factory and confirm.
+
+case an image selects the factory palette and leaves the rebuild to its caller
+  given operation=factory owner=none
+  steps pending select verify adopt
+  ok Factory palette selected; caller must generate and confirm initramfs
+  after marker=karyo-light-terracotta theme=karyo-light-terracotta
+  after status=pending:karyo:karyo-light-terracotta:1
+then an initramfs without that palette stays unconfirmed
+  given operation=confirm fails=confirm
+  steps confirm
+  error Simulated failure: confirm
+  after unchanged
+then a repeated confirmation completes the image
+  steps confirm complete
+  ok Selected palette is present in generated initramfs images
+  after marker=karyo-light-terracotta theme=karyo-light-terracotta
+  after status=complete:-:karyo-light-terracotta:0
+then the confirmed factory palette is not selected again
+  given operation=factory
+  idle Palette is already synchronized
+then an owner who keeps it changes nothing
+  given operation=sync owner=karyo-light-terracotta
+  idle Palette is already synchronized
+case an image needs the packaged factory palette
+  given operation=factory packaged=no
+  refused Selected packaged palette is unavailable
+case a confirmation adopts an interrupted selection
+  given operation=confirm theme=karyo-light-terracotta
+  given status=pending:karyo:karyo-light-terracotta:1
+  steps confirm adopt complete
+  ok Selected palette is present in generated initramfs images
+  after marker=karyo-light-terracotta status=complete:-:karyo-light-terracotta:0
+case a confirmation after a repeated selection adopts it again
+  given operation=confirm marker=karyo-light-terracotta theme=karyo-light-terracotta
+  given status=pending:karyo-light-terracotta:karyo-light-terracotta:2
+  steps confirm adopt complete
+  ok Selected palette is present in generated initramfs images
+  after status=complete:-:karyo-light-terracotta:0
+case a confirmation needs no owner, descriptor or retry count
+  given operation=confirm owner=none medium=live packaged=no
+  given status=pending:karyo:karyo-dark-moss:true
+  steps confirm complete
+  ok Selected palette is present in generated initramfs images
+  after status=complete:-:karyo:0
+
+# Parity observation, see README.md: an image can end without its palette.
+case an image notices an ignored factory selection
+  given operation=factory fails=verify
+  steps pending select verify
+  error Plymouth did not select the requested palette
+  after status=pending:karyo:karyo-light-terracotta:1
+then a second attempt is ignored as well
+  given fails=verify
+  steps pending select verify
+  error Plymouth did not select the requested palette
+  after status=pending:karyo:karyo-light-terracotta:2
+then a third attempt reaches the limit
+  given fails=verify
+  steps pending select verify
+  error Plymouth did not select the requested palette
+  after status=pending:karyo:karyo-light-terracotta:3
+then the next one is a success that selects nothing
+  idle Unchanged palette retained after three failed attempts
+then a confirmation accepts the original theme
+  given operation=confirm
+  steps confirm complete
+  ok Selected palette is present in generated initramfs images
+  after marker=karyo theme=karyo status=complete:-:karyo:0

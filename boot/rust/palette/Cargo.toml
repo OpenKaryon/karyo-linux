@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[package]
+name = "karyo-boot-palette-shadow"
+version = "0.0.0"
+description = "Non-installed shadow model of the Karyo Linux boot palette policy"
+license = "GPL-3.0-or-later"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+
+# Stand-alone: never join a workspace found in a parent directory.
+[workspace]

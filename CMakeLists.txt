@@ -22,6 +22,8 @@ if(BUILD_TESTING)
       ${CMAKE_CURRENT_SOURCE_DIR}/tests/live_launcher.py ${CMAKE_COMMAND} ${CMAKE_CURRENT_BINARY_DIR})
   add_test(NAME distro-boot-palettes COMMAND ${Python3_EXECUTABLE} -B -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/tests -p test_boot_palettes.py)
   add_test(NAME distro-boot-palette-policy COMMAND ${Python3_EXECUTABLE} -B -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/tests -p test_boot_palette_policy.py)
+  add_test(NAME distro-hardware-media COMMAND /bin/sh
+      ${CMAKE_CURRENT_SOURCE_DIR}/tests/hardware-media.sh)
   set_tests_properties(distro-owner-policy PROPERTIES ENVIRONMENT "PYTHONPATH=${CMAKE_CURRENT_SOURCE_DIR}/platform")
 endif()
 

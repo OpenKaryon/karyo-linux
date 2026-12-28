@@ -3,7 +3,7 @@
   "distribution": "trixie",
   "architecture": "amd64",
   "edition": "workstation",
-  "version": "0.1.0-dev.20261228.1",
+  "version": "0.1.0-dev.20261228.2",
   "configuration_directory": "live/branded",
   "archive_areas": [
     "main",
@@ -118,6 +118,7 @@
     "locales",
     "make",
     "meld",
+    "mesa-utils",
     "network-manager",
     "ninja-build",
     "pipewire",

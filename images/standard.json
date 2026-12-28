@@ -3,7 +3,7 @@
   "distribution": "trixie",
   "architecture": "amd64",
   "edition": "standard",
-  "version": "0.1.0-dev.20261228.1",
+  "version": "0.1.0-dev.20261228.2",
   "configuration_directory": "live/branded",
   "archive_areas": [
     "main",
@@ -108,6 +108,7 @@
     "live-config",
     "live-config-systemd",
     "locales",
+    "mesa-utils",
     "network-manager",
     "pipewire",
     "pipewire-pulse",

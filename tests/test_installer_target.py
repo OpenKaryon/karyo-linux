@@ -2,11 +2,16 @@
 import importlib.util
 import os
 from pathlib import Path
+import re
 import shutil
+import stat
 import subprocess
+import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
+import uuid
 
 source = Path(__file__).resolve().parents[1] / 'installer/modules/karyo_target/main.py'
 spec = importlib.util.spec_from_file_location('karyo_installer_target', source)
@@ -125,6 +130,106 @@ class InstallerTargetTest(unittest.TestCase):
             with patch.object(Path,'read_text',ascii_locale):
                 module.configured_account(root,'owner')
 
+    def snapshot(self, root):
+        """Include inodes, so that replacing a file with equal contents is visible."""
+        result={}
+        for path in root.rglob('*'):
+            info=path.lstat()
+            contents=os.readlink(path) if path.is_symlink() else path.read_bytes() if path.is_file() else None
+            result[str(path.relative_to(root))]=(info.st_mode,info.st_ino,contents)
+        return result
+
+    def test_repeated_target_configuration_changes_nothing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);self.target(root);calls=[]
+            keyboard=root/'etc/default/keyboard';keyboard.parent.mkdir()
+            keyboard.write_text('# selected by installer\nXKBLAYOUT="de"\nXKBVARIANT="nodeadkeys"\n')
+            module.configure_target(root,'owner',lambda argv:calls.append(argv) or 0)
+            self.assertIn('XKBLAYOUT="de,us,ru"',keyboard.read_text())
+            before=self.snapshot(root);first=calls.copy()
+            module.configure_target(root,'owner',lambda argv:calls.append(argv) or 0)
+            self.assertEqual(self.snapshot(root),before)
+            self.assertEqual(calls,first*2)
+
+    def test_failed_command_is_retried_against_an_unchanged_target(self):
+        for failing,reached in (('karyo-linux-owner',1),('update-initramfs',2)):
+            with self.subTest(failing=failing), tempfile.TemporaryDirectory() as directory:
+                root=Path(directory);self.target(root);calls=[]
+                with self.assertRaisesRegex(RuntimeError,failing):
+                    module.configure_target(root,'owner',
+                        lambda argv:calls.append(argv) or int(argv[0].endswith(failing)))
+                self.assertEqual(len(calls),reached)
+                before=self.snapshot(root);calls.clear()
+                module.configure_target(root,'owner',lambda argv:calls.append(argv) or 0)
+                self.assertEqual([argv[0] for argv in calls],
+                                 ['/usr/sbin/karyo-linux-owner','/usr/sbin/update-initramfs'])
+                self.assertEqual(self.snapshot(root),before)
+
+    def test_bind_mounted_resolver_is_retained_until_a_corrected_retry(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);self.target(root);calls=[]
+            resolver=root/'etc/resolv.conf';original=resolver.read_text()
+            with patch.object(Path,'is_mount',return_value=True), \
+                    self.assertRaisesRegex(ValueError,'still a bind mount'):
+                module.configure_target(root,'owner',lambda argv:calls.append(argv) or 0)
+            self.assertFalse(calls)
+            self.assertEqual(resolver.read_text(),original)
+            module.configure_target(root,'owner',lambda argv:calls.append(argv) or 0)
+            self.assertEqual(os.readlink(resolver),'../run/systemd/resolve/stub-resolv.conf')
+            self.assertEqual(len(calls),2)
+
+    def job(self, status=0, **values):
+        """Run the Calamares entry point with synthetic global storage."""
+        calamares=Mock();calamares.globalstorage.value.side_effect=values.get
+        calamares.utils.target_env_call.return_value=status
+        with patch.dict('sys.modules',libcalamares=calamares):
+            return module.run(),calamares.utils.target_env_call
+
+    def test_job_refuses_anything_but_a_mounted_target(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);self.target(root);before=self.snapshot(root)
+            for mount in (None,'relative',str(root)):
+                with self.subTest(mount=mount):
+                    result,call=self.job(rootMountPoint=mount,username='owner')
+                    self.assertEqual(result,('Karyo target configuration failed',
+                                             'Calamares has not mounted an installation target'))
+                    call.assert_not_called()
+            self.assertEqual(self.snapshot(root),before)
+        # Omit the account name so that a regression here still cannot reach the running system.
+        result,call=self.job(rootMountPoint='/')
+        self.assertEqual(result[1],'Use the mounted installation target')
+        call.assert_not_called()
+
+    def test_job_reports_a_failed_command_and_accepts_the_next_attempt(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);self.target(root)
+            with patch.object(Path,'is_mount',lambda path:path == root):
+                self.assertEqual(self.job(1,rootMountPoint=str(root),username='owner')[0],
+                                 ('Karyo target configuration failed',
+                                  'Target command failed: /usr/sbin/karyo-linux-owner'))
+                self.assertIsNone(self.job(rootMountPoint=str(root),username='owner')[0])
+
+
+class InstallerSequenceTest(unittest.TestCase):
+    def test_own_jobs_run_between_the_native_jobs_they_depend_on(self):
+        installer=source.parents[2]
+        block=(installer/'config/settings.conf').read_text().partition('  - exec:\n')[2].partition('\n  - ')[0]
+        jobs=re.findall(r'^      - (\w+)$',block,re.MULTILINE)
+        self.assertEqual(len(jobs),len(set(jobs)))
+        self.assertEqual({name for name in jobs if name.startswith('karyo_')},
+                         {path.name for path in (installer/'modules').iterdir()})
+        for before,after in (
+                ('partition','karyo_ext4'),              # the filesystem must exist
+                ('karyo_ext4','mount'),                  # features change only while unmounted
+                ('unpackfs','karyo_target'),
+                ('keyboard','karyo_target'),             # extends the native keyboard file
+                ('users','karyo_target'),                # verifies and records the new account
+                ('karyo_target','displaymanager'),       # applies the separate autologin choice
+                ('bootloader','karyo_grub_platform'),
+                ('karyo_grub_platform','umount')):
+            with self.subTest(before=before,after=after):
+                self.assertLess(jobs.index(before),jobs.index(after))
+
 
 class EarlyAccountNameTest(unittest.TestCase):
     def early(self, username, layout='erase'):
@@ -184,6 +289,95 @@ class Ext4FailureTest(unittest.TestCase):
 
     def test_missing_output_still_reports_the_status(self):
         self.assertTrue(self.failure(None,None).endswith('with exit status 1'))
+
+
+class EncryptedStorageTest(unittest.TestCase):
+    """Run the whole job against simulated partitions; no command executes."""
+    def setUp(self):
+        self.root,self.home='/dev/vda2','/dev/vda3'
+        self.uuids={path:str(uuid.UUID(int=int(path[-1]))) for path in (self.root,self.home)}
+        self.features={path:'has_journal extent' for path in self.uuids}
+        self.rows=[{'mountPoint':'/boot/efi','device':'/dev/vda1','fs':'fat32','claimed':True,'uuid':'12AB-34CD'},
+                   {'mountPoint':'','device':'/dev/vda4','fs':'linuxswap','claimed':True,'uuid':''}]
+        self.rows+=[{'mountPoint':mount,'device':path,'fs':'ext4','claimed':True,'uuid':self.uuids[path]}
+                    for mount,path in (('/',self.root),('/home',self.home))]
+        self.mountinfo='';self.failing=None;self.ineffective=False;self.changes=[]
+
+    def lstat(self, path):
+        return SimpleNamespace(st_mode=stat.S_IFBLK,st_rdev=os.makedev(253,int(path[-1])))
+
+    def command(self, program, *arguments):
+        path=arguments[-1]
+        if program == '/usr/sbin/blkid':return 'TYPE=ext4\nUUID='+self.uuids[path]+'\n'
+        if arguments[0] == '-l':return 'Filesystem features:      '+self.features[path]+'\n'
+        self.assertEqual((program,*arguments),('/usr/sbin/tune2fs','-O','encrypt',path))
+        self.changes.append(path)
+        if path == self.failing:raise RuntimeError('tune2fs failed on '+path)
+        if not self.ineffective:self.features[path]+=' encrypt'
+        return ''
+
+    def install(self):
+        values={'partitionChoices':{'install':'erase'},'partitions':self.rows}
+        calamares=Mock();calamares.globalstorage.value.side_effect=values.get
+        with patch.dict('sys.modules',libcalamares=calamares), \
+                patch.object(ext4,'required',return_value=True), \
+                patch.object(ext4,'command',self.command), \
+                patch.object(ext4.os,'lstat',self.lstat), \
+                patch.object(Path,'read_text',return_value=self.mountinfo):
+            return ext4.run()
+
+    def test_only_root_and_home_are_prepared_and_only_once(self):
+        for _ in range(2):
+            self.assertIsNone(self.install())
+            self.assertEqual(self.changes,[self.root,self.home])
+
+    def test_interrupted_preparation_continues_with_the_unprepared_partition(self):
+        self.failing=self.home
+        self.assertEqual(self.install(),('Cannot enable encrypted workspaces on this disk',
+                                         'tune2fs failed on '+self.home))
+        self.assertIn('encrypt',self.features[self.root])
+        self.failing=None;self.changes.clear()
+        self.assertIsNone(self.install())
+        self.assertEqual(self.changes,[self.home])
+
+    def test_mounted_or_reformatted_home_leaves_root_unchanged_too(self):
+        for change,message in (({'mountinfo':'36 1 253:3 / /media/home rw - ext4 /dev/vda3 rw\n'},'mounted filesystem'),
+                               ({'uuids':{**self.uuids,self.home:str(uuid.UUID(int=9))}},'identity changed')):
+            with self.subTest(message=message), patch.multiple(self,**change):
+                self.assertIn(message,self.install()[1])
+                self.assertEqual(self.changes,[])
+
+    def test_successful_command_without_the_feature_stops_installation(self):
+        self.ineffective=True
+        self.assertIn('lacks encryption support',self.install()[1])
+        self.assertEqual(self.changes,[self.root])
+
+
+class EncryptionRequirementTest(unittest.TestCase):
+    def job(self, read_plan, present=True):
+        """Return the job result and whether it reached the disk preparation."""
+        path=sys.path.copy()
+        with patch.dict('sys.modules',libcalamares=Mock(),composition_runtime=SimpleNamespace(read_plan=read_plan)), \
+                patch.object(ext4.os.path,'lexists',return_value=present), \
+                patch.object(ext4,'targets'), patch.object(ext4,'prepare') as prepare:
+            result=ext4.run()
+        self.assertEqual(sys.path,path)
+        return result,prepare.called
+
+    def test_disk_features_change_only_for_a_plan_with_encrypted_workspaces(self):
+        read_plan=Mock()
+        self.assertEqual(self.job(read_plan,present=False),(None,False))
+        read_plan.assert_not_called()
+        for modes,changed in ((('none','none'),False),(('none','fscrypt'),True)):
+            with self.subTest(modes=modes):
+                read_plan.return_value={'users':[{'workspaces':[{'home_encryption':mode}]} for mode in modes]}
+                self.assertEqual(self.job(read_plan),(None,changed))
+
+    def test_unreadable_plan_stops_instead_of_installing_without_encryption(self):
+        result,changed=self.job(Mock(side_effect=ValueError('Unsupported installed composition plan')))
+        self.assertEqual(result,('Cannot enable encrypted workspaces on this disk',
+                                 'Unsupported installed composition plan'))
+        self.assertFalse(changed)
 
 
 class KeyboardDefaultsTest(unittest.TestCase):

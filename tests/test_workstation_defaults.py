@@ -189,6 +189,52 @@ class WorkstationDefaultsTest(unittest.TestCase):
         self.assertIn('retained', self.initialize(family))
         self.assertEqual(family.added, [(1000, 'Work', 'none')])
 
+    def test_only_a_definite_rollback_allows_another_creation(self):
+        for retained in (False, True):
+            with self.subTest(retained=retained):
+                self.state.unlink(missing_ok=True)
+                family = FakeFamily('firstowner')
+                error = CreationError('fixture')
+                error.retained = retained
+                with patch.object(family, 'add', side_effect=error), self.assertRaises(CreationError):
+                    self.initialize(family)
+                if retained:
+                    self.assertEqual(self.phase(), 'pending')
+                    self.assert_closed(family, 'administrator review')
+                else:
+                    self.assertFalse(self.state.exists())
+                    self.assertIn('initialized', self.initialize(family))
+                    self.assertEqual(len(family.added), 1)
+
+    def test_unwritable_intent_creates_no_account_and_can_be_retried(self):
+        family = FakeFamily('firstowner')
+        with patch.object(defaults.os, 'replace', side_effect=OSError('full')), self.assertRaises(OSError):
+            self.initialize(family)
+        self.assertEqual(list(self.state.parent.iterdir()), [])
+        self.assertEqual((family.members, family.added, family.saved), (('firstowner',), [], {}))
+        self.assertIn('initialized', self.initialize(family))
+        self.assertEqual(self.phase(), 'complete')
+
+    def test_intent_of_another_owner_or_format_is_never_reused(self):
+        for receipt in ({'owner_uid': 1001, 'phase': 'complete'}, {'owner_uid': 1001, 'phase': 'skipped'},
+                        {'schema': 2, 'phase': 'created', 'child': 'work', 'child_uid': 1001}):
+            with self.subTest(receipt=receipt):
+                self.write(**receipt)
+                family = FakeFamily('firstowner', 'work')
+                self.assert_closed(family, 'administrator migration')
+                self.assertEqual((family.added, family.saved), ([], {}))
+        self.state.write_text('[]\n')
+        self.assert_closed(FakeFamily('firstowner'), 'Invalid workstation intent')
+
+    def test_unfinished_first_boot_setup_never_blocks_the_required_login_unit(self):
+        # LightDM requires the prepare unit, so its optional steps must ignore failure.
+        self.assertIn('Requires=karyo-linux-prepare.service', (PLATFORM / 'lightdm.conf').read_text().splitlines())
+        for name in ('composition_prepare.conf', 'workstation_prepare.conf'):
+            with self.subTest(name=name):
+                commands = [line for line in (PLATFORM / name).read_text().splitlines() if line.startswith('Exec')]
+                self.assertEqual(len(commands), 1)
+                self.assertTrue(commands[0].startswith('ExecStartPost=-/usr/sbin/'))
+
     def test_label_punctuation_keeps_boot_mode_and_live_username(self):
         with patch.object(defaults, 'CONFIG', self.state), \
                 patch.object(defaults, 'account', side_effect=lambda name: name):

@@ -478,6 +478,188 @@ class CompositionTest(unittest.TestCase):
                     self.assertEqual(policy.called, case not in ('replaced', 'permissions'))
                 self.assertEqual(engine.receipt(people, primary), receipt)
 
+    def settle(self, engine, owner, child, guest):
+        """Publish the receipts of a finished setup and return its mutable family mapping."""
+        from unittest.mock import Mock
+        people, person = engine.plan['users']
+        primary, research = people['workspaces']
+        done = {'schema': 1, 'plan': engine.digest, 'phase': 'complete'}
+        publish(engine.path(people, primary), {**done, 'account': identity(owner)})
+        publish(engine.path(people, research), {**done, 'owner_uid': owner.uid, 'account': identity(child)})
+        publish(engine.path(person, person['workspaces'][0]), {**done, 'account': identity(guest)})
+        owners = {owner.name: owner.name, child.name: owner.name, guest.name: guest.name}
+        engine.store.ownership.return_value = Mock(owner=owners.get)
+        return owners
+
+    def receipts(self, engine):
+        return {path.name: path.read_bytes() for path in engine.state.iterdir()}
+
+    def test_existing_owner_family_is_preserved_until_it_is_migrated(self):
+        from unittest.mock import Mock
+        from karyo_profiles.model import DesktopSettings
+        with tempfile.TemporaryDirectory(dir='/root') as temporary:
+            engine, owner, child, _ = self.family(Path(temporary))
+            people = engine.plan['users'][0]
+            home = Path(owner.home)
+            home.chmod(0o755)
+            single = engine.store.ownership.return_value
+            engine.store.ownership.return_value = Mock(**{'family.return_value': (owner.name, child.name)})
+            for _ in range(2):
+                with self.assertRaisesRegex(ValueError, 'explicit migration'):
+                    engine.main_account(people)
+            self.assertEqual(self.receipts(engine), {})
+            self.assertEqual((home.stat().st_mode & 0o777, list(home.iterdir())), (0o755, []))
+            engine.store.save_settings.assert_not_called()
+            engine.store.ownership.return_value = single
+            engine.store.settings.return_value = DesktopSettings()
+            self.assertEqual(engine.main_account(people), owner)
+            self.assertEqual(home.stat().st_mode & 0o777, 0o700)
+            self.assertEqual(engine.receipt(people, people['workspaces'][0])['phase'], 'complete')
+
+    def test_repeated_boot_never_reseeds_or_recreates_finished_workspaces(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory(dir='/root') as temporary:
+            engine, owner, child, guest = self.family(Path(temporary))
+            self.settle(engine, owner, child, guest)
+            # Later boots have no export, and users may edit or remove seeded files.
+            engine.external.update({('owner', 'primary'), ('owner', 'research')})
+            install_file(owner, '.config/karyo/desktops.json', b'operator data')
+            before = self.receipts(engine)
+            with patch('composition_runtime.AccountProvisioner') as children, \
+                    patch('composition_runtime.UserProvisioner') as users, \
+                    patch('composition_system.prepare_storage') as storage, \
+                    patch('composition_policy.apply_policy'):
+                for _ in range(2):
+                    self.assertEqual(engine.initialize(), {
+                        'status': 'initialized', 'pending_passwords': 0, 'pending_external': 0})
+                for mock in (children, users, storage, engine.store.save_settings, engine.store.save_workspace_name):
+                    mock.assert_not_called()
+            self.assertEqual(self.receipts(engine), before)
+            self.assertEqual((Path(owner.home) / '.config/karyo/desktops.json').read_bytes(), b'operator data')
+            for account in (child, guest):
+                self.assertEqual(list(Path(account.home).iterdir()), [])
+
+    def test_changed_family_stops_a_repeated_boot(self):
+        from unittest.mock import patch
+        for name, parent, message in (('example-child', 'example-guest', 'workspace family changed'),
+                                      ('example-guest', 'example-owner', 'became a child workspace')):
+            with self.subTest(name=name), tempfile.TemporaryDirectory(dir='/root') as temporary:
+                engine, *accounts = self.family(Path(temporary))
+                self.settle(engine, *accounts)[name] = parent
+                before = self.receipts(engine)
+                with patch('composition_policy.apply_policy') as policy:
+                    with self.assertRaisesRegex(CompositionError, message):
+                        engine.initialize()
+                    policy.assert_not_called()
+                self.assertEqual(self.receipts(engine), before)
+
+    def test_partly_seeded_owner_home_is_completed_without_replacing_files(self):
+        from karyo_profiles.model import DesktopSettings
+        with tempfile.TemporaryDirectory(dir='/root') as temporary:
+            root = Path(temporary)
+            engine, owner, _, _ = self.family(root)
+            engine.store.settings.return_value = DesktopSettings()
+            people = engine.plan['users'][0]
+            primary = people['workspaces'][0]
+            engine.plan['files'] = [{'user': 'owner', 'workspace': 'primary', 'target': '.config/example/' + payload,
+                                     'payload': payload} for payload in ('file-0', 'file-1')]
+            payloads = root / 'payload'
+            payloads.mkdir(mode=0o700)
+
+            def supply(name):
+                (payloads / name).write_bytes(name.encode())
+                (payloads / name).chmod(0o600)
+
+            supply('file-0')
+            with self.assertRaises(FileNotFoundError):
+                engine.main_account(people)
+            self.assertEqual(engine.receipt(people, primary)['phase'], 'seeding')
+            seeded = Path(owner.home) / '.config/example'
+            inode = (seeded / 'file-0').stat().st_ino
+            supply('file-1')
+            self.assertEqual(engine.main_account(people), owner)
+            self.assertEqual(engine.receipt(people, primary)['phase'], 'complete')
+            self.assertEqual((seeded / 'file-0').stat().st_ino, inode)
+            self.assertEqual({path.name: path.read_bytes() for path in seeded.iterdir()},
+                             {'file-0': b'file-0', 'file-1': b'file-1'})
+
+    def test_child_creation_is_recorded_after_storage_and_cleared_by_rollback(self):
+        from unittest.mock import patch
+
+        class RolledBack(Exception):
+            retained = False
+
+        with tempfile.TemporaryDirectory(dir='/root') as temporary:
+            engine, owner, child, _ = self.family(Path(temporary))
+            people = engine.plan['users'][0]
+            research = people['workspaces'][1]
+
+            def add(*args, **options):
+                self.assertEqual(engine.receipt(people, research)['phase'], 'pending')
+                self.assertEqual((options['protection'], options['home_encryption']), ('separate', 'fscrypt'))
+                return child
+
+            with patch('composition_runtime.AccountProvisioner') as children, \
+                    patch('composition_runtime.CreationError', RolledBack), \
+                    patch('composition_system.prepare_storage') as storage, \
+                    patch.object(engine, 'finish', return_value=child):
+                provision = children.return_value.add
+                storage.side_effect = ValueError('missing feature')
+                with self.assertRaisesRegex(ValueError, 'missing feature'):
+                    engine.child(people, research, owner, password='fixture')
+                provision.assert_not_called()
+                self.assertEqual(self.receipts(engine), {})
+                storage.side_effect = None
+                provision.side_effect = RolledBack
+                with self.assertRaises(RolledBack):
+                    engine.child(people, research, owner, password='fixture')
+                self.assertEqual(self.receipts(engine), {})
+                self.assertTrue(engine.needs_password(people, research))
+                provision.side_effect = add
+                self.assertEqual(engine.child(people, research, owner, password='fixture'), child)
+                self.assertEqual(engine.receipt(people, research)['phase'], 'created')
+
+    def test_created_child_resumes_without_reseeding_and_keeps_changed_settings(self):
+        from dataclasses import replace
+        from unittest.mock import patch
+        from karyo_profiles.model import DesktopSettings
+        with tempfile.TemporaryDirectory(dir='/root') as temporary:
+            engine, owner, child, guest = self.family(Path(temporary))
+            people = engine.plan['users'][0]
+            research = people['workspaces'][1]
+            research['workstation'] = True
+            self.settle(engine, owner, child, guest)
+            created = {**engine.receipt(people, research), 'phase': 'created'}
+            publish(engine.path(people, research), created)
+            expected = DesktopSettings(password='separate', home_encryption='fscrypt', on_leave='close',
+                                       application_role='w_research', workstation=True)
+            changed = replace(expected, on_leave='keep')
+            # The provisioner activates the account before this setup selects the workstation role.
+            saved = {child.name: replace(expected, workstation=False)}
+            store = engine.store
+            store.settings.side_effect = saved.get
+            store.save_settings.side_effect = saved.__setitem__
+            store.save_workspace_name.side_effect = OSError('interrupted')
+            with patch('composition_runtime.AccountProvisioner') as children, \
+                    patch.object(engine, 'prepare_home') as seed:
+                with self.assertRaises(OSError):
+                    engine.child(people, research, owner)
+                self.assertEqual(engine.receipt(people, research), created)
+                store.save_workspace_name.side_effect = None
+                self.assertEqual(engine.child(people, research, owner), child)
+                self.assertEqual(engine.receipt(people, research)['phase'], 'complete')
+                self.assertEqual(saved[child.name], expected)
+                saved[child.name] = changed
+                self.assertEqual(engine.child(people, research, owner), child)
+                self.assertEqual(saved[child.name], changed)
+                publish(engine.path(people, research), created)
+                with self.assertRaisesRegex(CompositionError, 'settings changed'):
+                    engine.child(people, research, owner)
+                self.assertEqual(saved[child.name], changed)
+                self.assertEqual(engine.receipt(people, research), created)
+                children.assert_not_called()
+                seed.assert_not_called()
+
     def test_command_prompts_only_when_needed_and_hides_library_errors(self):
         from contextlib import redirect_stderr, redirect_stdout
         import io
@@ -557,6 +739,79 @@ class CompositionTest(unittest.TestCase):
             os.chown(path, 1000, 0)
             with self.assertRaisesRegex(CompositionError, 'owner'):
                 private_read(path)
+
+
+class HomeStorageTest(unittest.TestCase):
+    """Run the storage preflight against simulated mounts; no command executes."""
+    DEVICE = 259
+
+    def setUp(self):
+        self.mounts = [{'target': '/home', 'source': '/dev/vda3', 'fstype': 'ext4'}]
+        self.features = 'Filesystem features:      has_journal extent encrypt\n'
+        self.home_device = self.DEVICE
+        self.prepared, self.setups, self.failing = set(), [], None
+
+    def command(self, argv):
+        return json.dumps({'filesystems': self.mounts}) if argv[0] == '/usr/bin/findmnt' else self.features
+
+    def set_up_metadata(self, operation, filesystem, *options):
+        self.assertEqual(operation, 'setup')
+        self.setups.append(filesystem)
+        if filesystem == self.failing:
+            raise OSError('interrupted')
+        self.prepared.add(filesystem)
+
+    def prepare(self):
+        import stat
+        from types import SimpleNamespace
+        from unittest.mock import Mock, patch
+        from composition_system import prepare_storage
+
+        def status(path):
+            if str(path) == '/dev/vda3':
+                return SimpleNamespace(st_mode=stat.S_IFBLK, st_rdev=self.DEVICE, st_dev=6, st_ino=1)
+            return SimpleNamespace(st_dev=self.home_device, st_uid=0)
+
+        homes = Mock()
+        homes.run.side_effect = self.set_up_metadata
+        with patch('composition_system.run', self.command), \
+                patch.dict(sys.modules, {'karyo_profiles.encrypted_home': SimpleNamespace(EncryptedHomes=homes)}), \
+                patch.multiple(Path, stat=status, exists=lambda path: str(path.parent) in self.prepared,
+                               is_symlink=lambda path: False, is_dir=lambda path: True):
+            prepare_storage()
+
+    def test_shared_and_separate_home_layouts_are_set_up_only_once(self):
+        for target, expected in (('/', ['/']), ('/home', ['/', '/home'])):
+            with self.subTest(target=target):
+                self.mounts[0]['target'] = target
+                self.prepared.clear()
+                self.setups.clear()
+                for _ in range(2):
+                    self.prepare()
+                    self.assertEqual(self.setups, expected)
+
+    def test_interrupted_setup_continues_with_the_missing_filesystem(self):
+        self.failing = '/home'
+        with self.assertRaises(OSError):
+            self.prepare()
+        self.failing = None
+        self.setups.clear()
+        self.prepare()
+        self.assertEqual(self.setups, ['/home'])
+
+    def test_unsupported_or_ambiguous_storage_is_refused_before_setup(self):
+        from unittest.mock import patch
+        for change, message in (
+                ({'mounts': self.mounts * 2}, 'ext4 home filesystem'),
+                ({'mounts': [{**self.mounts[0], 'fstype': 'btrfs'}]}, 'ext4 home filesystem'),
+                ({'mounts': [{**self.mounts[0], 'source': 'overlay'}]}, 'real mounted block device'),
+                ({'home_device': self.DEVICE + 1}, 'device identity changed'),
+                ({'features': 'Filesystem features:      has_journal extent\n'}, 'encryption support'),
+                ({'features': ''}, 'encryption support')):
+            with self.subTest(change=change), patch.multiple(self, **change):
+                with self.assertRaisesRegex(ValueError, message):
+                    self.prepare()
+                self.assertEqual(self.setups, [])
 
 
 @unittest.skipUnless(os.name == 'posix' and os.geteuid() == 0, 'Root-owned native composition files')

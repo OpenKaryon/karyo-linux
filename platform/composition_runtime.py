@@ -18,7 +18,7 @@ from karyo_profiles.management import UserProvisioner
 from karyo_profiles.model import DesktopSettings
 from karyo_profiles.provision import AccountProvisioner, CreationError, LocalBackend
 from karyo_profiles.storage import ConfigStore, trusted_directory
-from composition_files import (CompositionError, InitialDataConflict, check_root_file, encoded,
+from composition_files import (CompositionError, InitialDataConflict, check_root_file, encoded, filesystem_key,
                                install_file, private_read, publish, relative, run_handler)
 
 PLAN = Path('/etc/karyo-linux/composition')
@@ -158,7 +158,7 @@ def check_password(password):
         raise CompositionError('The password must not exceed 1024 UTF-8 bytes')
 
 
-def identity(account):
+def identity(account, *, legacy=False):
     info = Path(account.home).lstat()
     if not stat.S_ISDIR(info.st_mode):
         raise CompositionError('Captured composition home is not a directory')
@@ -167,7 +167,7 @@ def identity(account):
     if info.st_mode & 0o077:
         raise CompositionError('Captured composition home mode allows group or other access')
     return {'name': account.name, 'uid': account.uid, 'gid': account.gid, 'home': account.home,
-            'device': info.st_dev, 'inode': info.st_ino}
+            'device': filesystem_key(info.st_dev, legacy=legacy), 'inode': info.st_ino}
 
 
 class PreparedUserBackend(LocalBackend):
@@ -237,6 +237,11 @@ class Composition:
     def needs_export(self, user, workspace):
         return self.seeds is None and (user['id'], workspace['id']) in self.external
 
+    def main_needs_export(self, user, previous):
+        """A primary home past seeding no longer needs its external files."""
+        return (self.needs_export(user, user['workspaces'][0])
+                and (not previous or previous.get('phase') == 'seeding'))
+
     def prepare_home(self, user, workspace, account):
         key = user['id'], workspace['id']
         # A fresh protected home reaches this callback while its fscrypt key is
@@ -274,7 +279,8 @@ class Composition:
         independent = user['account'] != {'installer': True}
         if workspace is main:
             return independent
-        if independent and self.receipt(user, main) is None:
+        previous = self.receipt(user, main)
+        if (independent and previous is None) or self.main_needs_export(user, previous):
             return False
         return workspace['password'] == 'separate'
 
@@ -284,7 +290,7 @@ class Composition:
         # Compare the account first: a changed UID also makes the home owner differ.
         if any(getattr(account, key) != captured.get(key) for key in ('name', 'uid', 'gid', 'home')):
             raise CompositionError('Captured composition account identity changed')
-        if identity(account) != captured:
+        if identity(account, legacy=type(captured.get('device')) is int) != captured:
             raise CompositionError('Captured composition home identity changed')
         with self.store.locked():
             mapping = self.store.ownership()
@@ -321,7 +327,7 @@ class Composition:
     def main_account(self, user, *, password=None):
         workspace = user['workspaces'][0]
         previous = self.receipt(user, workspace)
-        if self.needs_export(user, workspace) and (not previous or previous.get('phase') == 'seeding'):
+        if self.main_needs_export(user, previous):
             return None
         if previous and previous.get('phase') == 'seeding' and user['account'] == {'installer': True}:
             # Only the installer owner existed before this operation. Recheck
@@ -492,6 +498,8 @@ class Composition:
         else:
             owner = self.main_account(user)
             if owner is None:
+                if self.needs_export(user, user['workspaces'][0]):
+                    raise CompositionError('Supply the external file collection for the primary workspace first')
                 raise CompositionError('Configure the independent person before its child workspace')
             account = self.child(user, workspace, owner, password=password)
         if account is None:

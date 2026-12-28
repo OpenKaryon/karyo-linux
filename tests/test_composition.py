@@ -478,6 +478,159 @@ class CompositionTest(unittest.TestCase):
                     self.assertEqual(policy.called, case not in ('replaced', 'permissions'))
                 self.assertEqual(engine.receipt(people, primary), receipt)
 
+    def test_device_renumbering_keeps_only_the_same_filesystem(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from composition_policy import policy_identity
+        from composition_files import filesystem_key
+        import stat
+        with tempfile.TemporaryDirectory(dir='/root') as temporary:
+            engine, owner, child, guest = self.family(Path(temporary))
+            self.settle(engine, owner, child, guest)
+            path = Path(owner.home)
+            disk = SimpleNamespace(st_mode=stat.S_IFBLK, st_rdev=os.makedev(8, 1))
+            real = path.lstat()
+            def moved(p):
+                return SimpleNamespace(st_dev=disk.st_rdev, st_ino=real.st_ino, st_uid=real.st_uid,
+                                       st_gid=real.st_gid, st_mode=real.st_mode, st_ctime_ns=real.st_ctime_ns)
+            output = b'TYPE=ext4\nUUID=3884a613-5a11-4192-a0db-d55f69315c2d\n'
+            with patch.object(Path, 'lstat', moved), patch.object(Path, 'stat', return_value=disk), \
+                    patch('composition_files.subprocess.run') as probe:
+                probe.return_value = SimpleNamespace(returncode=0, stdout=output)
+                saved = identity(owner)
+                legacy = identity(owner, legacy=True)
+                policy = policy_identity(path)
+                self.assertEqual(engine.verify_receipt({'account': legacy}), owner)
+                disk.st_rdev = os.makedev(8, 17)
+                self.assertEqual(engine.verify_receipt({'account': saved}), owner)
+                self.assertEqual(policy_identity(path), policy)
+                with self.assertRaisesRegex(CompositionError, 'home identity'):
+                    engine.verify_receipt({'account': legacy})
+                probe.return_value.stdout = output.replace(b'3884', b'3885')
+                with self.assertRaisesRegex(CompositionError, 'home identity'):
+                    engine.verify_receipt({'account': saved})
+                self.assertNotEqual(policy_identity(path), policy)
+                probe.return_value.stdout = b'TYPE=ext4\n'
+                with self.assertRaisesRegex(CompositionError, 'Missing ext4'):
+                    filesystem_key(disk.st_rdev)
+                with self.assertRaisesRegex(CompositionError, 'storage device'):
+                    filesystem_key(os.makedev(8, 33))
+
+    def test_failed_directory_handover_is_removed_and_retried(self):
+        from unittest.mock import patch
+        chown = os.chown
+        for failing in ('.config', 'example'):
+            with self.subTest(failing=failing), tempfile.TemporaryDirectory(dir='/root') as temporary:
+                home = Path(temporary)
+                chown(home, 1000, 1000)
+                account = LocalAccount('example-user', 1000, 1000, str(home), '/bin/bash')
+
+                def interrupted(path, *args, **kwargs):
+                    if path == failing:
+                        raise OSError('interrupted')
+                    chown(path, *args, **kwargs)
+
+                with patch('composition_files.os.chown', side_effect=interrupted):
+                    with self.assertRaisesRegex(OSError, 'interrupted'):
+                        install_file(account, '.config/example/input', b'initial')
+                self.assertEqual((home / '.config').exists(), failing == 'example')
+                self.assertFalse((home / '.config/example').exists())
+                install_file(account, '.config/example/input', b'initial')
+                for name, mode in (('.config', 0o700), ('.config/example', 0o700), ('.config/example/input', 0o600)):
+                    info = (home / name).stat()
+                    self.assertEqual((info.st_uid, info.st_gid, info.st_mode & 0o777), (1000, 1000, mode))
+
+    def test_existing_directories_are_kept_and_must_be_accessible(self):
+        for uid, gid, mode, accepted in ((0, 0, 0o700, False), (0, 0, 0o750, False), (1000, 1000, 0o600, False),
+                                         (0, 0, 0o755, True), (0, 1000, 0o750, True), (1000, 1000, 0o700, True)):
+            with self.subTest(uid=uid, gid=gid, mode=oct(mode)), \
+                    tempfile.TemporaryDirectory(dir='/root') as temporary:
+                home = Path(temporary)
+                os.chown(home, 1000, 1000)
+                account = LocalAccount('example-user', 1000, 1000, str(home), '/bin/bash')
+                existing = home / '.config'
+                existing.mkdir()
+                os.chown(existing, uid, gid)
+                existing.chmod(mode)
+                inode = existing.stat().st_ino
+                if accepted:
+                    install_file(account, '.config/input', b'initial')
+                    self.assertEqual((existing / 'input').read_bytes(), b'initial')
+                else:
+                    with self.assertRaisesRegex(CompositionError, 'inaccessible'):
+                        install_file(account, '.config/input', b'initial')
+                    self.assertEqual(list(existing.iterdir()), [])
+                info = existing.stat()
+                self.assertEqual((info.st_ino, info.st_uid, info.st_gid, info.st_mode & 0o777),
+                                 (inode, uid, gid, mode))
+
+    def test_owner_replay_never_completes_over_an_inaccessible_directory(self):
+        from karyo_profiles.model import DesktopSettings
+        with tempfile.TemporaryDirectory(dir='/root') as temporary:
+            engine, owner, _, _ = self.family(Path(temporary))
+            engine.store.settings.return_value = DesktopSettings()
+            people = engine.plan['users'][0]
+            primary = people['workspaces'][0]
+            receipt = {'schema': 1, 'plan': engine.digest, 'phase': 'seeding', 'account': identity(owner)}
+            publish(engine.path(people, primary), receipt)
+            abandoned = Path(owner.home) / '.config'
+            abandoned.mkdir(mode=0o700)
+            for _ in range(2):
+                with self.assertRaisesRegex(CompositionError, 'inaccessible'):
+                    engine.main_account(people)
+                self.assertEqual(engine.receipt(people, primary), receipt)
+                self.assertEqual(abandoned.stat().st_uid, 0)
+            os.chown(abandoned, owner.uid, owner.gid)
+            self.assertEqual(engine.main_account(people), owner)
+            self.assertEqual(engine.receipt(people, primary)['phase'], 'complete')
+
+    def test_child_waits_for_external_files_of_its_primary(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory(dir='/root') as temporary:
+            engine, owner, child, _ = self.family(Path(temporary))
+            engine.external.add(('owner', 'primary'))
+            people = engine.plan['users'][0]
+            primary, research = people['workspaces']
+            receipt = {'schema': 1, 'plan': engine.digest, 'phase': 'seeding', 'account': identity(owner)}
+            with patch('composition_runtime.AccountProvisioner') as children:
+                for previous in (None, receipt):
+                    with self.subTest(previous=previous):
+                        if previous:
+                            publish(engine.path(people, primary), previous)
+                        self.assertFalse(engine.needs_password(people, research))
+                        with self.assertRaisesRegex(CompositionError, 'external file collection for the primary'):
+                            engine.configure('owner', 'research', None)
+                        self.assertEqual(engine.receipt(people, primary), previous)
+                        self.assertIsNone(engine.receipt(people, research))
+                children.assert_not_called()
+            engine.seeds = Path(temporary)
+            self.assertTrue(engine.needs_password(people, research))
+            engine.seeds = None
+            # A finished primary no longer needs the collection.
+            publish(engine.path(people, primary), {**receipt, 'phase': 'complete'})
+            self.assertTrue(engine.needs_password(people, research))
+            with patch.object(engine, 'child', return_value=child) as create, patch.object(engine, 'initialize'):
+                self.assertTrue(engine.configure('owner', 'research', 'fixture')['password_set'])
+                create.assert_called_once_with(people, research, owner, password='fixture')
+
+    def test_child_of_independent_person_reports_what_is_missing(self):
+        with tempfile.TemporaryDirectory(dir='/root') as temporary:
+            engine, _, _, _ = self.family(Path(temporary))
+            person = engine.plan['users'][1]
+            person['workspaces'].append({**workspace('lab', child=True), 'account': 'example-lab'})
+            desk, lab = person['workspaces']
+            self.assertTrue(engine.needs_password(person, desk))
+            for message in ('independent person', 'external file collection for the primary'):
+                self.assertFalse(engine.needs_password(person, lab))
+                with self.assertRaisesRegex(CompositionError, message):
+                    engine.configure('guest', 'lab', None)
+                self.assertEqual(list(engine.state.iterdir()), [])
+                engine.external.add(('guest', 'desk'))
+            self.assertFalse(engine.needs_password(person, desk))
+            publish(engine.path(person, desk), {'schema': 1, 'plan': engine.digest, 'phase': 'pending'})
+            with self.assertRaisesRegex(CompositionError, 'Interrupted user creation'):
+                engine.configure('guest', 'lab', 'fixture')
+
     def settle(self, engine, owner, child, guest):
         """Publish the receipts of a finished setup and return its mutable family mapping."""
         from unittest.mock import Mock
@@ -829,8 +982,10 @@ class InterruptedPolicyTest(unittest.TestCase):
         self.policy.chmod(0o644)
         self.receipt = self.root / 'policy.json'
         publish(self.root / 'system.json', {'schema': 1, 'masked_services': ['example.service']})
-        runner = patch('composition_policy.subprocess.run')
-        self.run_mask = runner.start()
+        # Patch only this module. The filesystem probe also invokes subprocess
+        # on real block devices, unlike an overlay-backed test container.
+        runner = patch('composition_policy.subprocess')
+        self.run_mask = runner.start().run
         self.addCleanup(runner.stop)
 
     def apply(self, digest='plan', suffix=''):

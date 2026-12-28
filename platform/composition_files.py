@@ -67,6 +67,32 @@ def relative(value):
     return value.split('/')
 
 
+def filesystem_key(device, *, legacy=False):
+    """Keep receipts valid across ext4 device renumbering, never by inode alone."""
+    if legacy or not os.major(device):
+        return device
+    node = Path('/dev/block') / f'{os.major(device)}:{os.minor(device)}'
+    try:
+        info = node.stat()
+    except FileNotFoundError:
+        # Some environments do not expose block devices. Retain the strict
+        # device check for those filesystems, as for pre-UUID receipts.
+        return device
+    if not stat.S_ISBLK(info.st_mode) or info.st_rdev != device:
+        raise CompositionError('Composition storage device changed')
+    probe = subprocess.run(['/usr/sbin/blkid', '-p', '-s', 'TYPE', '-s', 'UUID', '-o', 'export', str(node)],
+                           capture_output=True, timeout=10)
+    if probe.returncode != 0 or node.stat().st_rdev != device:
+        raise CompositionError('Cannot identify composition filesystem')
+    fields = dict(line.split(b'=', 1) for line in probe.stdout.splitlines() if b'=' in line)
+    if fields.get(b'TYPE') != b'ext4':
+        return device
+    value = fields.get(b'UUID', b'')
+    if not re.fullmatch(rb'[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}', value):
+        raise CompositionError('Missing ext4 identity for composition')
+    return 'ext4:' + value.decode('ascii')
+
+
 def install_file(account, target, data):
     """Publish new files, accepting only an exact initial value on retry."""
     parts = relative(target)
@@ -76,9 +102,14 @@ def install_file(account, target, data):
             if component is not None:
                 try:
                     os.mkdir(component, 0o700, dir_fd=parent)
-                    os.chown(component, account.uid, account.gid, dir_fd=parent, follow_symlinks=False)
                 except FileExistsError:
                     pass
+                else:
+                    try:
+                        os.chown(component, account.uid, account.gid, dir_fd=parent, follow_symlinks=False)
+                    except OSError:
+                        os.rmdir(component, dir_fd=parent)
+                        raise
                 child = os.open(component, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
                 os.close(parent)
                 parent = child
@@ -87,6 +118,11 @@ def install_file(account, target, data):
                 raise CompositionError('Composition home directory owner changed')
             if info.st_mode & 0o022:
                 raise CompositionError('Composition home directory mode allows group or other writes')
+            # A hard stop between mkdir and chown leaves a root-only directory.
+            # It cannot be told apart from operator data, so never adopt it.
+            search = 0o100 if info.st_uid == account.uid else 0o010 if info.st_gid == account.gid else 0o001
+            if component is not None and not info.st_mode & search:
+                raise CompositionError('Existing home directory is inaccessible to its account')
         try:
             previous = os.open(parts[-1], os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)
         except FileNotFoundError:

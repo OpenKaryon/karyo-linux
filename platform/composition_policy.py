@@ -9,7 +9,7 @@ import subprocess
 from karyo_profiles.application_catalog import load, parse
 from karyo_profiles.journal import unique_object
 from karyo_profiles.storage import atomic_write, trusted_directory
-from composition_files import CompositionError, encoded, private_read, publish
+from composition_files import CompositionError, encoded, filesystem_key, private_read, publish
 from composition_system import masked_units
 
 # Rootless container setup ships with this runtime, not with a declared application.
@@ -84,12 +84,12 @@ def package_files(package):
     return result.stdout.splitlines()
 
 
-def policy_identity(path):
+def policy_identity(path, *, legacy=False):
     try:
         info = path.lstat()
     except FileNotFoundError:
         return None
-    return [info.st_dev, info.st_ino, info.st_ctime_ns]
+    return [filesystem_key(info.st_dev, legacy=legacy), info.st_ino, info.st_ctime_ns]
 
 
 def apply_policy(plan, directory, state, digest, *, policy_path=Path('/etc/karyo/application-roles.json'),
@@ -106,7 +106,9 @@ def apply_policy(plan, directory, state, digest, *, policy_path=Path('/etc/karyo
             return
         if interrupted.get('phase') not in ('pending', 'written') or 'previous' not in interrupted:
             raise CompositionError('Interrupted composition policy needs administrator review')
-    observed = policy_identity(policy_path)
+    saved = interrupted and interrupted.get('original')
+    legacy = isinstance(saved, list) and len(saved) == 3 and type(saved[0]) is int
+    observed = policy_identity(policy_path, legacy=legacy)
     current = load(policy_path)
     previous = current if interrupted is None else interrupted['previous']
     generated = application_policy(plan, previous, files_for_package)
@@ -114,7 +116,7 @@ def apply_policy(plan, directory, state, digest, *, policy_path=Path('/etc/karyo
     original = observed if interrupted is None else interrupted.get('original')
     intent = {'schema': 1, 'plan': digest, 'phase': 'pending', 'previous': previous,
               'original': original, 'generated': generated, 'units': units, 'mask': mask}
-    if policy_identity(policy_path) != observed:
+    if policy_identity(policy_path, legacy=legacy) != observed:
         raise CompositionError('Application policy changed during setup and needs administrator review')
     written = False
     if interrupted is None:

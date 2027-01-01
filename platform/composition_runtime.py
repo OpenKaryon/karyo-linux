@@ -164,6 +164,8 @@ def identity(account, *, legacy=False):
         raise CompositionError('Captured composition home is not a directory')
     if info.st_uid != account.uid or info.st_gid != account.gid:
         raise CompositionError('Captured composition home owner changed')
+    if not info.st_mode & stat.S_IXUSR:
+        raise CompositionError('Captured composition home is inaccessible to its account')
     if info.st_mode & 0o077:
         raise CompositionError('Captured composition home mode allows group or other access')
     return {'name': account.name, 'uid': account.uid, 'gid': account.gid, 'home': account.home,

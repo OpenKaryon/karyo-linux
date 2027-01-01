@@ -120,8 +120,13 @@ def install_file(account, target, data):
                 raise CompositionError('Composition home directory mode allows group or other writes')
             # A hard stop between mkdir and chown leaves a root-only directory.
             # It cannot be told apart from operator data, so never adopt it.
-            search = 0o100 if info.st_uid == account.uid else 0o010 if info.st_gid == account.gid else 0o001
-            if component is not None and not info.st_mode & search:
+            search = stat.S_IXUSR
+            if info.st_uid != account.uid:
+                # Match the handler's --init-groups. A matching group takes
+                # precedence even when only other users have search access.
+                groups = os.getgrouplist(account.name, account.gid)
+                search = stat.S_IXGRP if info.st_gid in groups else stat.S_IXOTH
+            if not info.st_mode & search:
                 raise CompositionError('Existing home directory is inaccessible to its account')
         try:
             previous = os.open(parts[-1], os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)

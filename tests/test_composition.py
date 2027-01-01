@@ -564,6 +564,25 @@ class CompositionTest(unittest.TestCase):
                 self.assertEqual((info.st_ino, info.st_uid, info.st_gid, info.st_mode & 0o777),
                                  (inode, uid, gid, mode))
 
+    def test_supplementary_group_takes_precedence_over_other(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory(dir='/root') as temporary:
+            home = Path(temporary)
+            os.chown(home, 1000, 1000)
+            account = LocalAccount('example-user', 1000, 1000, str(home), '/bin/bash')
+            parent = home / '.config'
+            parent.mkdir()
+            os.chown(parent, 0, 1050)
+            with patch('composition_files.os.getgrouplist', return_value=[1000, 1050]) as groups:
+                parent.chmod(0o701)
+                with self.assertRaisesRegex(CompositionError, 'inaccessible'):
+                    install_file(account, '.config/input', b'initial')
+                groups.assert_called_once_with(account.name, account.gid)
+                self.assertFalse((parent / 'input').exists())
+                parent.chmod(0o750)
+                install_file(account, '.config/input', b'initial')
+                self.assertEqual((parent / 'input').read_bytes(), b'initial')
+
     def test_owner_replay_never_completes_over_an_inaccessible_directory(self):
         from karyo_profiles.model import DesktopSettings
         with tempfile.TemporaryDirectory(dir='/root') as temporary:
@@ -574,6 +593,12 @@ class CompositionTest(unittest.TestCase):
             receipt = {'schema': 1, 'plan': engine.digest, 'phase': 'seeding', 'account': identity(owner)}
             publish(engine.path(people, primary), receipt)
             abandoned = Path(owner.home) / '.config'
+            Path(owner.home).chmod(0o600)
+            with self.assertRaisesRegex(CompositionError, 'inaccessible'):
+                engine.main_account(people)
+            self.assertEqual(engine.receipt(people, primary), receipt)
+            self.assertFalse(abandoned.exists())
+            Path(owner.home).chmod(0o700)
             abandoned.mkdir(mode=0o700)
             for _ in range(2):
                 with self.assertRaisesRegex(CompositionError, 'inaccessible'):
